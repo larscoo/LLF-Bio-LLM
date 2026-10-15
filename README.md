@@ -1,5 +1,55 @@
 # LLF-Bio-LLM
 
+## Local LLM pilot (LM Studio or Ollama)
+
+```sh
+python3 -m llm_experiments.run --backend lmstudio --lmstudio-api native --base-url http://127.0.0.1:1234/v1 --mode smoke --model qwen/qwen3-8b --temperature 0 --thinking false
+```
+
+Collects seven answers with scientific explanations using the existing dataset
+and answer evaluator. Use `--selection stratified` for 21 questions or
+`--prepare-only` to save selection/configuration without HTTP requests. Explanations
+remain unassessed; existing datasets and reference solvers are preserved.
+LM Studio uses its native API by default, with request-level `reasoning: "off"`
+for `--thinking false`. Response metadata checks for consistency with that control.
+See [LM Studio setup and backend differences](docs/lmstudio_backend.md) or
+[Ollama setup, result formats and resume](docs/local_llm_experiments.md).
+
+## Generate a question-and-answer dataset
+
+```sh
+python3 -m dataset_pipeline.generate
+```
+
+Creates **140 new English questions and reference-solver answers** in
+`datasets/pilot_v2/`: 20 per question type across all six solver families
+(phylogenetics has distance and relatedness subtypes). The seed and sample size
+are configurable. Existing output directories are never overwritten.
+
+- `dataset.jsonl`: questions, inputs, gold answers, difficulty, rubric/evidence and null reference explanations.
+- `questions.jsonl`: questions only, for future model runs without exposing answers.
+- `tasks.json`: compatible inputs for the existing answer-only evaluator.
+- `manifest.json`: generation settings, counts and source/data hashes.
+- `rubrics.v1.json`: seven shared explanation criteria catalogs (Rubric v1.0).
+
+Questions use original wording guided by Rosalind's input/output structure and
+BioinformaticsBench's explicit response formats. Difficulty is a deterministic
+heuristic; Rubric v1.0 defines explanation criteria without implementing an
+evaluator. Neither is empirically validated. No model calls or external
+dependencies are needed. The original `datasets/pilot_v1/` is preserved, including
+all 140 IDs, inputs and gold answers. Only translation question wording is clarified.
+
+```sh
+python3 -m dataset_pipeline.generate --seed 42 --per-type 50 --output datasets/pilot_350
+```
+
+See [generation, dataset schema, source mappings and validation](docs/dataset_pipeline.md).
+See [exact difficulty rules, Rubric v1.0 and migration](docs/difficulty_and_rubric.md).
+
+```sh
+python3 -m dataset_pipeline.validate --run-tests --report docs/dataset_validation_v2.json
+```
+
 ## Deterministische Referenz-Solver
 
 Sechs Bioinformatik-Aufgabentypen mit eingebauten Beispielen, strukturierten

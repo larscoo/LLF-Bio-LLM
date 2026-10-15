@@ -13,7 +13,7 @@
 
 Die sechs Solver berechnen Referenzantworten und strukturierte Zwischenwerte für einen Forschungsbenchmark. Sie können beispielsweise einzelne Basentransformationen, Codonzuordnungen, Alignment-Spalten oder einen behaupteten Baumpfad überprüfbar machen. **Damit werden beliebige natürlichsprachliche LLM-Erklärungen nicht vollständig automatisch bewertet.** Die Auswahl und Zuordnung prüfbarer Aussagen aus solchen Erklärungen bleibt eine gesonderte Aufgabe. Eine richtige Endantwort allein belegt keine richtige Erklärung.
 
-GC-Gehalt gehört nicht zur Auswahl. Es gibt keine LLM-Aufrufe, Modelltests, Datensatzgenerierung, Baumrekonstruktion oder UPGMA-Implementierung.
+GC-Gehalt gehört nicht zur Auswahl. Die Solver enthalten keine LLM-Aufrufe, Modelltests, Baumrekonstruktion oder UPGMA-Implementierung. Die separate [Datensatzpipeline](dataset_pipeline.md) nutzt diese Solver zur Erzeugung neuer Fragen und Referenzantworten; Erklärungen und deren Bewertung bleiben offen.
 
 **Voraussetzung:** Python ab 3.10, ausschliesslich Standardbibliothek, keine Installation mit `pip` und kein Netzwerkzugriff erforderlich. Geprüft mit Python 3.12.15. Die Forschungsunterlagen in `Deliverables/` und `Literature/` bleiben unverändert.
 
