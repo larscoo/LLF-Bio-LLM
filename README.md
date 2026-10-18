@@ -22,7 +22,7 @@ python3 -m dataset_pipeline.generate
 ```
 
 Creates **140 new English questions and reference-solver answers** in
-`datasets/pilot_v2/`: 20 per question type across all six solver families
+`datasets/pilot_v3/`: 20 per question type across all six solver families
 (phylogenetics has distance and relatedness subtypes). The seed and sample size
 are configurable. Existing output directories are never overwritten.
 
@@ -30,12 +30,12 @@ are configurable. Existing output directories are never overwritten.
 - `questions.jsonl`: questions only, for future model runs without exposing answers.
 - `tasks.json`: compatible inputs for the existing answer-only evaluator.
 - `manifest.json`: generation settings, counts and source/data hashes.
-- `rubrics.v1.json`: seven shared explanation criteria catalogs (Rubric v1.0).
+- `rubrics.v1.1.json`: seven shared explanation catalogs, 46 criteria (21 RE, 25 VC).
 
 Questions use original wording guided by Rosalind's input/output structure and
 BioinformaticsBench's explicit response formats. Difficulty is a deterministic
-heuristic; Rubric v1.0 defines explanation criteria without implementing an
-evaluator. Neither is empirically validated. No model calls or external
+heuristic; Rubric v1.1 defines explanation criteria and validates human annotation
+records without automatically judging explanation text. Neither is empirically validated. No model calls or external
 dependencies are needed. The original `datasets/pilot_v1/` is preserved, including
 all 140 IDs, inputs and gold answers. Only translation question wording is clarified.
 
@@ -44,10 +44,14 @@ python3 -m dataset_pipeline.generate --seed 42 --per-type 50 --output datasets/p
 ```
 
 See [generation, dataset schema, source mappings and validation](docs/dataset_pipeline.md).
-See [exact difficulty rules, Rubric v1.0 and migration](docs/difficulty_and_rubric.md).
+See [exact difficulty rules](docs/difficulty_and_rubric.md) and
+[Rubric v1.1 annotation guidelines and migration report](docs/rubric_v1.1_migration.md).
+Historical v1.0 catalogs, datasets and experiment results remain unchanged.
+Use `python3 -m dataset_pipeline.migrate_rubric --source datasets/pilot_v2 --output datasets/NEW_DIRECTORY --new-assessments`
+to rebind an existing dataset safely; old criterion scores are never copied.
 
 ```sh
-python3 -m dataset_pipeline.validate --run-tests --report docs/dataset_validation_v2.json
+python3 -m dataset_pipeline.validate --run-tests --report docs/dataset_validation_v3.json
 ```
 
 ## Deterministische Referenz-Solver

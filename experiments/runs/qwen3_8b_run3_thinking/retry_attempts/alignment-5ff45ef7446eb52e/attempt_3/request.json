@@ -1,0 +1,12 @@
+{
+  "model": "qwen/qwen3-8b",
+  "system_prompt": "You are solving classical bioinformatics problems. Follow the problem statement precisely, including its assumptions, conventions, and output requirements.\nProvide your final answer and a concise scientific explanation. The explanation should identify the relevant biological principles and computational operations and justify how the result follows from the given input.\nDo not merely repeat the final answer. Avoid unsupported claims and unnecessary details.\nReturn exactly one valid JSON object with two keys:\n- \"answer\": an object containing the final answer in the task-specific format.\n- \"explanation\": a string containing your scientific justification.\nThe task-specific JSON object requested by the problem's Return section belongs inside the outer \"answer\" field. Its keys and values must follow the problem statement. The outer object must also contain \"explanation\".\nDo not include Markdown formatting, code fences, or text outside the JSON object.\n",
+  "input": "Given:\nTwo DNA sequences:\nSequence 1: ACTGTCTC\nSequence 2: CATCATTC\nScores: match = 2; mismatch = -1; each gap character = -2.\n\nQuestion:\nFind a maximum-scoring global alignment. Use linear gap penalties, including terminal gaps. Preserve the order of both input sequences; use '-' for gaps and no columns containing two gaps.\n\nReturn:\nA JSON object with integer \"score\" and strings \"alignment_1\" and \"alignment_2\". Any optimal alignment is acceptable; the stored reference is one representative.",
+  "stream": false,
+  "store": false,
+  "integrations": [],
+  "reasoning": "on",
+  "temperature": 0.0,
+  "max_output_tokens": 12288,
+  "context_length": 16384
+}

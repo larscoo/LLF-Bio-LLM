@@ -193,7 +193,7 @@ def _collect(config, row, backend, effective):
         messages = [{"role": "system", "content": config["prompt"]["content"]}, {"role": "user", "content": row["question"]}]
         reply = backend.generate(messages, config["parameters"], effective, row["task_type"])
         record.update(raw_api_body=reply.raw_api_body, api_response=reply.api_response,
-                      request_completed=reply.request_status in ("completed", "output_truncated"), raw_response=reply.raw_response,
+                      request_completed=reply.request_status in ("completed", "output_truncated", "ambiguous_reasoning_output"), raw_response=reply.raw_response,
                       response_model=reply.model, backend_diagnostics=reply.diagnostics,
                       response_seconds=reply.response_seconds, reasoning_content=reply.reasoning_content)
         record["usage"] = reply.usage
@@ -210,7 +210,10 @@ def _collect(config, row, backend, effective):
         if reply.request_status == "output_truncated":
             record["status"] = "output_truncated"
             record["errors"].append({"stage": "generation", "category": "output_truncated", "message": "Generation reached its output limit; retained output is not evaluated as a completed answer."})
-        if record["response_schema_valid"] and reply.request_status != "output_truncated":
+        if reply.request_status == "ambiguous_reasoning_output":
+            record["status"] = "ambiguous_reasoning_output"
+            record["errors"].append({"stage": "generation", "category": "ambiguous_reasoning_output", "message": "Thinking delimiters cannot be unambiguously separated; manual inspection required."})
+        if record["response_schema_valid"] and reply.request_status == "completed":
             record["answer_evaluation"] = evaluate_answer(row, parsed["answer"])
             record["answer_correct"] = record["answer_evaluation"]["case"]["endantwort_korrekt"]
     except BackendError as error:
@@ -309,7 +312,7 @@ def execute(directory, client=None):
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=ROOT / "datasets/pilot_v2")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "datasets/pilot_v3")
     parser.add_argument("--runs-dir", type=Path, default=ROOT / "experiments/runs")
     parser.add_argument("--run-id")
     parser.add_argument("--selection", "--mode", choices=("smoke", "stratified", "full", "ids"), default="smoke")

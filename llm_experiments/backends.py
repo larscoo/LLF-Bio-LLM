@@ -24,6 +24,17 @@ class BackendResponse:
     reasoning_content: object = None
 
 
+def separate_thinking(content):
+    """Only split a single leading, closed model thinking block; never repair JSON."""
+    stripped = content.lstrip()
+    if "<think>" not in content and "</think>" not in content:
+        return content, None, False
+    if stripped.startswith("<think>") and stripped.count("<think>") == 1 and stripped.count("</think>") == 1:
+        reasoning, final = stripped[len("<think>"):].split("</think>", 1)
+        return final, reasoning, False
+    return "", None, True
+
+
 def ollama_payload(messages, parameters, thinking, task_type=None):
     payload = {"model": parameters["model"], "stream": False, "messages": messages,
                "options": {"temperature": parameters["temperature"], "seed": parameters["seed"],
@@ -130,6 +141,10 @@ class LMStudioBackend:
             raise BackendError("Expected native message/reasoning output items only.", "api_format", raw)
         content = "".join(item["content"] for item in output if item["type"] == "message")
         reasoning = "".join(item["content"] for item in output if item["type"] == "reasoning")
+        original_content = content
+        content, delimited_reasoning, ambiguous = separate_thinking(content)
+        if delimited_reasoning is not None:
+            reasoning += delimited_reasoning
         stats = api.get("stats") if isinstance(api.get("stats"), dict) else {}
         usage = {**stats, "output_tokens": stats.get("total_output_tokens"),
                  "reasoning_tokens": stats.get("reasoning_output_tokens")}
@@ -137,7 +152,11 @@ class LMStudioBackend:
         # Native v1 does not document a finish reason. A reached budget is
         # conservatively classified separately, never fabricated as finish_reason.
         limit = type(usage["output_tokens"]) is int and usage["output_tokens"] >= parameters["max_tokens"]
-        truncated = finish in ("length", "max_tokens", "max_output_tokens") or (finish is None and limit)
+        boundary = (type(usage["output_tokens"]) is int and usage["output_tokens"] == parameters["max_tokens"] - 1
+                    and not content.strip() and isinstance(usage["reasoning_tokens"], (int, float)) and usage["reasoning_tokens"] > 0)
+        # The installed MLX runtime can reserve one output token: empty final
+        # content at budget-1 is conservatively flagged, never a science error.
+        truncated = finish in ("length", "max_tokens", "max_output_tokens") or (finish is None and (limit or boundary))
         verification = "unverified"
         effective_thinking = None
         if parameters["thinking"] == "false" and effective["thinking"]["sent"]:
@@ -145,12 +164,19 @@ class LMStudioBackend:
                 verification = "contradicted_by_response"
             elif usage["reasoning_tokens"] == 0 and content.strip() and not truncated:
                 verification, effective_thinking = "supported_control_response_consistent", False
+        if parameters["thinking"] == "true" and effective["thinking"]["sent"] and not ambiguous:
+            if reasoning.strip():
+                verification, effective_thinking = "confirmed_reasoning_output", True
+            elif isinstance(usage["reasoning_tokens"], (int, float)) and usage["reasoning_tokens"] > 0:
+                verification, effective_thinking = "confirmed_reasoning_token_usage", True
         diagnostics = {"api_route": "/api/v1/chat", "finish_reason": finish,
-            "truncation_basis": "reported_finish_reason" if truncated and finish else "output_token_budget_reached" if truncated else None,
+            "reasoning_format_ambiguous": ambiguous, "original_message_content": original_content,
+            "reasoning_separation": "leading_think_block" if delimited_reasoning is not None else "native_output_items",
+            "truncation_basis": "reported_finish_reason" if truncated and finish else "empty_final_at_budget_minus_one" if boundary and truncated else "output_token_budget_reached" if truncated else None,
             "thinking_verification": verification, "effective_thinking": effective_thinking,
             "thinking_control_warning": "Native reasoning=off contradicted by returned reasoning." if verification == "contradicted_by_response" else None}
         return BackendResponse(content, api.get("model_instance_id", self.info["model"]),
-            "output_truncated" if truncated else "completed", time.perf_counter() - started,
+            "ambiguous_reasoning_output" if ambiguous else "output_truncated" if truncated else "completed", time.perf_counter() - started,
             usage, self.info, diagnostics, raw, api, reasoning or None)
 
     def generate(self, messages, parameters, effective, task_type):

@@ -3,10 +3,10 @@
 The CLI now defaults to LM Studio. This guide uses explicit `--backend ollama`;
 see [LM Studio setup and backend differences](lmstudio_backend.md) for that backend.
 
-This runner reads the existing `datasets/pilot_v2/` files, collects an answer plus
+This runner reads the `datasets/pilot_v3/` files by default (or an explicitly selected historical dataset), collects an answer plus
 an explicit explanation, and evaluates **only the final answer** with
 `benchmark.evaluate.evaluate()`. Dataset inputs/IDs/answers, Difficulty v1.0,
-Rubric v1.0 and reference solvers are unchanged. No dataset regeneration, RAG,
+The v1.1 bindings preserve the original solver evidence and answers; reference solvers are unchanged. No dataset regeneration, RAG,
 tools, few-shot examples, LLM judge or explanation classification is involved.
 
 ## macOS setup and first smoke test
@@ -229,9 +229,10 @@ unsupported thinking controls/options, and interruption/resume safeguards.
 New files: `llm_experiments/__init__.py`, `schema.py`, `selection.py`, `ollama.py`,
 `run.py`, the versioned prompt, `tests/test_llm_experiments.py`, and this guide.
 `README.md` links the entry point. Existing solvers, evaluator, dataset generator,
-dataset files, Difficulty v1.0 and Rubric v1.0 are not modified by this implementation.
+historical dataset files, Difficulty v1.0 and the original Rubric v1.0 remain preserved.
+New exports use Rubric v1.1; the runner records each selected dataset version.
 
 A real Qwen run, local latency/memory behavior and the usefulness of generated
 explanations remain untested until an explicitly requested local experiment.
-Future explanation assessment should use Rubric v1.0 independently; neither
+Future explanation assessment should use [Rubric v1.1](rubric_v1.1_migration.md) independently; neither
 plausibility nor final-answer correctness establishes explanation correctness.

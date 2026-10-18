@@ -104,15 +104,15 @@ class RubricTests(unittest.TestCase):
         cls.catalog = load_catalog()
 
     def test_complete_catalog_exact_ids_and_categories(self):
-        expected = {"transkription": ("T", 2, 4), "hamming": ("H", 2, 4), "translation": ("TR", 3, 5),
-                    "motivsuche": ("M", 3, 5), "alignment": ("A", 4, 6), "phylo_distanz": ("PD", 3, 4), "phylo_verwandtschaft": ("PV", 3, 4)}
+        expected = {"transkription": ("T", 3, 3), "hamming": ("H", 2, 3), "translation": ("TR", 3, 4),
+                    "motivsuche": ("M", 3, 4), "alignment": ("A", 4, 5), "phylo_distanz": ("PD", 3, 3), "phylo_verwandtschaft": ("PV", 3, 3)}
         all_ids = []
         for kind, (prefix, re_count, vc_count) in expected.items():
             criteria = self.catalog["catalogs"][kind]["criteria"]
             for category, tag, count in (("required_element", "RE", re_count), ("validity_constraint", "VC", vc_count)):
                 self.assertEqual({c["id"] for c in criteria if c["category"] == category}, {f"{tag}-{prefix}{i}" for i in range(1, count + 1)})
             all_ids.extend(c["id"] for c in criteria)
-        self.assertEqual(len(set(all_ids)), 52)
+        self.assertEqual(len(set(all_ids)), 46)
         self.assertEqual(self.catalog["binary_mapping"], {"Correct": True, "Insufficient": False, "Incorrect": False})
         self.assertEqual(self.catalog["classification_rules"][0]["label"], "Incorrect")
         self.assertEqual(self.catalog["empirical_validation"], "not_validated")
@@ -131,16 +131,16 @@ class RubricTests(unittest.TestCase):
                         value = value[segment]
             f, app = r["difficulty"]["features"], binding["criteria_applicability"]
             if r["task_type"] == "transkription":
-                self.assertEqual(app["VC-T2"], r["input"]["strangtyp"] == "matrize")
+                self.assertEqual(app["VC-T2"], True)
             elif r["task_type"] == "translation":
                 self.assertEqual(app["RE-TR3"], f["has_stop"] or f["incomplete_codon_relevant"])
-                self.assertEqual(app["VC-TR4"], f["incomplete_codon_relevant"])
+                self.assertEqual(app["VC-TR4"], True)
                 self.assertTrue(app["VC-TR3"])  # invented stops remain invalid
             elif r["task_type"] == "motivsuche":
                 self.assertEqual(app["RE-M3"], f["overlapping_occurrences"])
                 self.assertEqual(app["VC-M3"], f["overlapping_occurrences"])
             elif r["task_type"] == "phylo_verwandtschaft":
-                self.assertEqual(app["VC-PV4"], f["tie"])
+                self.assertNotIn("VC-PV4", app)
 
     def test_future_annotation_starts_unassessed_and_acceptance_is_policy(self):
         for record in self.records:
@@ -149,9 +149,10 @@ class RubricTests(unittest.TestCase):
             self.assertIsNone(annotation["successful_explanation"])
             self.assertIsNone(annotation["explanation"])
             for ident, item in annotation["criterion_assessments"].items():
-                self.assertEqual(item["status"], "unassessed" if record["rubric"]["criteria_applicability"][ident] else "not_applicable")
+                self.assertEqual(item["status"], None if record["rubric"]["criteria_applicability"][ident] else "Not applicable")
         criteria = self.catalog["catalogs"]["alignment"]["criteria"]
-        self.assertEqual(next(c for c in criteria if c["id"] == "VC-A6")["role"], "acceptance_policy")
+        self.assertNotIn("VC-A6", {c["id"] for c in criteria})
+        self.assertIn("equally optimal global alignment", self.catalog["evaluator_acceptance_policy"])
         self.assertIn("full DP matrix is not required", " ".join(self.catalog["catalogs"]["alignment"]["accepted_alternatives"]))
 
     def test_tampered_metadata_rejected(self):
@@ -199,7 +200,7 @@ class RubricTests(unittest.TestCase):
             report = validate_dataset(path, baseline)
             self.assertEqual(report["answers_recomputed_and_accepted"], 140)
             self.assertEqual(report["rubric_catalogs_complete"], 7)
-            self.assertEqual(report["rubric_criteria_count"], 52)
+            self.assertEqual(report["rubric_criteria_count"], 46)
             self.assertTrue(report["original_gold_answers_unchanged"])
             (path / "questions.jsonl").write_text("{}\n")
             with self.assertRaisesRegex(ValueError, "hash mismatch"):

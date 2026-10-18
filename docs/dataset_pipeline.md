@@ -3,9 +3,11 @@
 The pipeline generates new problem instances, frames them as English questions,
 computes final answers with the existing reference solvers, and saves a dataset.
 Reference explanations are deliberately absent (`reference_explanation: null`).
-Schema v2 adds heuristic difficulty and Rubric v1.0 definitions with instance
+Schema v2 adds heuristic difficulty and Rubric v1.1 definitions with instance
 applicability and structured solver evidence. No explanation evaluator is run.
-See [difficulty rules, rubric semantics and schema migration](difficulty_and_rubric.md).
+See [difficulty rules](difficulty_and_rubric.md) and
+[v1.1 annotation guidelines and safe migration](rubric_v1.1_migration.md).
+Historical `datasets/pilot_v2/` retains Rubric v1.0 unchanged.
 No LLM, network access or external
 Python dependency is required when running the pipeline (Python 3.10+).
 
@@ -17,7 +19,7 @@ From the repository root:
 python3 -m dataset_pipeline.generate
 ```
 
-This creates `datasets/pilot_v2/` with seed 42 and 20 instances for each of seven
+This creates `datasets/pilot_v3/` with seed 42 and 20 instances for each of seven
 question types: **140 question/answer pairs across six solver families**.
 Phylogenetics has separate distance and relatedness question types.
 An existing output directory is never overwritten, even if empty. To regenerate
@@ -42,7 +44,7 @@ when both phylogenetic types are selected.
 | `questions.jsonl` | Only `id`, `task_type`, `language`, and `question`. Use this projection for subsequent model runs; it excludes gold answers, solver states and generation strata. |
 | `tasks.json` | Input-only adapter for the existing benchmark evaluator's task format. It sets no required intermediate steps. It does not contain the English questions; use `questions.jsonl` for prompts. |
 | `manifest.json` | Seed, versions, counts, generation strata, Python version, and SHA-256 hashes of output data and generation/solver source files. |
-| `rubrics.v1.json` | Shared seven-task rubric, criteria IDs, applicability conditions, label definitions and future annotation contract. |
+| `rubrics.v1.1.json` | Shared seven-task rubric, criteria IDs, applicability conditions, label definitions and future annotation contract. |
 
 JSONL is UTF-8 JSON with one object on each line. Read it using:
 
@@ -51,7 +53,7 @@ import json
 from pathlib import Path
 
 records = [json.loads(line) for line in
-           Path("datasets/pilot_v2/dataset.jsonl").read_text(encoding="utf-8").splitlines()]
+           Path("datasets/pilot_v3/dataset.jsonl").read_text(encoding="utf-8").splitlines()]
 print(records[0]["question"])
 print(records[0]["gold_answer"])
 assert records[0]["reference_explanation"] is None

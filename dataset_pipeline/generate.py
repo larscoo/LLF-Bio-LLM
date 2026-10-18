@@ -16,7 +16,7 @@ from reference_solvers.alignment import align
 from reference_solvers.phylogenetik import solve
 from .properties import reference_properties
 from .difficulty import from_features, VERSION as DIFFICULTY_VERSION
-from .rubrics import bind, load_catalog, CATALOG_FILE, VERSION as RUBRIC_VERSION
+from .rubrics import bind, load_catalog, catalog_file, validate_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 2
@@ -246,7 +246,6 @@ def validate_records(records):
     if not records:
         raise ValueError("Dataset is empty.")
     ids, instances = set(), set()
-    catalog = load_catalog()
     for record in records:
         kind, data = record["task_type"], record["input"]
         instance = _json({"task_type": kind, "input": data})
@@ -266,8 +265,10 @@ def validate_records(records):
             raise ValueError(f"Unsupported schema/template version: {record['id']}")
         if _json(record.get("difficulty")) != _json(from_features(kind, features)):
             raise ValueError(f"Difficulty mismatch: {record['id']}")
+        catalog = load_catalog(record.get("rubric", {}).get("version"))
         if _json(record.get("rubric")) != _json(bind(kind, features, evidence, catalog)):
             raise ValueError(f"Rubric applicability or evidence mismatch: {record['id']}")
+        validate_evidence(record, catalog)
 
 
 def export(records, output, seed, per_type):
@@ -276,6 +277,12 @@ def export(records, output, seed, per_type):
         raise ValueError("Export seed does not match the generated records.")
     if any(count != per_type for count in Counter(r["task_type"] for r in records).values()):
         raise ValueError("Export count does not match the generated records.")
+    versions = {r["rubric"]["version"] for r in records}
+    if len(versions) != 1:
+        raise ValueError("Export requires one explicit rubric version per dataset.")
+    rubric_version = versions.pop()
+    catalog = load_catalog(rubric_version)
+    catalog_path = catalog_file(rubric_version)
     output = Path(output)
     questions = [{key: r[key] for key in ("id", "task_type", "language", "question")} for r in records]
     # Adapter for existing answer-only evaluator; no explanation/step requirements.
@@ -285,9 +292,12 @@ def export(records, output, seed, per_type):
         "dataset.jsonl": "".join(_json(r) + "\n" for r in records),
         "questions.jsonl": "".join(_json(q) + "\n" for q in questions),
         "tasks.json": json.dumps(tasks, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
-        "rubrics.v1.json": CATALOG_FILE.read_text(encoding="utf-8"),
+        catalog_path.name: catalog_path.read_text(encoding="utf-8"),
     }
-    sources = sorted((ROOT / "dataset_pipeline").glob("*.py")) + [CATALOG_FILE] + sorted((ROOT / "reference_solvers").glob("*.py"))
+    sources = sorted((ROOT / "dataset_pipeline").glob("*.py")) + [catalog_path] + sorted((ROOT / "reference_solvers").glob("*.py"))
+    if rubric_version == "1.1":
+        from .build_rubric import SOURCE
+        sources.append(SOURCE)
     manifest = {
         "schema_version": VERSION, "generator_version": VERSION, "seed": seed,
         "input_generation_version": INPUT_GENERATION_VERSION,
@@ -295,7 +305,7 @@ def export(records, output, seed, per_type):
                           "benchmark_tasks_schema": 1, "question_projection_schema": 1, "record_schema": 2},
         "id_strategy": "Unchanged v1 SHA-256 over sorted JSON {task_type, input}; first 16 hex characters.",
         "template_versions": {kind: 2 if kind == "translation" else 1 for kind in TASK_TYPES},
-        "difficulty_version": DIFFICULTY_VERSION, "rubric_version": RUBRIC_VERSION,
+        "difficulty_version": DIFFICULTY_VERSION, "rubric_version": rubric_version,
         "per_question_type": per_type, "records": len(records), "language": "en",
         "counts_by_type": dict(Counter(r["task_type"] for r in records)),
         "counts_by_stratum": {k: dict(Counter(r["generation_stratum"] for r in records if r["task_type"] == k))
@@ -303,9 +313,9 @@ def export(records, output, seed, per_type):
         "difficulty_distribution_by_type": {k: {level: sum(r['difficulty']['level'] == level for r in records if r['task_type'] == k)
                                                for level in ("easy", "medium", "hard")}
                                             for k in TASK_TYPES if any(r['task_type'] == k for r in records)},
-        "rubric_criteria_counts": {k: len(v['criteria']) for k, v in load_catalog()['catalogs'].items()},
+        "rubric_criteria_counts": {k: len(v['criteria']) for k, v in catalog['catalogs'].items()},
         "reference_explanations": "not_created", "explanation_evaluation": "rubric_defined_not_implemented",
-        "methodological_status": "Difficulty v1.0 and Rubric v1.0 are heuristics/definitions, not empirically validated; pilot not run.",
+        "methodological_status": f"Difficulty v1.0 and Rubric v{rubric_version} are heuristics/definitions, not empirically validated; pilot not run.",
         "instance_origin": "New synthetic inputs; no source questions or answers copied.",
         "validation": "Unique inputs and IDs; questions re-rendered; answers, difficulty, rubric applicability and evidence recomputed from inputs.",
         "python_version": sys.version.split()[0],
@@ -325,7 +335,7 @@ def main(argv=None):
     parser.add_argument("--per-type", type=int, default=20, help="Questions per selected type (default: 20).")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--types", nargs="+", choices=TASK_TYPES, default=list(TASK_TYPES))
-    parser.add_argument("--output", type=Path, default=ROOT / "datasets/pilot_v2", help="New output directory; existing paths are never overwritten.")
+    parser.add_argument("--output", type=Path, default=ROOT / "datasets/pilot_v3", help="New output directory; existing paths are never overwritten.")
     args = parser.parse_args(argv)
     try:
         records = generate(args.per_type, args.seed, args.types)
@@ -336,7 +346,7 @@ def main(argv=None):
     print(f"Saved {manifest['records']} questions and solver answers to {args.output.resolve()}")
     for kind, count in manifest["counts_by_type"].items():
         print(f"  {kind}: {count}")
-    print("Reference explanations: not created. Rubric v1.0 defined; no explanation evaluator or pilot run.")
+    print("Reference explanations: not created. Rubric v1.1 defined; no explanation evaluator or pilot run.")
     return 0
 
 

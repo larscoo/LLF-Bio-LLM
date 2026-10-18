@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Retrospective Qwen bioinformatics response classification v1",
+  "description": "No criterion scores/overall explanation labels; semantic interpretations may be provisional.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "task_id",
+    "task_type",
+    "attempt_id",
+    "attempt_number",
+    "attempt_role",
+    "is_active_response",
+    "model_size",
+    "model_variant",
+    "backend",
+    "thinking_configuration",
+    "completion_status",
+    "answer_correctness",
+    "format_validity",
+    "error_types",
+    "evidence",
+    "reference_answer",
+    "reference_evidence",
+    "observed_final_answer",
+    "answer_used_for_validation",
+    "answer_recovery",
+    "raw_final_message",
+    "user_facing_explanation",
+    "json_syntax_valid",
+    "generic_response_schema_valid",
+    "task_structure_issues",
+    "classification_confidence",
+    "manual_review_required",
+    "review_reasons",
+    "source_record",
+    "source_aliases",
+    "question_source",
+    "original_question",
+    "input",
+    "required_response_schema",
+    "requested_parameters",
+    "usage",
+    "generation_diagnostics",
+    "scientific_validation",
+    "existing_assessment_conflicts",
+    "explanation_rubric_assessment"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "task_type": {
+      "type": "string"
+    },
+    "attempt_id": {
+      "type": "string"
+    },
+    "attempt_number": {
+      "type": "integer"
+    },
+    "attempt_role": {
+      "enum": [
+        "original",
+        "retry"
+      ]
+    },
+    "is_active_response": {
+      "type": "boolean"
+    },
+    "model_size": {
+      "type": "string"
+    },
+    "model_variant": {
+      "type": "string"
+    },
+    "backend": {
+      "type": "string"
+    },
+    "thinking_configuration": {
+      "type": "string"
+    },
+    "completion_status": {
+      "enum": [
+        "Complete",
+        "Incomplete",
+        "Invalid format"
+      ]
+    },
+    "answer_correctness": {
+      "enum": [
+        "Correct",
+        "Incorrect",
+        "Not assessable",
+        "Not complete"
+      ]
+    },
+    "format_validity": {
+      "enum": [
+        "Valid",
+        "Invalid JSON",
+        "Schema violation",
+        "Not complete"
+      ]
+    },
+    "error_types": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "CONCEPTUAL_ERROR",
+          "PROCEDURAL_ERROR",
+          "ARITHMETIC_ERROR",
+          "SEQUENCE_MANIPULATION_ERROR",
+          "FINAL_ANSWER_INCONSISTENCY",
+          "SCIENTIFIC_CLAIM_ERROR",
+          "INCOMPLETE_EXPLANATION",
+          "OUTPUT_FORMAT_ERROR",
+          "TASK_STRUCTURE_ERROR",
+          "GENERATION_FAILURE",
+          "UNDETERMINED"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "error_type",
+          "observation",
+          "source",
+          "justification",
+          "provisional"
+        ],
+        "properties": {
+          "error_type": {
+            "enum": [
+              "CONCEPTUAL_ERROR",
+              "PROCEDURAL_ERROR",
+              "ARITHMETIC_ERROR",
+              "SEQUENCE_MANIPULATION_ERROR",
+              "FINAL_ANSWER_INCONSISTENCY",
+              "SCIENTIFIC_CLAIM_ERROR",
+              "INCOMPLETE_EXPLANATION",
+              "OUTPUT_FORMAT_ERROR",
+              "TASK_STRUCTURE_ERROR",
+              "GENERATION_FAILURE",
+              "UNDETERMINED"
+            ]
+          },
+          "observation": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "final_explanation",
+              "final_answer",
+              "final_answer_vs_explanation",
+              "final_message",
+              "generation_metadata"
+            ]
+          },
+          "justification": {
+            "type": "string"
+          },
+          "provisional": {
+            "type": "boolean"
+          },
+          "deterministic_check": {},
+          "rubric_basis": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "reference_answer": {
+      "type": "object"
+    },
+    "reference_evidence": {
+      "type": "object"
+    },
+    "observed_final_answer": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "answer_used_for_validation": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "answer_recovery": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "raw_final_message": {
+      "type": "string"
+    },
+    "user_facing_explanation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "json_syntax_valid": {
+      "type": "boolean"
+    },
+    "generic_response_schema_valid": {
+      "type": "boolean"
+    },
+    "task_structure_issues": {
+      "type": "array"
+    },
+    "classification_confidence": {
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ]
+    },
+    "manual_review_required": {
+      "type": "boolean"
+    },
+    "review_reasons": {
+      "type": "array"
+    },
+    "source_record": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "json_pointer": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_aliases": {
+      "type": "array"
+    },
+    "question_source": {
+      "type": "object"
+    },
+    "original_question": {
+      "type": "string"
+    },
+    "input": {
+      "type": "object"
+    },
+    "required_response_schema": {
+      "type": "object"
+    },
+    "requested_parameters": {
+      "type": "object"
+    },
+    "usage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "generation_diagnostics": {
+      "type": "object"
+    },
+    "scientific_validation": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "existing_assessment_conflicts": {
+      "type": "array"
+    },
+    "explanation_rubric_assessment": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -9,7 +9,7 @@ import sys
 
 from benchmark.evaluate import evaluate
 from .generate import ROOT, TASK_TYPES, validate_records, _json
-from .rubrics import validate_catalog
+from .rubrics import validate_catalog, catalog_file
 
 
 def read_records(directory):
@@ -35,13 +35,14 @@ def validate_dataset(directory, baseline):
     for name, digest in manifest["files_sha256"].items():
         if hashlib.sha256((directory / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Data file hash mismatch: {name}")
-    for name, digest in manifest["code_sha256"].items():
-        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
-            raise ValueError(f"Current source differs from generated source: {name}")
+    source_differences = [name for name, digest in manifest["code_sha256"].items()
+                          if not (ROOT / name).is_file() or hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest]
+    if manifest["rubric_version"] == "1.1" and source_differences:
+        raise ValueError(f"Current source differs from generated source: {source_differences}")
     for name, digest in baseline_manifest["code_sha256"].items():
         if name.startswith("reference_solvers/") and hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Reference solver changed: {name}")
-    catalog = json.loads((directory / "rubrics.v1.json").read_text())
+    catalog = json.loads((directory / catalog_file(manifest["rubric_version"]).name).read_text())
     validate_catalog(catalog)
     tasks = json.loads((directory / "tasks.json").read_text())
     answers = {"version": 1, "laeufe": [{"id": "reference-validation", "modell": "reference-solver", "antworten": [
@@ -49,7 +50,8 @@ def validate_dataset(directory, baseline):
     result = evaluate(tasks, answers)["laeufe"][0]["zusammenfassung"]
     if result["endantworten_korrekt"] != len(records):
         raise ValueError("Saved reference answers failed the existing evaluator.")
-    return {"records": len(records), "counts_by_type": dict(Counter(r["task_type"] for r in records)),
+    return {"records": len(records), "rubric_version": catalog["version"],
+            "historical_source_differences": source_differences, "source_matches_current": not source_differences, "counts_by_type": dict(Counter(r["task_type"] for r in records)),
             "difficulty_distribution_by_type": {kind: {level: sum(r['difficulty']['level'] == level for r in records if r['task_type'] == kind)
                  for level in ("easy", "medium", "hard")} for kind in TASK_TYPES},
             "original_ids_unchanged": True, "original_inputs_unchanged": True, "original_gold_answers_unchanged": True,
@@ -61,14 +63,14 @@ def validate_dataset(directory, baseline):
             "pilot_evaluation_performed": False,
             "methodological_limitations": ["Difficulty thresholds and weights are unvalidated task-specific heuristics, not model-performance criteria.",
                 "Sufficiency and borderline scientific claims require a later annotation pilot and adjudication.",
-                "VC-A6 is an evaluator acceptance policy; it is not a requirement to mention alternative alignments.",
+                "Equally optimal global alignments are accepted; reference traceback is not mandatory.",
                 "Unresolved annotations remain pending; report missingness before conditional failure analysis.",
                 "Solver evidence is checkable reference information, not a canonical mandatory explanation or empirically validated Gold Evidence."]}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=ROOT / "datasets/pilot_v2")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "datasets/pilot_v3")
     parser.add_argument("--baseline", type=Path, default=ROOT / "datasets/pilot_v1")
     parser.add_argument("--report", type=Path)
     parser.add_argument("--run-tests", action="store_true")

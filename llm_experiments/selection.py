@@ -5,6 +5,7 @@ import random
 
 from benchmark.evaluate import load_document
 from dataset_pipeline.generate import TASK_TYPES
+from dataset_pipeline.rubrics import CATALOG_FILES
 from .schema import strict_json
 
 LEVELS = ("easy", "medium", "hard")
@@ -32,8 +33,8 @@ def load_dataset(directory):
         q, t = qmap[r["id"]], tmap[r["id"]]
         if (q["question"] != r["question"] or q["task_type"] != r["task_type"] or t["typ"] != r["task_type"] or t["eingabe"] != r["input"]):
             raise ValueError("Dataset/question/task contents disagree.")
-        if r["difficulty"]["version"] != "1.0" or r["difficulty"]["level"] not in LEVELS or r["rubric"]["version"] != "1.0":
-            raise ValueError("Expected Difficulty v1.0 and Rubric v1.0.")
+        if r["difficulty"]["version"] != "1.0" or r["difficulty"]["level"] not in LEVELS or r["rubric"]["version"] not in CATALOG_FILES or r["rubric"]["version"] != manifest["rubric_version"]:
+            raise ValueError("Expected Difficulty v1.0 and a supported, manifest-consistent rubric version.")
     # Small offline snapshot; gold answers and reference evidence are not needed.
     selected_rows = [{"id": r["id"], "task_type": r["task_type"], "question": qmap[r["id"]]["question"],
                       "input": r["input"], "difficulty": r["difficulty"], "rubric_version": r["rubric"]["version"]} for r in rows]

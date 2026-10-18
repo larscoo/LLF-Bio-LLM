@@ -332,7 +332,7 @@ class RunnerTests(unittest.TestCase):
 
     def test_prepare_cli_never_calls_ollama(self):
         with tempfile.TemporaryDirectory() as temporary:
-            command = [sys.executable, "-m", "llm_experiments.run", "--prepare-only", "--selection", "stratified", "--runs-dir", temporary, "--run-id", "offline"]
+            command = [sys.executable, "-m", "llm_experiments.run", "--prepare-only", "--selection", "stratified", "--dataset", str(DATA), "--runs-dir", temporary, "--run-id", "offline"]
             result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=20)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("no Ollama requests", result.stdout)

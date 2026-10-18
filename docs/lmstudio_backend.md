@@ -9,7 +9,9 @@ Python 3.10+ and the standard library suffice.
 Both routes and Ollama share selection, the unchanged version 1.0 scientific
 prompt, strict JSON/schema parser, final-answer evaluator, serialization and
 summaries. Explanations remain unassessed. Dataset, gold answers, solvers,
-Difficulty v1.0 and Rubric v1.0 are unchanged.
+Difficulty v1.0 is unchanged. The default dataset is now `datasets/pilot_v3`
+with [Rubric v1.1 bindings](rubric_v1.1_migration.md); historical Rubric v1.0
+records remain available via an explicit dataset path.
 
 ## Root cause and supported control
 

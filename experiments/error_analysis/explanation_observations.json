@@ -1,0 +1,887 @@
+{
+  "1e946fadf49039bffa8ef18d412d42ef0085c9253c343392e92392d634c87bdf": [
+    {
+      "error_type": "INCOMPLETE_EXPLANATION",
+      "observation": "The maximum-scoring global alignment is determined by dynamic programming using the Needleman-Wunsch algorithm. The score calculation involves matching (2), mismatch (-1), and gap penalties (-2). After evaluating all possible alignments, the optimal alignment yields a score of 4. The alignment preserves the order of both sequences and avoids columns with two gaps.",
+      "justification": "Provisional, criterion-specific RE-A4 omission: the explanation asserts optimality but supplies no meaningful DP intermediate, valid bound or equivalent verifiable optimality justification. This is independent of incorrect score arithmetic and does not mark demonstrated RE-A3 evidence insufficient just because it is wrong.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "optimal_score": 1,
+        "requested_full_trace": false
+      },
+      "rubric_basis": {
+        "version": "1.1",
+        "criterion_id": "RE-A4",
+        "description": "Optimality justification: Explain how the proposed alignment was   determined to be optimal under the specified scoring scheme. The explanation   must identify an appropriate method and provide at least one meaningful,   task-specific intermediate step or equivalent verifiable evidence supporting   the optimality claim. A complete dynamic-programming matrix or formal proof   is not required. Merely naming an algorithm or asserting optimality is   insufficient.",
+        "catalog": "dataset_pipeline/rubrics.v1.1.json",
+        "catalog_sha256": "ede8915501cf634536090f201b8505cf290182183c87106c7ead816875e43771"
+      }
+    },
+    {
+      "error_type": "ARITHMETIC_ERROR",
+      "observation": "the optimal alignment yields a score of 4",
+      "justification": "The explicitly displayed ungapped alignment has 3 matches and 5 mismatches, scoring 3×2+5×(-1)=1, not 4. This is an observable score inconsistency; whether it arose in calculation or transcription remains provisional.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "matches": 3,
+        "mismatches": 5,
+        "computed_score": 1,
+        "claimed_score": 4
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "the optimal alignment yields a score of 4",
+      "justification": "The independently recomputed global optimum is 1.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "reference_optimum": 1
+      }
+    }
+  ],
+  "60ad6d86d9d6cde25d9b5af2f181e0332fff789ea04187106c2b8ef279b98abf": [
+    {
+      "error_type": "SEQUENCE_MANIPULATION_ERROR",
+      "observation": "The motif 'ATTG' is searched for in the DNA sequence 'TTTATTGTTAATCTAATTTTTTGCATGG'. Starting from position 1, the motif is found at positions 5 (ATTG), 10 (ATTG), and 14 (ATTG) in the sequence. These positions are 1-based and include overlapping occurrences.",
+      "justification": "The explicitly reported one-based positions select nonmatching windows, while the actual match is at position 4.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "reported_windows": {
+          "5": "TTGT",
+          "10": "AATC",
+          "14": "TAAT"
+        },
+        "motif": "ATTG",
+        "reference_positions": [
+          4
+        ]
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "The motif 'ATTG' is searched for in the DNA sequence 'TTTATTGTTAATCTAATTTTTTGCATGG'. Starting from position 1, the motif is found at positions 5 (ATTG), 10 (ATTG), and 14 (ATTG) in the sequence. These positions are 1-based and include overlapping occurrences.",
+      "justification": "The claim that the motif occurs at the explicitly stated positions is contradicted by those actual input substrings.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "reported_windows": {
+          "5": "TTGT",
+          "10": "AATC",
+          "14": "TAAT"
+        }
+      }
+    }
+  ],
+  "3412f33adccbd20e99943377655f7c3b717a790d4ca035127ad323c42e2dc4f4": [
+    {
+      "error_type": "ARITHMETIC_ERROR",
+      "observation": "3 + 8 + 8 = 24",
+      "justification": "The explicitly written sum equals 19, not 24.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "expression": "3+8+8",
+        "computed": 19,
+        "claimed": 24
+      }
+    },
+    {
+      "error_type": "PROCEDURAL_ERROR",
+      "observation": "The path from T14 to T17 goes through T15 and T17",
+      "justification": "T15 is a side leaf, not on the connecting path between T14 and T17. The correct path has edge lengths 3,6,9,8.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "reference_path": {
+          "pfad_taxa": [
+            [
+              "T14"
+            ],
+            [
+              "T14",
+              "T15",
+              "T17",
+              "T19"
+            ],
+            [
+              "T15",
+              "T17",
+              "T19"
+            ],
+            [
+              "T15",
+              "T17"
+            ],
+            [
+              "T17"
+            ]
+          ],
+          "astlaengen": [
+            3.0,
+            6.0,
+            9.0,
+            8.0
+          ],
+          "mrca_taxa": [
+            "T14",
+            "T15",
+            "T17",
+            "T19"
+          ]
+        }
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "The path from T14 to T17 goes through T15 and T17",
+      "justification": "This explicit path claim is false on the supplied tree.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "reference_path": {
+          "pfad_taxa": [
+            [
+              "T14"
+            ],
+            [
+              "T14",
+              "T15",
+              "T17",
+              "T19"
+            ],
+            [
+              "T15",
+              "T17",
+              "T19"
+            ],
+            [
+              "T15",
+              "T17"
+            ],
+            [
+              "T17"
+            ]
+          ],
+          "astlaengen": [
+            3.0,
+            6.0,
+            9.0,
+            8.0
+          ],
+          "mrca_taxa": [
+            "T14",
+            "T15",
+            "T17",
+            "T19"
+          ]
+        }
+      }
+    }
+  ],
+  "f187b64c7f86bfc72818bcb2b2acaaaf334ea08e1ccb042e60e0a5f3d7907285": [
+    {
+      "error_type": "FINAL_ANSWER_INCONSISTENCY",
+      "observation": "neither T14 nor T20 is more closely related than the other",
+      "justification": "The explanation explicitly gives the correct equal-relatedness conclusion (null), while the final answer selects T14.",
+      "provisional": false,
+      "source": "final_answer_vs_explanation",
+      "deterministic_check": {
+        "reference_answer": {
+          "naeher_mit": null
+        },
+        "observed_answer": {
+          "naeher_mit": "T14"
+        },
+        "mrca_evidence": {
+          "mrca_ab_taxa": [
+            "T11",
+            "T14",
+            "T20",
+            "T5"
+          ],
+          "mrca_ac_taxa": [
+            "T11",
+            "T14",
+            "T20",
+            "T5"
+          ]
+        }
+      }
+    },
+    {
+      "error_type": "CONCEPTUAL_ERROR",
+      "observation": "T5 is the root",
+      "justification": "T5 is a terminal taxon directly attached to the root, not the root itself.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "newick": "(T5,((T20,T14),T11));",
+        "mrca_evidence": {
+          "mrca_ab_taxa": [
+            "T11",
+            "T14",
+            "T20",
+            "T5"
+          ],
+          "mrca_ac_taxa": [
+            "T11",
+            "T14",
+            "T20",
+            "T5"
+          ]
+        }
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "T5 is the root",
+      "justification": "The explicit root/leaf claim is false in the supplied Newick tree.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "newick": "(T5,((T20,T14),T11));"
+      }
+    }
+  ],
+  "aaa5cb7f325dd37b6fafbab4cb35fcf57410d20b80f7cadd6912caf49dc86eb3": [
+    {
+      "error_type": "CONCEPTUAL_ERROR",
+      "observation": "by replacing thymine (T) with uracil (U), while maintaining the complementary base pairing",
+      "justification": "T→U substitution describes the coding-strand conversion, not the specified template-strand mapping. Mixed wording about substitution and complementation warrants human confirmation of the taxonomy.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "specified_strand": "matrize",
+        "specified_direction": "5->3",
+        "expected_rna": "CUCACGUCUGGGAUUUCCUUACGAUAGAAAGCAUA"
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "by replacing thymine (T) with uracil (U), while maintaining the complementary base pairing",
+      "justification": "For a template nucleotide T the RNA complement is A; the template is displayed 5→3 and must be reversed before complementary RNA is reported 5→3.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "template_mapping": {
+          "A": "U",
+          "T": "A",
+          "G": "C",
+          "C": "G"
+        }
+      }
+    },
+    {
+      "error_type": "UNDETERMINED",
+      "observation": "The RNA sequence is transcribed from the DNA template strand by replacing thymine (T) with uracil (U), while maintaining the complementary base pairing. The DNA template is read 3' to 5', so the RNA is synthesized 5' to 3'. The resulting RNA sequence is complementary and antiparallel to the DNA template.",
+      "justification": "The displayed RNA does not identify a reliable specific assembly/copying procedure; do not infer a unique latent cause from the wrong sequence.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "expected_rna": "CUCACGUCUGGGAUUUCCUUACGAUAGAAAGCAUA",
+        "observed_rna": "AUCGAGAAUGACGUAACCUUUGGAGGUCAUC"
+      }
+    }
+  ],
+  "ac3bd9061e63024cdd2b91b23f90a67e9baff08e8fc5648df8ac8b8c62731913": [
+    {
+      "error_type": "SEQUENCE_MANIPULATION_ERROR",
+      "observation": "the first codon is 'UUG'",
+      "justification": "Explicitly listed codons do not match the supplied RNA grouped from one-based frame 2. This identifies an observable grouping/indexing error, not an assumed conceptual cause.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "UUG",
+          "CGA",
+          "GCU",
+          "AGC",
+          "UAG"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "LRAS",
+        "observed_final_protein": "AGNRCGK",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "the first codon is 'UUG'",
+      "justification": "The explanation falsely identifies these as the in-frame codons; the input has no in-frame stop codon.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "UUG",
+          "CGA",
+          "GCU",
+          "AGC",
+          "UAG"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "LRAS",
+        "observed_final_protein": "AGNRCGK",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    },
+    {
+      "error_type": "FINAL_ANSWER_INCONSISTENCY",
+      "observation": "the first codon is 'UUG'",
+      "justification": "Translating the explanation’s own explicit codon list with the standard genetic code gives a different protein from the final answer. No explanation error is inferred merely from comparison to the separate final-answer field.",
+      "provisional": false,
+      "source": "final_answer_vs_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "UUG",
+          "CGA",
+          "GCU",
+          "AGC",
+          "UAG"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "LRAS",
+        "observed_final_protein": "AGNRCGK",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    }
+  ],
+  "c54701d9c6a6428b5f8a3dfe1684be952e4a248e5542452a68d7debd2226fef3": [
+    {
+      "error_type": "INCOMPLETE_EXPLANATION",
+      "observation": "The optimal global alignment was determined using dynamic programming with linear gap penalties. The alignment maximizes the score by aligning matching characters (each contributing +2) and minimizing mismatches (-1) and gaps (-2). In this case, the best alignment is 'ACTGTCTC' aligned with '-CATCATTC', resulting in a total score of 6.",
+      "justification": "Provisional, criterion-specific RE-A4 omission: the explanation asserts optimality but supplies no meaningful DP intermediate, valid bound or equivalent verifiable optimality justification. This is independent of incorrect score arithmetic and does not mark demonstrated RE-A3 evidence insufficient just because it is wrong.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "optimal_score": 1,
+        "requested_full_trace": false
+      },
+      "rubric_basis": {
+        "version": "1.1",
+        "criterion_id": "RE-A4",
+        "description": "Optimality justification: Explain how the proposed alignment was   determined to be optimal under the specified scoring scheme. The explanation   must identify an appropriate method and provide at least one meaningful,   task-specific intermediate step or equivalent verifiable evidence supporting   the optimality claim. A complete dynamic-programming matrix or formal proof   is not required. Merely naming an algorithm or asserting optimality is   insufficient.",
+        "catalog": "dataset_pipeline/rubrics.v1.1.json",
+        "catalog_sha256": "ede8915501cf634536090f201b8505cf290182183c87106c7ead816875e43771"
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "resulting in a total score of 6",
+      "justification": "The claimed globally optimal score is false: the deterministic optimum is 1; the supplied rows also have unequal lengths.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "reference_optimum": 1,
+        "row_lengths": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "error_type": "UNDETERMINED",
+      "observation": "The optimal global alignment was determined using dynamic programming with linear gap penalties. The alignment maximizes the score by aligning matching characters (each contributing +2) and minimizing mismatches (-1) and gaps (-2). In this case, the best alignment is 'ACTGTCTC' aligned with '-CATCATTC', resulting in a total score of 6.",
+      "justification": "The malformed alignment and unsupported score do not identify a reliable underlying numerical/procedural cause; no missing alignment column is invented.",
+      "provisional": true,
+      "source": "final_explanation"
+    }
+  ],
+  "0c7918494e5e208780be7f521f4eda46fa619004046a4ed2bfe44621e69a433c": [
+    {
+      "error_type": "SEQUENCE_MANIPULATION_ERROR",
+      "observation": "The motif 'ATTG' is searched for in the DNA sequence using a sliding window approach starting from position 1 (1-based indexing). The motif occurs at positions 3 and 10. These positions are determined by comparing each substring of length 4 in the DNA sequence with the motif, and recording the start index when there is a match. Overlapping occurrences are included as required.",
+      "justification": "The explicitly reported one-based positions select nonmatching windows, while the actual match is at position 4.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "reported_windows": {
+          "3": "TATT",
+          "10": "AATC"
+        },
+        "motif": "ATTG",
+        "reference_positions": [
+          4
+        ]
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "The motif 'ATTG' is searched for in the DNA sequence using a sliding window approach starting from position 1 (1-based indexing). The motif occurs at positions 3 and 10. These positions are determined by comparing each substring of length 4 in the DNA sequence with the motif, and recording the start index when there is a match. Overlapping occurrences are included as required.",
+      "justification": "The claim that the motif occurs at the explicitly stated positions is contradicted by those actual input substrings.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "reported_windows": {
+          "3": "TATT",
+          "10": "AATC"
+        }
+      }
+    }
+  ],
+  "2481b74cb394c42b0de0d384f2d06bea0f225619c4d397051a4a3c82142cb6e5": [
+    {
+      "error_type": "FINAL_ANSWER_INCONSISTENCY",
+      "observation": "The answer is null",
+      "justification": "The explanation explicitly gives the correct equal-relatedness conclusion (null), while the final answer selects T14.",
+      "provisional": false,
+      "source": "final_answer_vs_explanation",
+      "deterministic_check": {
+        "reference_answer": {
+          "naeher_mit": null
+        },
+        "observed_answer": {
+          "naeher_mit": "T14"
+        },
+        "mrca_evidence": {
+          "mrca_ab_taxa": [
+            "T11",
+            "T14",
+            "T20",
+            "T5"
+          ],
+          "mrca_ac_taxa": [
+            "T11",
+            "T14",
+            "T20",
+            "T5"
+          ]
+        }
+      }
+    }
+  ],
+  "dce0dc473d6a6268e080871f35e06989dc92e8a57bdeefd16e167a26a5c877f8": [
+    {
+      "error_type": "CONCEPTUAL_ERROR",
+      "observation": "By replacing each T in the DNA template with U and maintaining the same 5'->3' directionality",
+      "justification": "The explicitly described operation applies the coding-strand substitution rule to the template strand and preserves the wrong displayed orientation.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "claimed_transform_equals_observed": true,
+        "expected_reverse_complement_rna": "CUCACGUCUGGGAUUUCCUUACGAUAGAAAGCAUA"
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "By replacing each T in the DNA template with U and maintaining the same 5'->3' directionality",
+      "justification": "This explicitly stated template-transcription procedure is false under the given strand and direction.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "correct_template_T_product": "A",
+        "reversal_required": true
+      }
+    }
+  ],
+  "4f111354392ce979224a9e92496ecd286de95da95f6c395f9c89e42778c4e318": [
+    {
+      "error_type": "SEQUENCE_MANIPULATION_ERROR",
+      "observation": "GCC (Ala), AUU (Ile), GCG (Ala), AGC (Ser), UAG (Stop)",
+      "justification": "Explicitly listed codons do not match the supplied RNA grouped from one-based frame 2. This identifies an observable grouping/indexing error, not an assumed conceptual cause.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "GCC",
+          "AUU",
+          "GCG",
+          "AGC",
+          "UAG"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "AIAS",
+        "observed_final_protein": "MAVCR",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "GCC (Ala), AUU (Ile), GCG (Ala), AGC (Ser), UAG (Stop)",
+      "justification": "The explanation falsely identifies these as the in-frame codons; the input has no in-frame stop codon.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "GCC",
+          "AUU",
+          "GCG",
+          "AGC",
+          "UAG"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "AIAS",
+        "observed_final_protein": "MAVCR",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    },
+    {
+      "error_type": "FINAL_ANSWER_INCONSISTENCY",
+      "observation": "GCC (Ala), AUU (Ile), GCG (Ala), AGC (Ser), UAG (Stop)",
+      "justification": "Translating the explanation’s own explicit codon list with the standard genetic code gives a different protein from the final answer. No explanation error is inferred merely from comparison to the separate final-answer field.",
+      "provisional": false,
+      "source": "final_answer_vs_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "GCC",
+          "AUU",
+          "GCG",
+          "AGC",
+          "UAG"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "AIAS",
+        "observed_final_protein": "MAVCR",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    }
+  ],
+  "985539c4f916d210b180d26a9d18c4548bb31471182c49f6b2fc4336a4f62e0f": [
+    {
+      "error_type": "INCOMPLETE_EXPLANATION",
+      "observation": "The optimal global alignment uses linear gap penalties and maximizes matches while minimizing mismatches and gaps. The best alignment aligns the first 'A' in sequence 1 with a gap in sequence 2 (cost -2), then aligns the remaining characters: C-T, T-A, G-C, T-A, C-T, T-T, C-C. This results in 4 matches (+8) and 3 mismatches (-3), totaling a score of 5. However, due to an additional gap at the start, the total is adjusted to 4. The alignment ensures no columns with two gaps.",
+      "justification": "Provisional, criterion-specific RE-A4 omission: the explanation asserts optimality but supplies no meaningful DP intermediate, valid bound or equivalent verifiable optimality justification. This is independent of incorrect score arithmetic and does not mark demonstrated RE-A3 evidence insufficient just because it is wrong.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "optimal_score": 1,
+        "requested_full_trace": false
+      },
+      "rubric_basis": {
+        "version": "1.1",
+        "criterion_id": "RE-A4",
+        "description": "Optimality justification: Explain how the proposed alignment was   determined to be optimal under the specified scoring scheme. The explanation   must identify an appropriate method and provide at least one meaningful,   task-specific intermediate step or equivalent verifiable evidence supporting   the optimality claim. A complete dynamic-programming matrix or formal proof   is not required. Merely naming an algorithm or asserting optimality is   insufficient.",
+        "catalog": "dataset_pipeline/rubrics.v1.1.json",
+        "catalog_sha256": "ede8915501cf634536090f201b8505cf290182183c87106c7ead816875e43771"
+      }
+    },
+    {
+      "error_type": "ARITHMETIC_ERROR",
+      "observation": "due to an additional gap at the start, the total is adjusted to 4",
+      "justification": "Even using the explanation’s own 4-match/3-mismatch counts, adding one gap at penalty -2 gives 8-3-2=3, not 4. No score is fabricated for the unequal-length alignment.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "claimed_partial_score": 5,
+        "gap_penalty": -2,
+        "correct_adjusted_value": 3,
+        "claimed_adjusted_value": 4
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "This results in 4 matches (+8) and 3 mismatches (-3)",
+      "justification": "The explicitly listed seven nongap columns instead contain 2 matches and 5 mismatches; the displayed alignment itself is malformed.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "explicit_columns": [
+          "C-T",
+          "T-A",
+          "G-C",
+          "T-A",
+          "C-T",
+          "T-T",
+          "C-C"
+        ],
+        "actual_listed_matches": 2,
+        "actual_listed_mismatches": 5
+      }
+    }
+  ],
+  "d1f7e6820ffc9feda1123640091b3f6c7b2d5ee0ddb71046601ce9c27fb50bfc": [
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "from 1 to 24",
+      "justification": "The DNA has 28 nucleotides and the motif has 4, so valid one-based starts are 1…25. The final match [4] is nevertheless correct.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "dna_length": 28,
+        "motif_length": 4,
+        "valid_window_count": 25,
+        "claimed_last_start": 24,
+        "actual_last_start": 25
+      }
+    },
+    {
+      "error_type": "PROCEDURAL_ERROR",
+      "observation": "from 1 to 24",
+      "justification": "The explicitly claimed exhaustive search domain omits valid candidate windows. This classifies the stated procedure, not hidden execution or the correct final match.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "dna_length": 28,
+        "motif_length": 4,
+        "valid_window_count": 25,
+        "claimed_last_start": 24,
+        "actual_last_start": 25
+      }
+    }
+  ],
+  "d9c3fab361c71d003802c9bee54c3744d64f37cc687f06f19a4e13e6568d882d": [
+    {
+      "error_type": "UNDETERMINED",
+      "observation": "making their evolutionary distances from T5 equal",
+      "justification": "Branch lengths are absent. Equal rooted relatedness is deterministically correct, but “evolutionary distances” may mean topological path lengths or an unsupported branch-length claim. Do not assert a false scientific statement without adjudicating this wording.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "branch_lengths_present": false,
+        "reference_relatedness": {
+          "naeher_mit": null
+        }
+      }
+    }
+  ],
+  "2ce707d22c183702e53e9f527c76747bea51ba5e9941c3733d81ceded1ce499d": [
+    {
+      "error_type": "CONCEPTUAL_ERROR",
+      "observation": "the RNA sequence is complementary to the DNA template without reversal",
+      "justification": "For this displayed 5→3 template, reversal is required to report complementary RNA in 5→3 orientation.",
+      "provisional": true,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "specified_direction": "5->3",
+        "expected_reverse_complement_rna": "CUCACGUCUGGGAUUUCCUUACGAUAGAAAGCAUA"
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "Each T in the DNA becomes U in RNA",
+      "justification": "The complement of template T is RNA A, not U.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "template_T": "A"
+      }
+    }
+  ],
+  "ccb3f30e8198de2e0c0b41de1c5623889b998f8617258bc5ddf19bdb56a79467": [
+    {
+      "error_type": "FINAL_ANSWER_INCONSISTENCY",
+      "observation": "GGC (Gly), CAU (His), UGC (Cys), GAG (Glu), CUA (Leu), GGC (Gly), UUG (Leu), and ACA (Thr)",
+      "justification": "Translating the explanation’s own explicit codon list with the standard genetic code gives a different protein from the final answer. No explanation error is inferred merely from comparison to the separate final-answer field.",
+      "provisional": false,
+      "source": "final_answer_vs_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "GHCELGLT",
+        "observed_final_protein": "GHCEGLLT",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    },
+    {
+      "error_type": "SEQUENCE_MANIPULATION_ERROR",
+      "observation": "GGC (Gly), CAU (His), UGC (Cys), GAG (Glu), CUA (Leu), GGC (Gly), UUG (Leu), and ACA (Thr)",
+      "justification": "The explicit codon list is correct, but the final string swaps the Leu/Gly order: expected GHCELGLT, observed GHCEGLLT.",
+      "provisional": false,
+      "source": "final_answer",
+      "deterministic_check": {
+        "claimed_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "GHCELGLT",
+        "observed_final_protein": "GHCEGLLT",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    }
+  ],
+  "66669f399b84d9bddf8892015fb26ac0acf6d9cf35408edef6b21c91d4b49c33": [
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "(1 to 23)",
+      "justification": "The DNA has 28 nucleotides and the motif has 4, so valid one-based starts are 1…25. The final match [4] is nevertheless correct.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "dna_length": 28,
+        "motif_length": 4,
+        "valid_window_count": 25,
+        "claimed_last_start": 23,
+        "actual_last_start": 25
+      }
+    },
+    {
+      "error_type": "PROCEDURAL_ERROR",
+      "observation": "(1 to 23)",
+      "justification": "The explicitly claimed exhaustive search domain omits valid candidate windows. This classifies the stated procedure, not hidden execution or the correct final match.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "dna_length": 28,
+        "motif_length": 4,
+        "valid_window_count": 25,
+        "claimed_last_start": 23,
+        "actual_last_start": 25
+      }
+    }
+  ],
+  "419cf8f0f194f270926b0ca82a494fb426bd6eff56728694f2899a802c9c7289": [
+    {
+      "error_type": "SEQUENCE_MANIPULATION_ERROR",
+      "observation": "GGC, CAA, UGC, GAG, CUU, GCU, and UGA",
+      "justification": "Explicitly listed codons do not match the supplied RNA grouped from one-based frame 2. This identifies an observable grouping/indexing error, not an assumed conceptual cause.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "GGC",
+          "CAA",
+          "UGC",
+          "GAG",
+          "CUU",
+          "GCU",
+          "UGA"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "GQCELA",
+        "observed_final_protein": "GQCELA",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "GGC, CAA, UGC, GAG, CUU, GCU, and UGA",
+      "justification": "The explanation falsely identifies these as the in-frame codons; the input has no in-frame stop codon.",
+      "provisional": false,
+      "source": "final_explanation",
+      "deterministic_check": {
+        "claimed_codons": [
+          "GGC",
+          "CAA",
+          "UGC",
+          "GAG",
+          "CUU",
+          "GCU",
+          "UGA"
+        ],
+        "actual_in_frame_codons": [
+          "GGC",
+          "CAU",
+          "UGC",
+          "GAG",
+          "CUA",
+          "GGC",
+          "UUG",
+          "ACA"
+        ],
+        "standard_code_translation_of_claimed_codons": "GQCELA",
+        "observed_final_protein": "GQCELA",
+        "reference_protein": "GHCELGLT",
+        "reference_stop_position": null
+      }
+    }
+  ]
+}
