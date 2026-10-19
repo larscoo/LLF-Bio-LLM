@@ -1,0 +1,49 @@
+{
+  "e5a73d4ee60e58e392ea3841c4e6cd4c5b9ba56380a9497c74c5713afb8ff06c": [],
+  "d585bbfa4ee019c507f66bf1298beb573936775baf69d65ed211b9ebf0902de4": [],
+  "69359741532038be876ae380b2d54e7d3c4df6694f7433d5478a0aa204e8e423": [],
+  "793d00b1ebdfa623f84e2cc3a996cc762e07c600cda52206c8d497f54c768248": [],
+  "31a2f5c2e6b134a6f046a9970ebfa124f0ea09f2db20eaed9c148c4be22704c2": [],
+  "efe63e372e85e88dec65027ff1ac4318e163d85930c25762ac8380ec1e2ea621": [
+    {
+      "error_type": "FINAL_ANSWER_INCONSISTENCY",
+      "observation": "Sum = 3 + 6 + 9 + 8 = 26.",
+      "source": "final_explanation",
+      "provisional": false,
+      "justification": "The public explanation explicitly computes 26 from 3+6+9+8; the explicit scalar answer field is 59. This diagnoses a response-level inconsistency, not an explanation error inferred solely from a reference mismatch.",
+      "deterministic_check": {
+        "explicit_answer": 59,
+        "explicit_sum": 26,
+        "path_edge_lengths": [
+          3,
+          6,
+          9,
+          8
+        ],
+        "reference_distance": 26
+      }
+    },
+    {
+      "error_type": "SCIENTIFIC_CLAIM_ERROR",
+      "observation": "Root -> Node A (length 12). Node A splits into T6 (dist 1) and Node B (rest).",
+      "source": "final_explanation",
+      "provisional": true,
+      "justification": "The input root has T6:1 and the clade (T14:3, ...):12 as its two children. T6 is not a child of that 12-edge clade. The explanation mixes contradictory parses and later gives the correct leaf path; whether this reflects an abandoned parse versus an endorsed scientific claim requires human adjudication.",
+      "deterministic_check": {
+        "input_newick": {
+          "newick": "(T6:1,(T14:3,(T19:8,(T15:8,T17:8):9):6):12);",
+          "taxon_1": "T14",
+          "taxon_2": "T17"
+        },
+        "root_children": [
+          "T6",
+          "clade containing T14, T19, T15, T17"
+        ],
+        "clade_edge_to_root": 12
+      }
+    }
+  ],
+  "39f53496db56172b9e242dcfdbc294c3200e5d48e7acec376417e8cf715ccb9d": [],
+  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [],
+  "40ae60142d7db6174d63c9ded38e109a6b497740785f00f8b3de00455bb2deee": []
+}

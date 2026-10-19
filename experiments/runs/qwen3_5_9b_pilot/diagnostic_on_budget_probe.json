@@ -1,0 +1,47 @@
+{
+  "kind": "capability_diagnostic_not_primary",
+  "timestamp": "2026-10-18T16:55:42.639010+00:00",
+  "url": "http://127.0.0.1:1234/api/v1/chat",
+  "timeout_seconds": 120,
+  "request": {
+    "model": "qwen/qwen3.5-9b",
+    "system_prompt": "You are a helpful assistant.",
+    "input": "Compute 17 multiplied by 19. Return JSON with product and a brief explanation.",
+    "stream": false,
+    "store": false,
+    "integrations": [],
+    "reasoning": "on",
+    "context_length": 4096,
+    "max_output_tokens": 256,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 1.5,
+    "reasoning_budget": 16
+  },
+  "status": "returned",
+  "api_response": {
+    "model_instance_id": "qwen/qwen3.5-9b:2",
+    "output": [
+      {
+        "type": "reasoning",
+        "content": "I need to compute 17 × 19 and return a JSON response with the product and a brief explanation.\n\n17 × 19 = ?\n\nLet me calculate:\n17 × 19 = 17 × (20 - 1) = 17 × 20 - 17 = 340 - 17 = 323\n\nOr:\n  17\n× 19\n----\n 153 (17 × 9)\n 170 (17 × 10, shifted)\n----\n 323\n\nSo 17 × 19 = 323\n\nNow I need to create a JSON response with:\n- product: 323\n- explanation: Brief explanation of the calculation\n"
+      },
+      {
+        "type": "message",
+        "content": "\n\n```json\n{\n  \"product\": 323,\n  \"explanation\": \"17 multiplied by 19 equals 323. This can be calculated by breaking 19 into 20 minus 1: 17 × (20 - 1) = (17 × 20) - 17 = 3"
+      }
+    ],
+    "stats": {
+      "input_tokens": 40,
+      "total_output_tokens": 255,
+      "reasoning_output_tokens": 175,
+      "tokens_per_second": 40.962044344231494,
+      "time_to_first_token_seconds": 0.186
+    }
+  },
+  "raw_api_body": "{\n  \"model_instance_id\": \"qwen/qwen3.5-9b:2\",\n  \"output\": [\n    {\n      \"type\": \"reasoning\",\n      \"content\": \"I need to compute 17 × 19 and return a JSON response with the product and a brief explanation.\\n\\n17 × 19 = ?\\n\\nLet me calculate:\\n17 × 19 = 17 × (20 - 1) = 17 × 20 - 17 = 340 - 17 = 323\\n\\nOr:\\n  17\\n× 19\\n----\\n 153 (17 × 9)\\n 170 (17 × 10, shifted)\\n----\\n 323\\n\\nSo 17 × 19 = 323\\n\\nNow I need to create a JSON response with:\\n- product: 323\\n- explanation: Brief explanation of the calculation\\n\"\n    },\n    {\n      \"type\": \"message\",\n      \"content\": \"\\n\\n```json\\n{\\n  \\\"product\\\": 323,\\n  \\\"explanation\\\": \\\"17 multiplied by 19 equals 323. This can be calculated by breaking 19 into 20 minus 1: 17 × (20 - 1) = (17 × 20) - 17 = 3\"\n    }\n  ],\n  \"stats\": {\n    \"input_tokens\": 40,\n    \"total_output_tokens\": 255,\n    \"reasoning_output_tokens\": 175,\n    \"tokens_per_second\": 40.962044344231494,\n    \"time_to_first_token_seconds\": 0.186\n  }\n}",
+  "duration_seconds": 5.533453166000072
+}
