@@ -7,6 +7,7 @@ from pathlib import Path
 from dataset_pipeline.rubrics import new_assessment, validate_assessment
 from .backends import LMStudioBackend, create_backend
 from .http_client import BackendError
+from .paths import resolve_dataset, resolve_recorded_file
 from .run import (ROOT, PROMPT_FILE, prepare, execute, read_json, write_json, digest,
                   configuration_digest, now)
 
@@ -75,12 +76,7 @@ def prepare_controlled(baseline=BASELINE, dataset=ROOT / "datasets/pilot_v3",
     baseline, dataset = Path(baseline), Path(dataset)
     old, rows, responses = baseline_data(baseline)
     full = {r["id"]: r for r in map(json.loads, (dataset / "dataset.jsonl").read_text().splitlines())}
-    old_dataset = Path(old["dataset"]["directory"])
-    if digest(old_dataset / "manifest.json") != old["dataset"]["manifest_sha256"]:
-        raise ValueError("Run 2 source dataset manifest changed.")
-    for name, expected in old["dataset"]["files_sha256"].items():
-        if digest(old_dataset / name) != expected:
-            raise ValueError(f"Run 2 source dataset artifact changed: {name}")
+    old_dataset = resolve_dataset(old["dataset"])
     original = {r["id"]: r for r in map(json.loads, (old_dataset / "dataset.jsonl").read_text().splitlines())}
     for row in rows:
         for field in ("input", "question", "task_type"):
@@ -131,14 +127,32 @@ class GuardedBackend(LMStudioBackend):
         return info
 
 
+def comparison_baseline(plan):
+    recorded = str(Path(plan["baseline"]) / "config.json")
+    expected = plan["historical_sha256"].get(recorded)
+    if expected is None:
+        raise ValueError("Baseline configuration hash missing from historical inventory.")
+    return resolve_recorded_file(recorded, expected).parent
+
+
+def changed_historical_files(inventory):
+    changed = []
+    for recorded, expected in inventory.items():
+        try:
+            resolve_recorded_file(recorded, expected)
+        except ValueError:
+            changed.append(recorded)
+    return changed
+
+
 def write_comparison(directory):
     directory = Path(directory)
     plan, config = read_json(directory / "comparison_plan.json"), read_json(directory / "config.json")
-    baseline = Path(plan["baseline"])
+    baseline = comparison_baseline(plan)
     old, selected, before = baseline_data(baseline)
     after = [json.loads(line) for line in (directory / "responses.jsonl").read_text().splitlines()]
     by_id = {r["task_id"]: r for r in after}
-    dataset = Path(config["dataset"]["directory"])
+    dataset = resolve_dataset(config["dataset"])
     full = {r["id"]: r for r in map(json.loads, (dataset / "dataset.jsonl").read_text().splitlines())}
     comparison, templates2, templates3 = [], [], []
     for row, run2 in zip(selected, before):
@@ -157,7 +171,7 @@ def write_comparison(directory):
             "run2_historical_assessment": plan["historical_review"], "fresh_assessment_rubric": "1.1", "explanation_quality_comparison": "pending_manual_annotation"})
     for name, templates in (("run2_assessments.v1.1.jsonl", templates2), ("run3_assessments.v1.1.jsonl", templates3)):
         (directory / name).write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in templates), encoding="utf-8")
-    changed = [p for p, expected in plan["historical_sha256"].items() if not Path(p).is_file() or digest(p) != expected]
+    changed = changed_historical_files(plan["historical_sha256"])
     report = {"created_at": now(), "plan": plan, "comparison": comparison,
               "run2_correct": sum(r["answer_correct"] is True for r in before),
               "run3_correct": sum(r["answer_correct"] is True for r in after),
@@ -187,7 +201,7 @@ def write_comparison(directory):
 def conduct(directory):
     directory = Path(directory)
     plan, config = read_json(directory / "comparison_plan.json"), read_json(directory / "config.json")
-    old, _, _ = baseline_data(Path(plan["baseline"]))
+    old, _, _ = baseline_data(comparison_baseline(plan))
     backend = GuardedBackend(create_backend(config["parameters"]), old["model_metadata"])
     diagnostic_path = directory / "thinking_diagnostic.json"
     # Do not resample diagnostics or experiment outcomes on repeated execution.

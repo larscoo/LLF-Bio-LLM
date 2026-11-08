@@ -8,7 +8,8 @@ import shutil
 
 from dataset_pipeline.rubrics import new_assessment, validate_assessment
 from .backends import create_backend
-from .controlled_pilot import identity_comparison
+from .controlled_pilot import identity_comparison, changed_historical_files
+from .paths import resolve_dataset
 from .http_client import BackendError
 from .run import (ROOT, _collect, digest, now, read_json, run_lock, summarize,
                   write_json)
@@ -70,6 +71,7 @@ def prepare_repair(directory=DEFAULT_RUN):
         if (directory / "repair_manifest.json").exists():
             raise ValueError("Repair already prepared; inspect its manifest and use --execute-prepared.")
         config = read_json(directory / "config.json")
+        resolve_dataset(config["dataset"])
         selected = read_json(directory / "selected_tasks.json")["tasks"]
         original = records(directory / "responses.jsonl")
         if len(original) != 7 or [r["task_id"] for r in original] != [r["id"] for r in selected]:
@@ -127,7 +129,7 @@ def publish(directory, manifest):
     selected = read_json(backup / "selected_tasks.json")["tasks"]
     original, active = active_results(directory, manifest)
     ids = [r["id"] for r in selected]
-    full = {r["id"]: r for r in records(Path(config["dataset"]["directory"]) / "dataset.jsonl")}
+    full = {r["id"]: r for r in records(resolve_dataset(config["dataset"]) / "dataset.jsonl")}
     changed = {ident for ident, attempts in manifest["attempts"].items() if attempts}
     root = directory / "repair_revisions"
     root.mkdir(exist_ok=True)
@@ -201,7 +203,7 @@ def publish(directory, manifest):
                          "parameters": r.get("generation_parameters") or {"requested": config["parameters"], "submitted": config["effective_configuration"]["submitted_options"]}})
     (staging / "generation_metadata.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in metadata))
     unchanged = all(line_map(staging / "responses.jsonl")[i] == line_map(backup / "responses.jsonl")[i] for i in ids if i not in changed)
-    protected_changed = [p for p, expected in manifest["protected_historical_sha256"].items() if digest(p) != expected]
+    protected_changed = changed_historical_files(manifest["protected_historical_sha256"])
     checks = {"tasks": 7, "ordered_ids_unchanged": ids == [r["task_id"] for r in ordered],
               "completed_samples_byte_identical": unchanged, "protected_historical_files_changed": protected_changed,
               "thinking_confirmed_active_samples": sum(r.get("effective_thinking") is True for r in ordered),
@@ -240,6 +242,7 @@ def execute_repair(directory=DEFAULT_RUN, backend=None):
             if digest(backup / name) != expected:
                 raise ValueError(f"Backup hash mismatch: {name}")
         config = read_json(backup / "config.json")
+        resolve_dataset(config["dataset"])
         for name, expected in config["source_sha256"].items():
             if name.startswith(("reference_solvers/", "benchmark/")) or name.endswith(("schema.py", "bioinformatics_explanation_v1.txt")):
                 if digest(ROOT / name) != expected:

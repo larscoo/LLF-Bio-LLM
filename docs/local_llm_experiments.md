@@ -213,6 +213,29 @@ An OS advisory lock prevents concurrent writers and is released on process exit.
 The implementation targets macOS/Linux (`fcntl`); native Windows needs a future
 lock adapter. New runs with the same selection may be used for explicit repeats.
 
+## Moving the repository to another computer
+
+Recorded absolute paths remain historical provenance and are never rewritten by
+path resolution. Controlled-pilot preparation/comparison and Run 3 repair resolve
+missing dataset paths against immediate directories under the current repository's
+`datasets/`. Exactly one candidate must match both the recorded manifest SHA-256
+and every recorded data-file SHA-256. Renamed datasets are supported; missing,
+modified or ambiguous copies fail explicitly. An existing recorded directory with
+changed contents is rejected rather than replaced with another copy.
+
+Missing baseline and historical-inventory file paths are resolved by their
+repository-relative suffix and recorded SHA-256. The longest matching suffix is
+preferred so archived source snapshots remain distinct from current source files.
+Existing files with changed hashes still fail preservation checks. Resolution
+performs no writes to configurations, datasets, manifests or historical results.
+
+Copy the historical `experiments/` artifacts as well as all dataset versions when
+moving the project, then run the offline tests and dataset validation below.
+Model/server identity checks and source-hash checks remain in force: moving files
+does not make an old LM Studio run compatible with Ollama or authorize resampling.
+Changing inference code still requires a new run under the shared runner's resume
+policy.
+
 ## Tests and implementation map
 
 ```sh
