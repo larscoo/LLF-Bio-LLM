@@ -82,7 +82,8 @@ class OllamaBackend:
         usage = {key: api.get(key) for key in ("prompt_eval_count", "eval_count", "total_duration", "load_duration", "prompt_eval_duration", "eval_duration", "done_reason", "created_at")}
         usage.update(input_tokens=api.get("prompt_eval_count"), output_tokens=api.get("eval_count"))
         reasoning = message.get("thinking")
-        return BackendResponse(message["content"], api.get("model", self.info["model"]), "completed",
+        return BackendResponse(message["content"], api.get("model", self.info["model"]),
+            "output_truncated" if api.get("done_reason") == "length" else "completed",
             time.perf_counter() - started, usage, self.info,
             {"finish_reason": api.get("done_reason"), "thinking_control_warning": "Thinking output present despite think=false." if effective["thinking"]["effective"] is False and reasoning else None}, raw, api, reasoning)
 

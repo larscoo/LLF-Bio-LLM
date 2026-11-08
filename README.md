@@ -54,13 +54,13 @@ to rebind an existing dataset safely; old criterion scores are never copied.
 python3 -m dataset_pipeline.validate --run-tests --report docs/dataset_validation_v3.json
 ```
 
-## Deterministische Referenz-Solver
+## Deterministic reference solvers
 
-Sechs Bioinformatik-Aufgabentypen mit eingebauten Beispielen, strukturierten
-Ergebnissen und automatisierten Tests. Python ab 3.10; keine externen Abhängigkeiten.
+Six bioinformatics task types with built-in examples, structured results and
+automated tests. Requires Python 3.10 or later; no external dependencies.
 
-Die Aufgabenvariablen im Bereich **AUFGABE HIER EINTRAGEN** des jeweiligen Skripts
-ändern und das Skript starten, beispielsweise:
+Edit the task variables in the **AUFGABE HIER EINTRAGEN** section of the relevant
+script, then run it, for example:
 
 ```sh
 python3 reference_solvers/transkription.py
@@ -71,103 +71,101 @@ python3 reference_solvers/alignment.py
 python3 reference_solvers/phylogenetik.py
 ```
 
-→ siehe: [Aufgab entypen, Konventionen, gelöste Beispiele und Prüfverfahren](docs/aufgabentypen_und_referenzsolver.md)
+See [task types, conventions, worked examples and validation methods](docs/aufgabentypen_und_referenzsolver.md).
 
-Alle Tests einschliesslich der sechs ausführbaren Beispiele:
+Run all tests, including the six executable examples:
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
 
-Die Solver prüfen Endantworten und strukturierte Zwischenwerte. Eine vollständige
-automatische Bewertung beliebiger natürlichsprachlicher Erklärungen leisten sie nicht.
+The solvers check final answers and structured intermediate values. They do not
+provide a complete automatic assessment of arbitrary natural-language explanations.
 
-## Dateien und Funktionsweise
+## Files and how they work
 
-Die sechs Solver funktionieren nach demselben Prinzip: **Oben die Aufgabenvariablen
-ändern, Datei starten, Ergebnis und Zwischenschritte erhalten.** Die
-Berechnung steckt jeweils in Funktionen, die sich auch importieren lassen.
+All six solvers follow the same pattern: **Edit the task variables at the top,
+run the file, and obtain the result and intermediate steps.** The calculations
+are implemented as functions that can also be imported.
 
-| Datei | Wie sie funktioniert |
+| File | How it works |
 | --- | --- |
-| [transkription.py](reference_solvers/transkription.py) | Liest DNA, Strangtyp und Richtung. Dreht die Sequenz bei Bedarf um. Beim codierenden Strang ersetzt sie T durch U; bei der Matrize bildet sie die komplementären RNA-Basen. Ergebnis ist immer RNA in 5′→3′. |
-| [hamming.py](reference_solvers/hamming.py) | Prüft, ob beide DNA-Sequenzen gleich lang sind. Vergleicht dann Position für Position und sammelt unterschiedliche Basenpaare. Die Anzahl dieser Unterschiede ist die Hamming-Distanz. |
-| [translation.py](reference_solvers/translation.py) | Zerlegt RNA ab dem gewählten Leseraster in Dreiergruppen. Schlägt jedes Codon in der genetischen Codontabelle nach und baut die Aminosäuresequenz auf. Beim ersten Stoppcodon endet die Übersetzung. Unvollständige Codons verursachen je nach Einstellung einen Fehler oder werden protokolliert und ignoriert. |
-| [motivsuche.py](reference_solvers/motivsuche.py) | Schiebt ein Fenster mit der Länge des Motivs jeweils eine Base weiter durch die DNA. Vergleicht jedes Fenster mit dem Motiv und speichert passende Startpositionen. Dadurch werden auch überlappende Treffer gefunden. |
-| [alignment.py](reference_solvers/alignment.py) | Baut eine Needleman–Wunsch-Matrix auf: Jede Zelle enthält den besten Score für zwei Sequenzpräfixe. Ein Rückweg durch die Matrix erzeugt ein optimales Alignment. `check_alignment()` prüft zusätzlich eingereichte Alignments auf gültige Struktur, richtigen Score und Optimalität. |
-| [phylogenetik.py](reference_solvers/phylogenetik.py) | Liest den Newick-Text in eine Baumstruktur mit Eltern- und Kindknoten ein. Für Distanzen findet es den Verbindungspfad und summiert dessen Astlängen. Für Verwandtschaft vergleicht es die jüngsten gemeinsamen Vorfahren – unabhängig von den Astlängen. |
+| [transkription.py](reference_solvers/transkription.py) | Reads DNA, strand type and direction. Reverses the sequence when necessary. For a coding strand, replaces T with U; for a template strand, generates complementary RNA bases. The result is always RNA in the 5′→3′ direction. |
+| [hamming.py](reference_solvers/hamming.py) | Checks that both DNA sequences have equal length. Compares them position by position and collects mismatched base pairs. The number of mismatches is the Hamming distance. |
+| [translation.py](reference_solvers/translation.py) | Splits RNA into groups of three from the selected reading frame. Looks up each codon in the genetic code table and builds the amino acid sequence. Translation ends at the first stop codon. Depending on the setting, incomplete codons cause an error or are logged and ignored. |
+| [motivsuche.py](reference_solvers/motivsuche.py) | Slides a window of the motif's length along the DNA, one base at a time. Compares each window with the motif and records matching start positions, including overlapping matches. |
+| [alignment.py](reference_solvers/alignment.py) | Builds a Needleman–Wunsch matrix, with each cell containing the best score for two sequence prefixes. A traceback through the matrix produces an optimal alignment. `check_alignment()` also checks submitted alignments for valid structure, correct score and optimality. |
+| [phylogenetik.py](reference_solvers/phylogenetik.py) | Parses Newick text into a tree with parent and child nodes. For distances, finds the connecting path and sums its branch lengths. For relatedness, compares the most recent common ancestors independently of branch lengths. |
 
-Die unterstützenden Dateien:
+Supporting files:
 
-| Datei | Aufgabe |
+| File | Purpose |
 | --- | --- |
-| [_common.py](reference_solvers/_common.py) | Gemeinsame Hilfsfunktionen: Sequenzalphabet prüfen, Texttabellen formatieren, Text-/JSON-Ausgabe auswählen und Eingabefehler verständlich melden. |
-| [\_\_init\_\_.py](reference_solvers/__init__.py) | Kennzeichnet `reference_solvers` als Python-Paket; enthält selbst keine Berechnung. |
-| [tests/test_reference_solvers.py](tests/test_reference_solvers.py) | Prüft Beispiele, Randfälle und ungültige Eingaben. Kontrolliert Alignments zusätzlich durch vollständiges Ausprobieren kleiner Fälle und Baumdistanzen mit einem separaten Graphverfahren. |
-| [docs/aufgabentypen_und_referenzsolver.md](docs/aufgabentypen_und_referenzsolver.md) | Erklärt Aufgaben, Annahmen, Algorithmen, Beispiele, Ausgabeformate und Grenzen ausführlich. |
+| [_common.py](reference_solvers/_common.py) | Shared helpers for sequence alphabet validation, text table formatting, text/JSON output selection and readable input error messages. |
+| [\_\_init\_\_.py](reference_solvers/__init__.py) | Marks `reference_solvers` as a Python package; contains no calculations. |
+| [tests/test_reference_solvers.py](tests/test_reference_solvers.py) | Tests examples, edge cases and invalid inputs. Also checks alignments by exhaustive enumeration of small cases and tree distances using a separate graph-based method. |
+| [docs/aufgabentypen_und_referenzsolver.md](docs/aufgabentypen_und_referenzsolver.md) | Explains the tasks, assumptions, algorithms, examples, output formats and limitations in detail. |
 
-### Lesbare Ausgabe und JSON
+### Readable output and JSON
 
-Alle sechs Skripte zeigen standardmässig lesbare Textberichte mit Eingabe,
-Endantwort und den wesentlichen Zwischenschritten:
+By default, all six scripts produce readable text reports containing the input,
+final answer and key intermediate steps:
 
-- Transkription: Orientierung, Transformationsregel und Basenzuordnungen.
-- Hamming-Distanz: markierte Abweichungen und eine Tabelle der Basenpaare.
-- Translation: Codontabelle mit Zuordnungen, Stopp und gegebenenfalls Resten.
-- Motivsuche: Trefferpositionen und geprüfte Fenster.
-- Alignment: ausgerichtete Sequenzen, Spaltenbewertung, DP-Matrix und Vorschlagsprüfung.
-- Phylogenetik: Baumdarstellung, Verbindungspfade und Verwandtschaftserklärung.
+- Transcription: orientation, transformation rule and base mappings.
+- Hamming distance: highlighted mismatches and a table of base pairs.
+- Translation: codon mappings, stop codon and any remaining bases.
+- Motif search: match positions and checked windows.
+- Alignment: aligned sequences, column scores, DP matrix and candidate validation.
+- Phylogenetics: tree visualization, connecting paths and relatedness explanation.
 
-JSON dient der automatischen Benchmark-Auswertung:
-Programme können Endantworten und Zwischenwerte damit direkt einlesen,
-speichern und vergleichen. Die Textberichte erleichtern das Prüfen von Hand.
+JSON supports automated benchmark evaluation: programs can directly read, store
+and compare final answers and intermediate values. Text reports make manual
+inspection easier.
 
-### Baumdarstellung
+### Tree visualization
 
-`phylogenetik.py` zeigt standardmässig einen Baum, die Distanzrechnungen mit
-Verbindungspfaden und eine verständliche Erklärung der Verwandtschaft.
-Interne Knoten erhalten in der Darstellung kurze Bezeichnungen wie `V1` und `V2`;
-die Zuordnung zu den ursprünglichen Knotennamen steht unter dem Baum.
+By default, `phylogenetik.py` displays a tree, distance calculations with their
+connecting paths, and a readable explanation of relatedness. Internal nodes use
+short labels such as `V1` and `V2`; their original node names are listed below the tree.
 
-Im Aufgabenbereich jedes Skripts lässt sich mit `AUSGABEFORMAT = "json"` wieder die vollständige
-JSON-Ausgabe einschalten. Der Standard ist `AUSGABEFORMAT = "text"`.
-Alle Berechnungsfunktionen liefern unabhängig vom Ausgabeformat weiterhin strukturierte Ergebnisse.
+Set `AUSGABEFORMAT = "json"` in each script's task section to enable full JSON
+output. The default is `AUSGABEFORMAT = "text"`. All calculation functions return
+structured results regardless of the output format.
 
-## Gespeicherte Benchmark-Antworten auswerten
+## Evaluate saved benchmark answers
 
-Die lokale Auswertung vergleicht strukturierte Antworten mit den Referenz-Solvern.
-Sie berichtet korrekte Endantworten und vorab festgelegte Pflichtschritte getrennt.
-Fehlende Antworten bleiben im Nenner; alternative optimale Alignments werden akzeptiert.
-Es werden keine Modelle aufgerufen und keine Freitext-Erklärungen automatisch bewertet.
+The local evaluator compares structured answers with the reference solvers.
+It reports correct final answers separately from predefined required steps.
+Missing answers remain in the denominator; alternative optimal alignments are
+accepted. No models are called and no free-text explanations are automatically assessed.
 
 ```sh
 python3 benchmark/evaluate.py
 python3 benchmark/evaluate.py --aufgaben benchmark/examples/aufgaben.json --antworten benchmark/examples/antworten.json --bericht auswertung.json
 ```
 
-Ohne Parameter laufen acht Beispielaufgaben mit zwei **synthetischen Antwortläufen**;
-diese sind keine echten Modellergebnisse. Eigene Dateien lassen sich oben im Skript
-oder über die CLI-Parameter einstellen.
+Without parameters, the evaluator runs eight example tasks with two **synthetic
+answer runs**; these are not real model results. Custom files can be configured
+at the top of the script or through CLI arguments.
 
-| Datei | Aufgabe |
+| File | Purpose |
 | --- | --- |
-| [benchmark/evaluate.py](benchmark/evaluate.py) | Berechnet Referenzen, prüft Antworten und Zwischenwerte und erstellt Text-/JSON-Berichte. |
-| [benchmark/examples/aufgaben.json](benchmark/examples/aufgaben.json) | Acht kleine Aufgaben mit Eingaben und vorab festgelegten Pflichtschritten. |
-| [benchmark/examples/antworten.json](benchmark/examples/antworten.json) | Ein korrektes und ein absichtlich fehlerhaftes synthetisches Antwortbeispiel. |
-| [tests/test_benchmark.py](tests/test_benchmark.py) | Prüft Bewertungsregeln, Fehlerfälle und den JSON-Export. |
-| [docs/benchmark_auswertung.md](docs/benchmark_auswertung.md) | Dateiformate, erlaubte Antwortfelder, Kennzahlen, Grenzen und Anleitung für eigene Läufe. |
+| [benchmark/evaluate.py](benchmark/evaluate.py) | Computes references, checks answers and intermediate values, and creates text/JSON reports. |
+| [benchmark/examples/aufgaben.json](benchmark/examples/aufgaben.json) | Eight small tasks with inputs and predefined required steps. |
+| [benchmark/examples/antworten.json](benchmark/examples/antworten.json) | One correct and one deliberately incorrect synthetic answer run. |
+| [tests/test_benchmark.py](tests/test_benchmark.py) | Tests evaluation rules, error cases and JSON export. |
+| [docs/benchmark_auswertung.md](docs/benchmark_auswertung.md) | Documents file formats, allowed answer fields, metrics, limitations and custom runs. |
 
-### Einheitliches Antwortformat für verschiedene LLMs
+### A shared response format for different LLMs
 
-Für spätere Modelltests kann jedem LLM dieselbe Aufgabe mit der Anweisung gegeben
-werden: **„Antworte ausschliesslich mit einem JSON-Objekt im vorgegebenen Schema,
-ohne Markdown-Codeblock oder zusätzlichen Text.“** Die verlangten Felder und
-Zwischenwerte müssen vor den Tests festgelegt und allen Modellen gleich vorgegeben
-werden. Die tatsächlich bewerteten Pflichtschritte stehen in `pruefschritte` der
-Aufgabendatei.
+For subsequent model tests, each LLM can receive the same task with the instruction:
+**“Respond only with a JSON object matching the provided schema, without a Markdown
+code block or additional text.”** Required fields and intermediate values must be
+defined before testing and specified identically for all models. The required steps
+actually assessed are listed in `pruefschritte` in the task file.
 
-Eine ausgefüllte Beispielantwort für die Hamming-Aufgabe sieht so aus (die
-Lösungswerte werden dem Modell natürlich nicht vorgegeben):
+A completed example answer for a Hamming task looks like this (the solution values
+are not provided to the model):
 
 ```json
 {
@@ -178,37 +176,304 @@ Lösungswerte werden dem Modell natürlich nicht vorgegeben):
   "zwischenschritte": {
     "positionen": [2, 5]
   },
-  "erklaerung": "Die Sequenzen unterscheiden sich an Position 2 und 5."
+  "erklaerung": "The sequences differ at positions 2 and 5."
 }
 ```
 
-Das LLM liefert den Antworttext. Dieser kann zunächst manuell und später durch
-ein Testprogramm gespeichert werden. Eine automatische LLM-Anbindung ist noch
-nicht implementiert. Das einzelne Antwortobjekt wird in die Liste `antworten`
-eines Laufs innerhalb der Antwortdatei eingetragen; das vollständige Dateiformat
-zeigt die [Anleitung](docs/benchmark_auswertung.md#eigene-aufgaben-und-antworten).
-Die Werte beim Übertragen unverändert übernehmen und die Originalausgabe aufbewahren.
+The LLM produces the response text, which can initially be saved manually and
+later by a test program. An automatic LLM connection is not yet implemented for
+this example workflow. Add each answer object to a run's `antworten` list in the
+answer file; the [guide](docs/benchmark_auswertung.md#eigene-aufgaben-und-antworten)
+shows the complete file format. Preserve the values exactly when transferring
+them and retain the original output.
 
-### Mehrere Antworten zur gleichen Aufgabe
+### Multiple answers to the same task
 
-Das Skript unterstützt verschiedene Modelle und wiederholte Versuche durch
-getrennte Einträge in `laeufe`, beispielsweise mit diesen Lauf-IDs:
+The script supports different models and repeated attempts through separate
+entries in `laeufe`, for example with these run IDs:
 
 - `modell-a-versuch-1`
 - `modell-b-versuch-1`
 - `modell-a-versuch-2`
 
-Alle Läufe verwenden dieselbe Aufgaben-ID, etwa `hamm-1`, und werden gegen dieselbe
-Referenz geprüft. **Pro Lauf darf jede Aufgabe nur einmal vorkommen.** Weitere
-Antworten desselben Modells benötigen eigene Lauf-IDs. Das Feld `modell` bezeichnet
-das verwendete Modell; die Lauf-ID identifiziert den jeweiligen Versuch.
-Die Auswertung berichtet jeden Lauf separat sowie Ergebnisse je Aufgabentyp.
+All runs use the same task ID, such as `hamm-1`, and are checked against the same
+reference. **Each task may occur only once per run.** Additional answers from the
+same model require separate run IDs. The `modell` field identifies the model;
+the run ID identifies the attempt. Evaluation reports each run separately and
+breaks down results by task type.
 
-Auch unterschiedliche korrekte Lösungen werden berücksichtigt: Alternative
-optimale Alignments werden akzeptiert. Bei Baumvorfahren ist die Reihenfolge der
-genannten Nachfahrentaxa unerheblich. Andere Felder müssen den dokumentierten
-Konventionen entsprechen, beispielsweise Motivpositionen in aufsteigender Reihenfolge.
+Different correct solutions are also supported: alternative optimal alignments
+are accepted. For tree ancestors, the order of descendant taxa does not matter.
+Other fields must follow the documented conventions, such as motif positions in
+ascending order.
 
-Bewertet werden die strukturierten Antworten und Zwischenwerte. Das freie Feld
-`erklaerung` wird **nicht automatisch bewertet**; aus einer korrekten Endantwort
-lässt sich deshalb keine korrekte natürlichsprachliche Erklärung ableiten.
+Evaluation covers structured answers and intermediate values. The free-text
+`erklaerung` field is **not automatically assessed**; a correct final answer does
+not establish that its natural-language explanation is correct.
+
+## Restore Mercury after a complete reset
+
+This guide restores the project on `mercury.fhgr.ch` under `/scratch/coolslars`.
+Last updated: 8 November 2026. The [Mercury overview](mercury_artifacts/README.md)
+contains the results collected so far and describes the saved archives.
+
+**Prerequisites:** The server is operational, VPN and Termius login work, and
+Python >= 3.10, `venv`, Slurm and NVIDIA drivers are available. The project package
+does not install this infrastructure. Downloading the Ollama distribution also
+requires `curl`, `tar` and `zstd`. Contact the FHGR administrators if required
+system tools are missing.
+
+### 1. Select local backups and upload them to Mercury
+
+On the Mac, the project archives are stored here:
+
+```text
+/Volumes/fhgr/Code-Projekte/LLF-Bio-LLM/mercury_artifacts/archives/
+```
+
+For the current snapshot, you need:
+
+- `LLF-Bio-LLM-mercury-v2.tar.gz` and its matching `.sha256` file.
+- To restore previous results, also upload `LLF-Bio-LLM-ergebnisse-reviewed-20261108.tar.gz` and its `.sha256` file.
+
+In Termius, open an SSH session to `mercury.fhgr.ch` as `coolslars` and run:
+
+```bash
+mkdir -p /scratch/coolslars
+```
+
+In Termius SFTP, select the local archive folder on the left and `/scratch/coolslars`
+on the right. Upload the required archives and checksums. This uses the credentials
+saved in Termius; a separately configured SSH key on the Mac is not required.
+
+### 2. Verify the package, extract it and create the Python environment
+
+From here on, run every command **in the terminal on Mercury**. Stop and investigate
+any error. The extraction commands below assume a fresh destination after a reset.
+If the package directory already exists, back it up and rename it first to avoid
+overwriting files.
+
+```bash
+cd /scratch/coolslars
+sha256sum -c LLF-Bio-LLM-mercury-v2.tar.gz.sha256
+tar -xzf LLF-Bio-LLM-mercury-v2.tar.gz
+bash /scratch/coolslars/LLF-Bio-LLM-mercury/setup.sh
+```
+
+Setup verifies the package files, creates a new `.mercury-venv` without additional
+pip packages, runs all tests and validates the 140 reference answers. All 144 tests
+passed for package v2. Logs are stored under
+`/scratch/coolslars/LLF-Bio-LLM-mercury/runtime/`.
+
+```bash
+cd /scratch/coolslars/LLF-Bio-LLM-mercury/project
+source /scratch/coolslars/LLF-Bio-LLM-mercury/project/.mercury-venv/bin/activate
+python --version
+```
+
+Create the Python environment on the server. Do not copy a macOS environment.
+
+### 3. Restore existing results separately
+
+The base package contains the local project snapshot from the time it was built.
+The new Mercury results are in the separate results backup. Extract it into a
+**new, separate directory** for inspection:
+
+```bash
+cd /scratch/coolslars
+sha256sum -c LLF-Bio-LLM-ergebnisse-reviewed-20261108.tar.gz.sha256
+mkdir /scratch/coolslars/restored-results-20261108
+tar -xzf LLF-Bio-LLM-ergebnisse-reviewed-20261108.tar.gz \
+  -C /scratch/coolslars/restored-results-20261108
+```
+
+Verify the file hashes in the extracted backup:
+
+```bash
+python - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+
+root = Path('/scratch/coolslars/restored-results-20261108')
+manifest = json.loads((root / 'BACKUP_MANIFEST.json').read_text())
+for name, expected in manifest['files_sha256'].items():
+    path = root / name
+    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise SystemExit('Backup verification failed: ' + name)
+print('Backup files are complete and unchanged.')
+PY
+```
+
+The restored runs are now under
+`/scratch/coolslars/restored-results-20261108/project/experiments/runs/` and can be
+analyzed directly there. When transferring them into the active project, copy
+only missing run directories; do not blindly overwrite existing runs. Do not
+automatically resubmit interrupted requests or recorded outcomes. Restoring files
+does not guarantee that old runs are compatible with new model, backend or source
+code versions; resume checks remain active.
+
+### 4. Install Ollama without administrator privileges
+
+The project package contains neither Ollama nor model weights. Install the
+official Linux distribution manually in your own directory:
+
+```bash
+mkdir -p /scratch/coolslars/software/ollama /scratch/coolslars/logs
+cd /scratch/coolslars/software/ollama
+curl -fL --retry 3 \
+  https://ollama.com/download/ollama-linux-amd64.tar.zst \
+  -o ollama-linux-amd64.tar.zst
+tar --zstd -xf ollama-linux-amd64.tar.zst
+export PATH="/scratch/coolslars/software/ollama/bin:$PATH"
+ollama --version
+```
+
+Before the server starts, a warning that no running Ollama instance is reachable
+is expected. The download URL above serves the current version. Previous
+experiments used **Ollama 0.40.15**. To restore that runtime exactly, keep a separate
+copy of the original distribution or obtain the matching official version.
+Document a newer version as a new experimental condition. Do not automatically
+resume historical runs. Source: [official Linux installation guide](https://docs.ollama.com/linux).
+
+### 5. Reserve a GPU through Slurm
+
+Run model inference inside a GPU allocation. The following interactive session
+reserves one A100, eight CPU cores and 64 GB of host RAM for four hours. Keep the
+session open; use a separate batch job script for longer unattended runs.
+
+```bash
+srun --partition=students \
+  --gres=gpu:a100:1 \
+  --ntasks=1 --cpus-per-task=8 --mem=64G \
+  --time=04:00:00 --pty bash
+```
+
+Once the new prompt appears, run the following **inside this GPU session**:
+
+```bash
+/usr/bin/nvidia-smi
+export PATH="/scratch/coolslars/software/ollama/bin:$PATH"
+export OLLAMA_MODELS="/scratch/coolslars/models/ollama"
+export OLLAMA_HOST="127.0.0.1:11435"
+export OLLAMA_NO_CLOUD=1
+mkdir -p "$OLLAMA_MODELS" /scratch/coolslars/logs
+cd /scratch/coolslars/LLF-Bio-LLM-mercury/project
+source /scratch/coolslars/LLF-Bio-LLM-mercury/project/.mercury-venv/bin/activate
+```
+
+`nvidia-smi` should show an A100. Keep the GPU selection set by Slurm; do not
+replace `CUDA_VISIBLE_DEVICES` with a manually chosen device number.
+
+### 6. Start Ollama inside the same GPU session
+
+```bash
+ollama serve > /scratch/coolslars/logs/ollama.log 2>&1 &
+OLLAMA_PID=$!
+sleep 3
+kill -0 "$OLLAMA_PID"
+curl -fsS http://127.0.0.1:11435/api/version
+```
+
+Expect a JSON response containing the version. If the check fails, inspect the
+log before starting any model run:
+
+```bash
+tail -n 60 /scratch/coolslars/logs/ollama.log
+```
+
+An occupied port may indicate another server process. Do not stop another user's
+process or inadvertently use their server. This workflow starts Ollama as a user
+process inside the GPU job; neither `sudo` nor a system-wide startup service is required.
+
+### 7. Load the model and run the first test
+
+Use the same seven-task test without Thinking as a quick starting point:
+
+```bash
+ollama pull qwen3:8b
+ollama list
+ollama --version > /scratch/coolslars/logs/ollama-version.txt
+
+python -m llm_experiments.check_backend \
+  --backend ollama \
+  --endpoint http://127.0.0.1:11435 \
+  --model qwen3:8b --thinking false
+```
+
+Start the run only after a successful backend check:
+
+```bash
+python -m llm_experiments.run \
+  --backend ollama \
+  --endpoint http://127.0.0.1:11435 \
+  --model qwen3:8b \
+  --selection smoke --selection-seed 42 \
+  --thinking false \
+  --temperature 0 --seed 42 \
+  --context-size 8192 --max-tokens 2048 --timeout 300
+
+ollama ps
+```
+
+The runner prints the new directory under `experiments/runs/`. It does not print
+progress updates while individual tasks are running. After the run, `ollama ps`
+should show `100% GPU`. A response can be formally valid and still be scientifically
+incorrect. Raw responses and automatic final-answer evaluations are retained in
+the run directory.
+
+To use Qwen3-32B after the 8B run finishes:
+
+```bash
+ollama stop qwen3:8b
+ollama pull qwen3:32b
+```
+
+Define the models, Thinking settings and budgets before another experiment.
+The previous Thinking smoke tests used a context size of 32,768 and an output
+limit of 16,384 tokens. Even an output limit of 32,768 failed to produce a final
+answer for one 32B transcription task. A larger budget therefore does not
+guarantee completion. The transport timeout and remaining Slurm allocation must
+also accommodate the expected generation time.
+
+### 8. Review results offline and back them up off the server
+
+Review completed runs only; inspect active or interrupted requests first.
+The offline review does not call any models:
+
+```bash
+cd /scratch/coolslars/LLF-Bio-LLM-mercury/project
+python -m llm_experiments.review_ollama --runs-root experiments/runs
+```
+
+Separate reports are stored under `technical_reviews/ollama_truncation_v1/` in
+each run. Original artifacts at the root of each run remain unchanged.
+`done_reason: length` is classified as `output_truncated`; timeouts remain request failures.
+
+Once all your jobs have finished writing their results, create a new backup:
+
+```bash
+cd /scratch/coolslars/LLF-Bio-LLM-mercury
+python3 backup.py \
+  "/scratch/coolslars/LLF-Bio-LLM-ergebnisse-$(date +%Y%m%d-%H%M%S).tar.gz"
+```
+
+Use Termius SFTP to download the new results archive to `mercury_artifacts/archives/`
+on the Mac. It contains results under `project/experiments/`, setup/review logs
+and file hashes. If needed, separately back up other result locations selected
+with `--runs-dir`, Ollama server logs under `/scratch/coolslars/logs/`, the Ollama
+distribution and model weights. **A backup kept only on Mercury is also lost
+during a complete reset.**
+
+### 9. Stop the server process and release the GPU
+
+Once all model requests have finished, run this in the same GPU session:
+
+```bash
+kill "$OLLAMA_PID"
+exit
+```
+
+`exit` closes the shell started by `srun` and releases the GPU allocation.
+Check the remaining job time beforehand from a session using
+`squeue -u "$USER" -o "%.18i %.9P %.10M %.10L %.20j"`.

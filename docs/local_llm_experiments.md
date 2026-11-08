@@ -213,6 +213,37 @@ An OS advisory lock prevents concurrent writers and is released on process exit.
 The implementation targets macOS/Linux (`fcntl`); native Windows needs a future
 lock adapter. New runs with the same selection may be used for explicit repeats.
 
+## Offline review of historical Ollama length stops
+
+The Ollama adapter classifies an explicit `done_reason: "length"` as
+`output_truncated`, including responses whose final content happens to be valid
+JSON. Truncated generations are never assigned final-answer correctness. Earlier
+adapter versions incorrectly classified these as parsing failures or completed
+answers. A token count alone is not used as truncation evidence.
+
+Review completed saved runs without inference:
+
+```sh
+python3 -m llm_experiments.review_ollama --runs-root experiments/runs
+# Or select one or more run directories explicitly:
+python3 -m llm_experiments.review_ollama experiments/runs/YOUR_RUN_ID
+```
+
+Each review is published atomically under
+`RUN/technical_reviews/ollama_truncation_v1/`: `responses.reviewed.jsonl`,
+`summary.reviewed.json`, `review.json`, and a hash manifest. Existing root-level
+artifacts are not rewritten. Unchanged response lines remain byte-identical;
+changed records retain raw API/content/thinking, usage and parsing diagnostics.
+Only status and scientific evaluability are corrected, with explicit review
+provenance. No JSON repair, new model calls, explanation assessment or retry occurs.
+Timeouts remain request failures; missing content alone is not truncation evidence.
+
+Active, incomplete or locked runs are refused. Repeating a review verifies input
+and output hashes and reuses the existing review; changed inputs, reviewer or
+outputs cause an error rather than an overwrite. For reviewed historical results,
+use the separate reviewed summary. Future runs use the corrected adapter. Source
+hash protection still prevents resuming an old run after inference code changes.
+
 ## Moving the repository to another computer
 
 Recorded absolute paths remain historical provenance and are never rewritten by

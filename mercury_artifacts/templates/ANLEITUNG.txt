@@ -1,0 +1,70 @@
+LLF-Bio-LLM auf Mercury wiederherstellen
+
+Das Paket auf dem Mac behalten! Auch /scratch und Home auf Mercury können
+gelöscht werden. Eine Serverkopie ist kein dauerhaftes Backup.
+
+1. Archiv und gleichnamige .sha256-Datei nach /scratch/coolslars hochladen.
+2. In Termius auf Mercury:
+
+   cd /scratch/coolslars
+   sha256sum -c LLF-Bio-LLM-mercury.tar.gz.sha256
+   tar -xzf LLF-Bio-LLM-mercury.tar.gz
+   cd LLF-Bio-LLM-mercury
+   bash setup.sh
+
+In ein frisches Verzeichnis entpacken. Falls LLF-Bio-LLM-mercury bereits
+existiert, zuerst Ergebnisse herunterladen und das alte Verzeichnis umbenennen.
+Das Entpacken über bestehende Dateien könnte lokale Änderungen überschreiben.
+
+Voraussetzung: Linux mit Python >= 3.10 und dem Python-Modul venv.
+Python/Conda, Betriebssystem, GPU-Treiber und Slurm werden vom Server gestellt;
+das Paket enthält kein vollständiges Serverabbild. Das Setup braucht weder Git
+noch pip-Pakete, Internetzugriff oder eine GPU. Es prüft alle Paketdateien,
+erstellt eine neue lokale Python-Umgebung und führt die Tests und die
+Dataset-Validierung aus. Logs liegen in runtime/.
+
+Optional einen bestimmten vorhandenen Interpreter auswählen:
+   LLF_PYTHON=python3.12 bash setup.sh
+
+Nur die Paketintegrität prüfen:
+   bash setup.sh --verify-only
+
+Danach die Umgebung aktivieren und ins Projekt wechseln:
+   source project/.mercury-venv/bin/activate
+   cd project
+
+Enthalten: versionierte Projektdateien einschliesslich aller drei Datasets,
+Referenz-Solver, Tests, Dokumentation und vorhandener Experimentartefakte.
+PACKAGE_INFO.json beschreibt Commit und Erstellungszeitpunkt.
+Nicht enthalten: .git, lokale Python-Umgebungen, IDE-Dateien, Zugangsdaten,
+Ollama-Installation oder Modellgewichte. Die GPU-Inferenz wird im nächsten
+Einrichtungsschritt ergänzt. Historische LM-Studio-Läufe bleiben historische
+Daten; Modell-/Backend-/Quellcode-Prüfungen werden nicht umgangen.
+
+Ergebnisse vor einem Reset sichern
+
+Zuerst die eigenen Jobs beenden oder vollständig abschliessen lassen. Dann aus
+dem Paketverzeichnis (eine Ebene oberhalb von project):
+
+   python3 backup.py ../LLF-Bio-LLM-ergebnisse-$(date +%Y%m%d-%H%M%S).tar.gz
+
+Das Archiv mit Termius-SFTP auf den Mac herunterladen. Es enthält experiments/,
+Setup-Logs und einen BACKUP_MANIFEST.json mit Dateihashes. Das Backup erfasst
+Ergebnisse unter project/experiments; abweichende --runs-dir-Orte müssen separat
+gesichert werden. Modellgewichte sind auch im Ergebnisbackup nicht enthalten.
+
+Nach einem Reset zuerst das Basispaket wiederherstellen. Ein Ergebnisbackup
+zunächst in ein separates leeres Verzeichnis entpacken, den Hashbestand prüfen
+und benötigte Läufe übernehmen. Bereits protokollierte/unterbrochene Requests
+nicht blind erneut starten. Ein Backup sichert vorhandene Antworten; es setzt
+keinen Modellserver auf und garantiert keine Backend-Kompatibilität.
+
+Ein aktualisiertes Basispaket auf dem Mac aus dem Projektstamm erstellen:
+   python3 mercury_artifacts/build_package.py . --output mercury_artifacts/archives/LLF-Bio-LLM-mercury-NEU.tar.gz
+
+build_package.py liegt im Projekt unter mercury_artifacts/. Es uebernimmt die
+aktuell versionierten Dateien aus dem Arbeitsverzeichnis. Neue Dateien erst mit
+git add aufnehmen oder mit --include angeben. Bestehende Paketarchive werden
+nicht ueberschrieben; fuer spaetere Versionen einen neuen Dateinamen verwenden.
+Die vollstaendige Wiederherstellungsanleitung steht unten in der README.md im
+Projektstamm; die Uebersicht liegt in mercury_artifacts/README.md.
