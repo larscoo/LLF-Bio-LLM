@@ -211,6 +211,18 @@ Evaluation covers structured answers and intermediate values. The free-text
 `erklaerung` field is **not automatically assessed**; a correct final answer does
 not establish that its natural-language explanation is correct.
 
+## Manual Explanation Review
+
+How to Use the Review Template `docs/Review_Template_Rubric_v1_1_Macro.xlsm`
+
+1. Create a **copy** of the review template for each review.
+2. Fill in the required information, including the reviewer’s name, the work being reviewed, and the review date.
+3. Evaluate each criterion based on the provided guidelines and add constructive, specific feedback.
+4. Highlight strengths and areas for improvement, focusing on actionable recommendations.
+5. Save the completed review using a descriptive filename and share it with the relevant person.
+
+Keep feedback objective, respectful, and concise. Do not modify the original template.
+
 ## Restore Mercury after a complete reset
 
 This guide restores the project on `mercury.fhgr.ch` under `/scratch/coolslars`.
