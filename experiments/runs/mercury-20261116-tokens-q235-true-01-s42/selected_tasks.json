@@ -1,0 +1,119 @@
+{
+  "selection": {
+    "mode": "ids",
+    "seed": 42,
+    "task_ids": [
+      "transkription-187c0c81777b3340",
+      "translation-5230dd454e323691",
+      "alignment-5ff45ef7446eb52e"
+    ],
+    "events": [],
+    "procedure_version": "1.0",
+    "procedure": "Canonical type/ID ordering; seeded uniform choice. Stratification chooses easy/medium/hard without replacement; nearest-level fallback is logged."
+  },
+  "tasks": [
+    {
+      "id": "transkription-187c0c81777b3340",
+      "task_type": "transkription",
+      "question": "Given:\nA DNA template strand written 5->3 from left to right:\nTATGCTTTCTATCGTAAGGAAATCCCAGACGTGAG\n\nQuestion:\nDetermine the corresponding RNA sequence, written 5->3. Assume a simple transcription model without splicing or RNA processing.\n\nReturn:\nA JSON object with key \"rna\" and the RNA sequence as its string value.",
+      "input": {
+        "dna": "TATGCTTTCTATCGTAAGGAAATCCCAGACGTGAG",
+        "richtung": "5->3",
+        "strangtyp": "matrize"
+      },
+      "difficulty": {
+        "components": {
+          "length": 2,
+          "reversal": 1,
+          "template_strand": 1
+        },
+        "features": {
+          "complement_required": true,
+          "input_orientation": "5->3",
+          "reversal_required": true,
+          "reverse_complement_required": true,
+          "sequence_length": 35,
+          "strand_type": "matrize"
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-5230dd454e323691",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nGGGCCAUUGCGAGCUAGGCUUGACACG\nThe first codon begins at nucleotide position 2 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. Ignore any trailing incomplete codon. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 2,
+        "rna": "GGGCCAUUGCGAGCUAGGCUUGACACG",
+        "unvollstaendig": "ignorieren"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 2,
+          "early_termination": 0,
+          "frame_offset": 1,
+          "incomplete_codon_handling": 1,
+          "stop_handling": 0
+        },
+        "features": {
+          "complete_codons_in_frame": 8,
+          "first_stop_codon_index": null,
+          "first_stop_position": null,
+          "has_stop": false,
+          "incomplete_codon_relevant": true,
+          "processed_codons": 8,
+          "reading_frame": 2,
+          "terminal_incomplete_length": 2,
+          "terminates_early": false
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "alignment-5ff45ef7446eb52e",
+      "task_type": "alignment",
+      "question": "Given:\nTwo DNA sequences:\nSequence 1: ACTGTCTC\nSequence 2: CATCATTC\nScores: match = 2; mismatch = -1; each gap character = -2.\n\nQuestion:\nFind a maximum-scoring global alignment. Use linear gap penalties, including terminal gaps. Preserve the order of both input sequences; use '-' for gaps and no columns containing two gaps.\n\nReturn:\nA JSON object with integer \"score\" and strings \"alignment_1\" and \"alignment_2\". Any optimal alignment is acceptable; the stored reference is one representative.",
+      "input": {
+        "dna_1": "ACTGTCTC",
+        "dna_2": "CATCATTC",
+        "luecke": -2,
+        "match": 2,
+        "mismatch": -1
+      },
+      "difficulty": {
+        "components": {
+          "dp_cells": 2,
+          "gaps": 0,
+          "length_difference": 0,
+          "mismatches": 1,
+          "multiple_optima": 1,
+          "scoring_tradeoff": 0
+        },
+        "features": {
+          "dp_cell_count": 64,
+          "gap": -2,
+          "gap_pair_preferred_to_mismatch": false,
+          "length_difference": 0,
+          "match": 2,
+          "mismatch": -1,
+          "multiple_optimal_alignments": true,
+          "optimal_alignment_count_capped": 2,
+          "representative_gap_count": 0,
+          "representative_mismatch_count": 5,
+          "sequence_length_1": 8,
+          "sequence_length_2": 8
+        },
+        "level": "medium",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    }
+  ]
+}

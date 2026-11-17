@@ -1,0 +1,553 @@
+time=2026-11-16T11:09:46.680+01:00 level=INFO source=routes.go:2474 msg="server config" env="map[CUDA_VISIBLE_DEVICES:0 GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL:0 HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY: OLLAMA_CONTEXT_LENGTH:16384 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:54029 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:15m0s OLLAMA_MAX_LOADED_MODELS:1 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:/scratch/coolslars/models/ollama OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:true OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:true ROCR_VISIBLE_DEVICES:0 http_proxy: https_proxy: no_proxy:]"
+time=2026-11-16T11:09:46.681+01:00 level=INFO source=routes.go:2476 msg="Ollama cloud disabled: true"
+time=2026-11-16T11:09:46.682+01:00 level=INFO source=images.go:1033 msg="total blobs: 33"
+time=2026-11-16T11:09:46.683+01:00 level=INFO source=images.go:1042 msg="total unused blobs removed: 0"
+time=2026-11-16T11:09:46.683+01:00 level=INFO source=routes.go:2536 msg="Listening on 127.0.0.1:54029 (version 0.40.15)"
+time=2026-11-16T11:09:46.684+01:00 level=INFO source=runner.go:60 msg="discovering available GPUs..."
+time=2026-11-16T11:09:46.684+01:00 level=WARN source=runner.go:722 msg="user overrode visible devices" CUDA_VISIBLE_DEVICES=0
+time=2026-11-16T11:09:46.684+01:00 level=WARN source=runner.go:722 msg="user overrode visible devices" ROCR_VISIBLE_DEVICES=0
+time=2026-11-16T11:09:46.684+01:00 level=WARN source=runner.go:722 msg="user overrode visible devices" GPU_DEVICE_ORDINAL=0
+time=2026-11-16T11:09:46.684+01:00 level=WARN source=runner.go:726 msg="if GPUs are not correctly discovered, unset and try again"
+time=2026-11-16T11:09:46.687+01:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h13m13.966281137s consecutive_failures=0
+time=2026-11-16T11:09:51.203+01:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=8.0 name=CUDA0 description="NVIDIA A100 80GB PCIe" libdirs=ollama,cuda_v13 driver=13.5 pci_id=0000:c0:00.0 type=discrete total="79.3 GiB" available="78.9 GiB"
+time=2026-11-16T11:09:51.204+01:00 level=INFO source=routes.go:2586 msg="vram-based default context" total_vram="79.3 GiB" default_num_ctx=262144
+[GIN] 2026/11/16 - 11:09:51 | 200 | 146.902µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/11/16 - 11:09:51 | 200 | 151.333µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/11/16 - 11:09:51 | 200 |  16.16ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/16 - 11:09:51 | 200 |  10.87ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/16 - 11:09:51 | 200 | 33.767µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/11/16 - 11:09:51 | 200 |   5.26ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/16 - 11:09:51 | 200 | 123.38ms |       127.0.0.1 | POST     "/api/show"
+time=2026-11-16T11:09:53.260+01:00 level=INFO source=server.go:107 msg="using llama-server for model" model=/scratch/coolslars/models/ollama/blobs/sha256-3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45
+time=2026-11-16T11:09:53.264+01:00 level=INFO source=llama_server.go:467 msg="starting llama-server" cmd="/scratch/coolslars/software/ollama/lib/ollama/llama-server --model /scratch/coolslars/models/ollama/blobs/sha256-3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45 --port 42115 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj /scratch/coolslars/models/ollama/blobs/sha256-6770388ba3b4bb1a99abf3a5077812edb062b0d350a0167dbcc9cc9302714fb6 --flash-attn auto -b 1024 -ub 1024 --context-shift --keep 4"
+time=2026-11-16T11:09:53.264+01:00 level=INFO source=sched.go:651 msg="system memory" total="503.6 GiB" free="494.0 GiB" free_swap="249.9 GiB"
+time=2026-11-16T11:09:53.264+01:00 level=INFO source=sched.go:658 msg="gpu memory" id=0 library=CUDA available="78.4 GiB" free="78.9 GiB" minimum="457.0 MiB" overhead="0 B"
+time=2026-11-16T11:09:53.265+01:00 level=INFO source=llama_server.go:1098 msg="loading model via llama-server" model=/scratch/coolslars/models/ollama/blobs/sha256-3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45
+time=2026-11-16T11:09:53.265+01:00 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-11-16T11:09:53.265+01:00 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server not responding"
+srv  llama_server: initializing ...
+load_backend: loaded CPU backend from /scratch/coolslars/software/ollama/lib/ollama/libggml-cpu-icelake.so
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 81179 MiB):
+  Device 0: NVIDIA A100 80GB PCIe, compute capability 8.0, VMM: yes, VRAM: 81179 MiB
+load_backend: loaded CUDA backend from /scratch/coolslars/software/ollama/lib/ollama/cuda_v13/libggml-cuda.so
+cmn  common_param: common_params_print_info: build 1 (52e53a76d) with GNU 13.3.1 for Linux x86_64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - CPU     : Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz (515650 MiB, 515650 MiB free)
+cmn  common_param:   - CUDA0   : NVIDIA A100 80GB PCIe (81179 MiB, 80756 MiB free)
+cmn  common_param: system_info: n_threads = 32 (n_threads_batch = 32) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | 
+srv  init_listene: The UI is disabled
+srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv          init: using 63 threads for HTTP server
+srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+clip_model_loader: model name:   
+clip_model_loader: description:  
+clip_model_loader: GGUF version: 3
+clip_model_loader: alignment:    32
+clip_model_loader: n_tensors:    439
+clip_model_loader: n_kv:         16
+
+clip_model_loader: has vision encoder
+srv    load_model: loading model '/scratch/coolslars/models/ollama/blobs/sha256-3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45'
+srv    load_model: local path '/scratch/coolslars/models/ollama/blobs/sha256-3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45'
+srv    load_model: [mtmd] estimated worst-case memory usage of mmproj is 948.42 MiB (took 41.17 ms)
+cmn  common_fit_a: fitting params to device memory ...
+cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-11-16T11:09:53.768+01:00 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB]     | total    free     self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - CUDA0 (A100 80GB PCIe) | 81179 = 80756 + (18257 = 15773 +    2112 +     372) +      -17834 |
+common_memory_breakdown_print: |   - Host                   |                   1222 =  1102 +       0 +     120                |
+common_params_fit_impl: projected to use 18257 MiB of device memory vs. 80756 MiB of free device memory
+common_params_fit_impl: will leave 62499 >= 1851 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.52 seconds
+llama_model_loader: loaded meta data with 32 key-value pairs and 808 tensors from /scratch/coolslars/models/ollama/blobs/sha256-3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                gemma3.attention.head_count u32              = 32
+llama_model_loader: - kv   1:             gemma3.attention.head_count_kv u32              = 16
+llama_model_loader: - kv   2:                gemma3.attention.key_length u32              = 128
+llama_model_loader: - kv   3:    gemma3.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv   4:            gemma3.attention.sliding_window u32              = 1024
+llama_model_loader: - kv   5:              gemma3.attention.value_length u32              = 128
+llama_model_loader: - kv   6:                         gemma3.block_count u32              = 62
+llama_model_loader: - kv   7:                      gemma3.context_length u32              = 131072
+llama_model_loader: - kv   8:                    gemma3.embedding_length u32              = 5376
+llama_model_loader: - kv   9:                 gemma3.feed_forward_length u32              = 21504
+llama_model_loader: - kv  10:                      gemma3.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  11:                 gemma3.rope.scaling.factor f32              = 8.000000
+llama_model_loader: - kv  12:                   gemma3.rope.scaling.type str              = linear
+llama_model_loader: - kv  13:                       general.architecture str              = gemma3
+llama_model_loader: - kv  14:                    tokenizer.chat_template str              = {{ bos_token }}\n{%- if messages[0]['r...
+llama_model_loader: - kv  15:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  16:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  17:           tokenizer.ggml.add_padding_token bool             = false
+llama_model_loader: - kv  18:           tokenizer.ggml.add_unknown_token bool             = false
+llama_model_loader: - kv  19:                tokenizer.ggml.bos_token_id u32              = 2
+llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 1
+llama_model_loader: - kv  21:               tokenizer.ggml.eos_token_ids arr[i32,2]       = [1, 106]
+llama_model_loader: - kv  22:                      tokenizer.ggml.merges arr[str,514906]  = ["\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n", ...
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = llama
+llama_model_loader: - kv  24:            tokenizer.ggml.padding_token_id u32              = 0
+llama_model_loader: - kv  25:                         tokenizer.ggml.pre str              = default
+llama_model_loader: - kv  26:                      tokenizer.ggml.scores arr[f32,262145]  = [0.000000, 0.000000, 0.000000, 0.0000...
+llama_model_loader: - kv  27:                  tokenizer.ggml.token_type arr[i32,262145]  = [3, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  28:                      tokenizer.ggml.tokens arr[str,262145]  = ["<pad>", "<eos>", "<bos>", "<unk>", ...
+llama_model_loader: - kv  29:            tokenizer.ggml.unknown_token_id u32              = 3
+llama_model_loader: - kv  30:               general.quantization_version u32              = 2
+llama_model_loader: - kv  31:                          general.file_type u32              = 15
+llama_model_loader: - type  f32:  373 tensors
+llama_model_loader: - type q4_K:  374 tensors
+llama_model_loader: - type q6_K:   61 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 15.40 GiB (4.90 BPW) 
+llama_prepare_model_devices: using device CUDA0 (NVIDIA A100 80GB PCIe) (0000:c0:00.0) - 80756 MiB free
+load: 0 unused tokens
+load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 1 ('<eos>')
+load:   - 106 ('<end_of_turn>')
+load:   - 212 ('</s>')
+load: special tokens cache size = 8
+load: token to piece cache size = 1.9446 MB
+print_info: arch                  = gemma3
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 131072
+print_info: n_embd_inp            = 5376
+print_info: n_embd                = 5376
+print_info: n_embd_out            = 5376
+print_info: n_layer               = 62
+print_info: n_layer_all           = 62
+print_info: n_head                = 32
+print_info: n_head_kv             = 16
+print_info: n_rot                 = 128
+print_info: n_swa                 = 1024
+print_info: is_swa_any            = 1
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 2
+print_info: n_embd_k_gqa          = 2048
+print_info: n_embd_v_gqa          = 2048
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 7.7e-02
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 21504
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 0.125
+print_info: freq_base_swa         = 10000.0
+print_info: freq_scale_swa        = 1
+print_info: n_embd_head_k_swa     = 128
+print_info: n_embd_head_v_swa     = 128
+print_info: n_rot_swa             = 128
+print_info: n_ctx_orig_yarn       = 131072
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 27B
+print_info: model params          = 27.01 B
+print_info: general.name          = n/a
+print_info: vocab type            = SPM
+print_info: n_vocab               = 262145
+print_info: n_merges              = 0
+print_info: BOS token             = 2 '<bos>'
+print_info: EOS token             = 1 '<eos>'
+print_info: EOT token             = 106 '<end_of_turn>'
+print_info: UNK token             = 3 '<unk>'
+print_info: PAD token             = 0 '<pad>'
+print_info: LF token              = 248 '<0x0A>'
+print_info: EOG token             = 1 '<eos>'
+print_info: EOG token             = 106 '<end_of_turn>'
+print_info: EOG token             = 212 '</s>'
+print_info: max token length      = 93
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+time=2026-11-16T11:09:54.975+01:00 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server not responding"
+time=2026-11-16T11:09:55.252+01:00 level=INFO source=llama_server.go:1406 msg="waiting for llama-server to become available" status="llm server loading model"
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 61 repeating layers to GPU
+load_tensors: offloaded 63/63 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =  1102.50 MiB
+load_tensors:        CUDA0 model buffer size = 15773.70 MiB
+cmn  common_init_: added <eos> logit bias = -inf
+cmn  common_init_: added <end_of_turn> logit bias = -inf
+cmn  common_init_: added </s> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 16384
+llama_context: n_ctx_seq             = 16384
+llama_context: n_batch               = 1024
+llama_context: n_ubatch              = 1024
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 1000000.0
+llama_context: freq_scale            = 0.125
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (16384) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     1.00 MiB
+llama_kv_cache_iswa: creating non-SWA KV cache, size = 16384 cells
+llama_kv_cache:      CUDA0 KV buffer size =  1280.00 MiB
+llama_kv_cache: size = 1280.00 MiB ( 16384 cells,  10 layers,  1/1 seqs), K (f16):  640.00 MiB, V (f16):  640.00 MiB
+llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+llama_kv_cache_iswa: creating     SWA KV cache, size = 2048 cells
+llama_kv_cache:      CUDA0 KV buffer size =   832.00 MiB
+llama_kv_cache: size =  832.00 MiB (  2048 cells,  52 layers,  1/1 seqs), K (f16):  416.00 MiB, V (f16):  416.00 MiB
+llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:      CUDA0 compute buffer size =   372.05 MiB
+sched_reserve:  CUDA_Host compute buffer size =   120.05 MiB
+sched_reserve: graph: nodes = 2490, splits = 2, input objects = 4, input tensors = 13
+sched_reserve: reserve took 61.17 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 32
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+clip_model_loader: model name:   
+clip_model_loader: description:  
+clip_model_loader: GGUF version: 3
+clip_model_loader: alignment:    32
+clip_model_loader: n_tensors:    439
+clip_model_loader: n_kv:         16
+
+clip_model_loader: has vision encoder
+clip_ctx: CLIP using CUDA0 backend
+load_hparams: projector:          gemma3
+load_hparams: n_embd:             1152
+load_hparams: n_head:             16
+load_hparams: n_ff:               4304
+load_hparams: n_layer:            27
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     5376
+
+--- vision hparams ---
+load_hparams: image_size:         896
+load_hparams: patch_size:         14
+load_hparams: has_llava_proj:     0
+load_hparams: minicpmv_version:   0
+load_hparams: n_merge:            4
+load_hparams: n_wa_pattern: 0
+
+load_hparams: model size:         817.98 MiB
+load_hparams: metadata size:      0.15 MiB
+load_tensors: ffn up/down are swapped
+get_dummy_batch: warmup with image size = 896 x 896
+get_dummy_batch: warmup with image size = 896 x 896
+reserve_compute_meta:      CUDA0 compute buffer size =   121.25 MiB
+reserve_compute_meta:        CPU compute buffer size =     9.19 MiB
+reserve_compute_meta: graph splits = 1, nodes = 865
+warmup: flash attention is enabled
+srv    load_model: loaded multimodal model, '/scratch/coolslars/models/ollama/blobs/sha256-6770388ba3b4bb1a99abf3a5077812edb062b0d350a0167dbcc9cc9302714fb6'
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  server_run_i: model loaded
+srv  server_on_li: listening on http://127.0.0.1:42115
+srv  update_slots: all slots are idle
+time=2026-11-16T11:09:58.332+01:00 level=INFO source=llama_server.go:1418 msg="llama-server started in 5.07 seconds"
+time=2026-11-16T11:09:58.332+01:00 level=INFO source=images.go:431 msg="template selection" model=registry.ollama.ai/library/gemma3:27b selected=go_template renderer="" parser="" go_template="[completion vision]" chat_template="[completion vision]" harmony=null renderer_parser=null
+time=2026-11-16T11:09:58.332+01:00 level=INFO source=sched.go:775 msg="loaded runners" count=1
+time=2026-11-16T11:09:58.332+01:00 level=INFO source=llama_server.go:1351 msg="waiting for llama-server to start responding"
+time=2026-11-16T11:09:58.338+01:00 level=INFO source=llama_server.go:1418 msg="llama-server started in 5.07 seconds"
+[GIN] 2026/11/16 - 11:09:58 | 200 |    6.39s |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/11/16 - 11:09:58 | 200 | 90.044µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/11/16 - 11:09:58 | 200 | 41.157µs |       127.0.0.1 | GET      "/api/version"
+[GIN] 2026/11/16 - 11:09:58 | 200 |  17.71ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/11/16 - 11:09:58 | 200 | 836.192µs |       127.0.0.1 | POST     "/api/show"
+srv  server_strea: conv_id= (empty=1)
+WARNING: JSON schema conversion was incomplete: pattern \S is not supported (not anchored with '^' and '$'), accepting any string
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 16384 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.01 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 272
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 268, memory_seq_rm [268, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 0.04 ms, tokens: text = 272, total = 272
+slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 267, n_tokens = 268, size = 108.879 MiB)
+slot print_timing: id  0 | task 0 | n_gen =    131, tg =  43.14 t/s, tg_3s =  43.47 t/s
+[GIN] 2026/11/16 - 11:10:04 | 200 |    6.26s |       127.0.0.1 | POST     "/api/chat"
+slot print_timing: id  0 | task 0 | prompt eval time =     829.46 ms /   272 tokens (    3.05 ms per token,   327.93 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =    5422.75 ms /   238 tokens (   22.88 ms per token,    43.70 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =    6252.21 ms /   510 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =        237
+slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 509, truncated = 0
+srv  update_slots: all slots are idle
+srv  server_strea: conv_id= (empty=1)
+WARNING: JSON schema conversion was incomplete: pattern \S is not supported (not anchored with '^' and '$'), accepting any string
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.652 (187/287) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.652 (> 0.100 thold), f_keep = 0.367
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 509, total state size = 246.560 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.367, f_sim = 0.652
+srv          load:    - prompt with length     509, lcp =     187, f_keep = 0.367, f_sim = 0.652
+srv        update:  - cache state: 1 prompts, 355.439 MiB (limits: 8192.000 MiB, 16384 tokens, 16384 est)
+srv        update:    - prompt 0x9e8e470:     509 tokens, checkpoints:  1,   355.439 MiB
+srv  get_availabl: prompt cache update took 249.67 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 240 | processing task, is_child = 0
+slot   operator(): id  0 | task 240 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 287
+slot   operator(): id  0 | task 240 | checking checkpoint with [0, 267] against 0...
+slot   operator(): id  0 | task 240 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 240 | erased invalidated context checkpoint (pos_min = 0, pos_max = 267, n_tokens = 268, n_swa = 1024, pos_next = 0, size = 108.879 MiB)
+slot   operator(): id  0 | task 240 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 240 | cached n_tokens = 283, memory_seq_rm [283, end)
+slot init_sampler: id  0 | task 240 | init sampler, took 0.05 ms, tokens: text = 287, total = 287
+slot create_check: id  0 | task 240 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 282, n_tokens = 283, size = 114.973 MiB)
+slot print_timing: id  0 | task 240 | prompt eval time =     477.75 ms /   287 tokens (    1.66 ms per token,   600.73 tokens per second)
+slot print_timing: id  0 | task 240 |        eval time =    2260.41 ms /   100 tokens (   22.83 ms per token,    43.80 tokens per second)
+slot print_timing: id  0 | task 240 |       total time =    2738.16 ms /   387 tokens
+slot print_timing: id  0 | task 240 |    graphs reused =        335
+slot print_timing: id  0 | task 240 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[GIN] 2026/11/16 - 11:10:07 | 200 |    3.02s |       127.0.0.1 | POST     "/api/chat"
+slot      release: id  0 | task 240 | stop processing: n_tokens = 386, truncated = 0
+srv  update_slots: all slots are idle
+srv  server_strea: conv_id= (empty=1)
+WARNING: JSON schema conversion was incomplete: pattern \S is not supported (not anchored with '^' and '$'), accepting any string
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.537 (187/348) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.537 (> 0.100 thold), f_keep = 0.484
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 386, total state size = 186.979 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.484, f_sim = 0.537
+srv          load:    - prompt with length     509, lcp =     187, f_keep = 0.367, f_sim = 0.537
+srv          load:    - prompt with length     386, lcp =     187, f_keep = 0.484, f_sim = 0.537
+srv        update:  - cache state: 2 prompts, 657.392 MiB (limits: 8192.000 MiB, 16384 tokens, 16384 est)
+srv        update:    - prompt 0x9e8e470:     509 tokens, checkpoints:  1,   355.439 MiB
+srv        update:    - prompt 0x10827560:     386 tokens, checkpoints:  1,   301.952 MiB
+srv  get_availabl: prompt cache update took 263.58 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 342 | processing task, is_child = 0
+slot   operator(): id  0 | task 342 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 348
+slot   operator(): id  0 | task 342 | checking checkpoint with [0, 282] against 0...
+slot   operator(): id  0 | task 342 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 342 | erased invalidated context checkpoint (pos_min = 0, pos_max = 282, n_tokens = 283, n_swa = 1024, pos_next = 0, size = 114.973 MiB)
+slot   operator(): id  0 | task 342 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 342 | cached n_tokens = 344, memory_seq_rm [344, end)
+slot init_sampler: id  0 | task 342 | init sampler, took 0.05 ms, tokens: text = 348, total = 348
+slot create_check: id  0 | task 342 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 343, n_tokens = 344, size = 139.755 MiB)
+slot print_timing: id  0 | task 342 | n_gen =    130, tg =  42.81 t/s, tg_3s =  43.14 t/s
+slot print_timing: id  0 | task 342 | prompt eval time =     563.09 ms /   348 tokens (    1.62 ms per token,   618.02 tokens per second)
+slot print_timing: id  0 | task 342 |        eval time =    4944.73 ms /   213 tokens (   23.32 ms per token,    42.87 tokens per second)
+slot print_timing: id  0 | task 342 |       total time =    5507.81 ms /   561 tokens
+slot print_timing: id  0 | task 342 |    graphs reused =        545
+slot print_timing: id  0 | task 342 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 342 | stop processing: n_tokens = 560, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/16 - 11:10:13 | 200 |    5.78s |       127.0.0.1 | POST     "/api/chat"
+WARNING: JSON schema conversion was incomplete: pattern \S is not supported (not anchored with '^' and '$'), accepting any string
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.643 (187/291) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.643 (> 0.100 thold), f_keep = 0.334
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 560, total state size = 271.264 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.334, f_sim = 0.643
+srv          load:    - prompt with length     509, lcp =     189, f_keep = 0.371, f_sim = 0.649
+srv          load:    - prompt with length     386, lcp =     187, f_keep = 0.484, f_sim = 0.643
+srv          load:    - prompt with length     560, lcp =     187, f_keep = 0.334, f_sim = 0.643
+srv          load:  - found better prompt with f_keep = 0.371, f_sim = 0.649
+srv        update:  - cache state: 2 prompts, 712.972 MiB (limits: 8192.000 MiB, 16384 tokens, 16384 est)
+srv        update:    - prompt 0x10827560:     386 tokens, checkpoints:  1,   301.952 MiB
+srv        update:    - prompt 0x12d29ec0:     560 tokens, checkpoints:  1,   411.019 MiB
+srv  get_availabl: prompt cache update took 309.39 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 557 | processing task, is_child = 0
+slot   operator(): id  0 | task 557 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 291
+slot   operator(): id  0 | task 557 | checking checkpoint with [0, 267] against 0...
+slot   operator(): id  0 | task 557 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 557 | erased invalidated context checkpoint (pos_min = 0, pos_max = 267, n_tokens = 268, n_swa = 1024, pos_next = 0, size = 108.879 MiB)
+slot   operator(): id  0 | task 557 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 557 | cached n_tokens = 287, memory_seq_rm [287, end)
+slot init_sampler: id  0 | task 557 | init sampler, took 0.04 ms, tokens: text = 291, total = 291
+slot create_check: id  0 | task 557 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 286, n_tokens = 287, size = 116.598 MiB)
+slot print_timing: id  0 | task 557 | n_gen =    135, tg =  44.55 t/s, tg_3s =  44.88 t/s
+slot print_timing: id  0 | task 557 | prompt eval time =     489.09 ms /   291 tokens (    1.68 ms per token,   594.98 tokens per second)
+slot print_timing: id  0 | task 557 |        eval time =    3028.92 ms /   136 tokens (   22.44 ms per token,    44.57 tokens per second)
+slot print_timing: id  0 | task 557 |       total time =    3518.01 ms /   427 tokens
+slot print_timing: id  0 | task 557 |    graphs reused =        679
+slot print_timing: id  0 | task 557 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 557 | stop processing: n_tokens = 426, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/16 - 11:10:17 | 200 |    3.84s |       127.0.0.1 | POST     "/api/chat"
+WARNING: JSON schema conversion was incomplete: pattern \S is not supported (not anchored with '^' and '$'), accepting any string
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.601 (187/311) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.601 (> 0.100 thold), f_keep = 0.439
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 426, total state size = 206.355 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.439, f_sim = 0.601
+srv          load:    - prompt with length     386, lcp =     190, f_keep = 0.492, f_sim = 0.611
+srv          load:    - prompt with length     560, lcp =     187, f_keep = 0.334, f_sim = 0.601
+srv          load:    - prompt with length     426, lcp =     187, f_keep = 0.439, f_sim = 0.601
+srv          load:  - found better prompt with f_keep = 0.492, f_sim = 0.611
+srv        update:  - cache state: 2 prompts, 733.973 MiB (limits: 8192.000 MiB, 16384 tokens, 16384 est)
+srv        update:    - prompt 0x12d29ec0:     560 tokens, checkpoints:  1,   411.019 MiB
+srv        update:    - prompt 0x12d2c6d0:     426 tokens, checkpoints:  1,   322.953 MiB
+srv  get_availabl: prompt cache update took 312.38 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 695 | processing task, is_child = 0
+slot   operator(): id  0 | task 695 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 311
+slot   operator(): id  0 | task 695 | checking checkpoint with [0, 282] against 0...
+slot   operator(): id  0 | task 695 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 695 | erased invalidated context checkpoint (pos_min = 0, pos_max = 282, n_tokens = 283, n_swa = 1024, pos_next = 0, size = 114.973 MiB)
+slot   operator(): id  0 | task 695 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 695 | cached n_tokens = 307, memory_seq_rm [307, end)
+slot init_sampler: id  0 | task 695 | init sampler, took 0.04 ms, tokens: text = 311, total = 311
+slot create_check: id  0 | task 695 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 306, n_tokens = 307, size = 124.723 MiB)
+slot print_timing: id  0 | task 695 | n_gen =    129, tg =  42.57 t/s, tg_3s =  42.90 t/s
+slot print_timing: id  0 | task 695 | n_gen =    261, tg =  43.21 t/s, tg_3s =  43.85 t/s
+slot print_timing: id  0 | task 695 | n_gen =    395, tg =  43.57 t/s, tg_3s =  44.28 t/s
+slot print_timing: id  0 | task 695 | prompt eval time =     504.15 ms /   311 tokens (    1.62 ms per token,   616.88 tokens per second)
+slot print_timing: id  0 | task 695 |        eval time =    9467.47 ms /   414 tokens (   22.92 ms per token,    43.62 tokens per second)
+slot print_timing: id  0 | task 695 |       total time =    9971.62 ms /   725 tokens
+slot print_timing: id  0 | task 695 |    graphs reused =       1090
+slot print_timing: id  0 | task 695 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 695 | stop processing: n_tokens = 724, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/16 - 11:10:27 | 200 |    10.3s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+WARNING: JSON schema conversion was incomplete: pattern \S is not supported (not anchored with '^' and '$'), accepting any string
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.605 (187/309) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.605 (> 0.100 thold), f_keep = 0.258
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 724, total state size = 350.706 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.258, f_sim = 0.605
+srv          load:    - prompt with length     560, lcp =     187, f_keep = 0.334, f_sim = 0.605
+srv          load:    - prompt with length     426, lcp =     188, f_keep = 0.441, f_sim = 0.608
+srv          load:    - prompt with length     724, lcp =     187, f_keep = 0.258, f_sim = 0.605
+srv          load:  - found better prompt with f_keep = 0.441, f_sim = 0.608
+srv        update:  - cache state: 2 prompts, 886.448 MiB (limits: 8192.000 MiB, 16384 tokens, 16384 est)
+srv        update:    - prompt 0x12d29ec0:     560 tokens, checkpoints:  1,   411.019 MiB
+srv        update:    - prompt 0x10bc9fa0:     724 tokens, checkpoints:  1,   475.429 MiB
+srv  get_availabl: prompt cache update took 414.64 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 1111 | processing task, is_child = 0
+slot   operator(): id  0 | task 1111 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 309
+slot   operator(): id  0 | task 1111 | checking checkpoint with [0, 286] against 0...
+slot   operator(): id  0 | task 1111 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 1111 | erased invalidated context checkpoint (pos_min = 0, pos_max = 286, n_tokens = 287, n_swa = 1024, pos_next = 0, size = 116.598 MiB)
+slot   operator(): id  0 | task 1111 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 1111 | cached n_tokens = 305, memory_seq_rm [305, end)
+slot init_sampler: id  0 | task 1111 | init sampler, took 0.04 ms, tokens: text = 309, total = 309
+slot create_check: id  0 | task 1111 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 304, n_tokens = 305, size = 123.911 MiB)
+slot print_timing: id  0 | task 1111 | n_gen =    133, tg =  43.87 t/s, tg_3s =  44.20 t/s
+slot print_timing: id  0 | task 1111 | n_gen =    264, tg =  43.60 t/s, tg_3s =  43.33 t/s
+slot print_timing: id  0 | task 1111 | prompt eval time =     390.07 ms /   309 tokens (    1.26 ms per token,   792.17 tokens per second)
+slot print_timing: id  0 | task 1111 |        eval time =    6614.07 ms /   290 tokens (   22.89 ms per token,    43.69 tokens per second)
+slot print_timing: id  0 | task 1111 |       total time =    7004.13 ms /   599 tokens
+slot print_timing: id  0 | task 1111 |    graphs reused =       1377
+slot print_timing: id  0 | task 1111 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 1111 | stop processing: n_tokens = 598, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/16 - 11:10:35 | 200 |    7.43s |       127.0.0.1 | POST     "/api/chat"
+srv  server_strea: conv_id= (empty=1)
+WARNING: JSON schema conversion was incomplete: pattern \S is not supported (not anchored with '^' and '$'), accepting any string
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.589 (188/319) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.589 (> 0.100 thold), f_keep = 0.314
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 598, total state size = 289.671 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.314, f_sim = 0.589
+srv          load:    - prompt with length     560, lcp =     187, f_keep = 0.334, f_sim = 0.586
+srv          load:    - prompt with length     724, lcp =     187, f_keep = 0.258, f_sim = 0.586
+srv          load:    - prompt with length     598, lcp =     188, f_keep = 0.314, f_sim = 0.589
+srv        update:  - cache state: 3 prompts, 1300.031 MiB (limits: 8192.000 MiB, 16384 tokens, 16384 est)
+srv        update:    - prompt 0x12d29ec0:     560 tokens, checkpoints:  1,   411.019 MiB
+srv        update:    - prompt 0x10bc9fa0:     724 tokens, checkpoints:  1,   475.429 MiB
+srv        update:    - prompt 0x14ddf210:     598 tokens, checkpoints:  1,   413.582 MiB
+srv  get_availabl: prompt cache update took 318.52 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 1403 | processing task, is_child = 0
+slot   operator(): id  0 | task 1403 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 319
+slot   operator(): id  0 | task 1403 | checking checkpoint with [0, 304] against 0...
+slot   operator(): id  0 | task 1403 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 1403 | erased invalidated context checkpoint (pos_min = 0, pos_max = 304, n_tokens = 305, n_swa = 1024, pos_next = 0, size = 123.911 MiB)
+slot   operator(): id  0 | task 1403 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 1403 | cached n_tokens = 315, memory_seq_rm [315, end)
+slot init_sampler: id  0 | task 1403 | init sampler, took 0.04 ms, tokens: text = 319, total = 319
+slot create_check: id  0 | task 1403 | created context checkpoint 1 of 32 (pos_min = 0, pos_max = 314, n_tokens = 315, size = 127.974 MiB)
+slot print_timing: id  0 | task 1403 | n_gen =    126, tg =  41.41 t/s, tg_3s =  41.69 t/s
+[GIN] 2026/11/16 - 11:10:42 | 200 |    6.73s |       127.0.0.1 | POST     "/api/chat"
+slot print_timing: id  0 | task 1403 | prompt eval time =     407.23 ms /   319 tokens (    1.28 ms per token,   783.34 tokens per second)
+slot print_timing: id  0 | task 1403 |        eval time =    5968.54 ms /   252 tokens (   23.78 ms per token,    42.05 tokens per second)
+slot print_timing: id  0 | task 1403 |       total time =    6375.77 ms /   571 tokens
+slot print_timing: id  0 | task 1403 |    graphs reused =       1626
+slot print_timing: id  0 | task 1403 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 1403 | stop processing: n_tokens = 570, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/11/16 - 11:10:42 | 200 | 183.366µs |       127.0.0.1 | POST     "/api/generate"

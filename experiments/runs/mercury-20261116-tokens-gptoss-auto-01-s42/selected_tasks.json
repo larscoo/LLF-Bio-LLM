@@ -1,0 +1,54 @@
+{
+  "selection": {
+    "mode": "ids",
+    "seed": 42,
+    "task_ids": [
+      "alignment-5ff45ef7446eb52e"
+    ],
+    "events": [],
+    "procedure_version": "1.0",
+    "procedure": "Canonical type/ID ordering; seeded uniform choice. Stratification chooses easy/medium/hard without replacement; nearest-level fallback is logged."
+  },
+  "tasks": [
+    {
+      "id": "alignment-5ff45ef7446eb52e",
+      "task_type": "alignment",
+      "question": "Given:\nTwo DNA sequences:\nSequence 1: ACTGTCTC\nSequence 2: CATCATTC\nScores: match = 2; mismatch = -1; each gap character = -2.\n\nQuestion:\nFind a maximum-scoring global alignment. Use linear gap penalties, including terminal gaps. Preserve the order of both input sequences; use '-' for gaps and no columns containing two gaps.\n\nReturn:\nA JSON object with integer \"score\" and strings \"alignment_1\" and \"alignment_2\". Any optimal alignment is acceptable; the stored reference is one representative.",
+      "input": {
+        "dna_1": "ACTGTCTC",
+        "dna_2": "CATCATTC",
+        "luecke": -2,
+        "match": 2,
+        "mismatch": -1
+      },
+      "difficulty": {
+        "components": {
+          "dp_cells": 2,
+          "gaps": 0,
+          "length_difference": 0,
+          "mismatches": 1,
+          "multiple_optima": 1,
+          "scoring_tradeoff": 0
+        },
+        "features": {
+          "dp_cell_count": 64,
+          "gap": -2,
+          "gap_pair_preferred_to_mismatch": false,
+          "length_difference": 0,
+          "match": 2,
+          "mismatch": -1,
+          "multiple_optimal_alignments": true,
+          "optimal_alignment_count_capped": 2,
+          "representative_gap_count": 0,
+          "representative_mismatch_count": 5,
+          "sequence_length_1": 8,
+          "sequence_length_2": 8
+        },
+        "level": "medium",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    }
+  ]
+}
