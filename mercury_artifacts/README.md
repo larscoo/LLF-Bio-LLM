@@ -1,6 +1,6 @@
 # Mercury: packages, results and current status
 
-Last updated: 17 November 2026
+Last updated: 19 November 2026
 <br>
 Server: `mercury.fhgr.ch`
 <br>
@@ -16,6 +16,7 @@ Mercury runs only, including Lars's and Fabian's experiments. Complete seven-que
 | --- | --- | ---: | ---: |
 | Qwen3-8B | Lars | 2,048 | 1/7 |
 | Qwen3-32B | Fabian | 1,024 | 0/7 |
+| Qwen3.8-27B | Lars; JSON Schema | 32,768 | **3/7** |
 | Gemma3-27B | Without JSON Schema | 6,144 | 0/7 |
 | Gemma3-27B | With JSON Schema | 6,144 | **1/7** |
 
@@ -29,6 +30,9 @@ Mercury runs only, including Lars's and Fabian's experiments. Complete seven-que
 | Qwen3-32B | Fabian | 6,144 | **5/7** |
 | Qwen3-32B | Lars | 16,384 | **5/7** |
 | Qwen3-235B | Lars | 6,144 | 4/7 |
+| Qwen3.8-27B | Lars; medium Thinking, JSON Schema | 32,768 | **5/7** |
+| GPT-OSS-120B | Lars; medium Thinking, JSON Schema | 32,768 | **6/7** |
+| DeepSeek-R1-70B | Lars; Thinking on, JSON Schema | 32,768 | 4/7 |
 
 ### Seven questions — Automatic Thinking
 
@@ -43,6 +47,7 @@ Mercury runs only, including Lars's and Fabian's experiments. Complete seven-que
 | Qwen3-8B | No | 6,144 | 22/140 | 15.7% |
 | Qwen3-32B | No | 6,144 | 4/140 | 2.9% |
 | Qwen3-32B | Yes | 6,144 | **34/140** | **24.3%** |
+| Qwen3.8-27B | Yes | 32,768 | **38/140** | **27.1%** |
 
 ### 140 questions — Thinking on
 
@@ -50,15 +55,20 @@ Mercury runs only, including Lars's and Fabian's experiments. Complete seven-que
 | --- | --- | ---: | ---: | ---: |
 | Qwen3-8B | No | 6,144 | 74/140 | 52.9% |
 | Qwen3-32B | No | 6,144 | **90/140** | **64.3%** |
+| Qwen3.8-27B (`medium`) | Yes | 32,768 | **121/140** | **86.4%** |
+| GPT-OSS-120B (`medium`) | Yes | 32,768 | **130/140** | **92.9%** |
 
-The targeted retries with a 32,768-token output limit are excluded from these complete-run tables; see the [retry results](#original-truncations-retried-with-a-32768-token-output-limit). Lars and Fabian used partly different questions and settings, so their seven-question results are not directly comparable. Format failures and truncations remain in the denominator and are distinct from scientifically incorrect answers. Qwen3.8-27B stopped before benchmark inference and therefore has no result to list.
+The targeted retries with a 32,768-token output limit are excluded from these complete-run tables; see the [retry results](#original-truncations-retried-with-a-32768-token-output-limit). Lars and Fabian used partly different questions and settings, so their seven-question results are not directly comparable. Format failures and truncations remain in the denominator and are distinct from scientifically incorrect answers. The initial Qwen3.8 preflight failure was resolved; its completed smoke/full results are now listed. DeepSeek has only a seven-question result in the downloaded backups; no 140-question run is available.
 
-The sections below retain the detailed outcomes, timings and historical context. The [original campaign report](reports/20261116-results.md) and [follow-up report](reports/20261117-results.md) provide task-level comparisons and validation evidence.
+The sections below retain the detailed outcomes, timings and historical context. The [latest model comparison](reports/20261119-results.md), [original campaign report](reports/20261116-results.md) and [follow-up report](reports/20261117-results.md) provide task-level comparisons and validation evidence. New 32,768-token, schema-constrained results and earlier 6,144-token conditions use different protocols; they do not isolate model capability alone.
 
 ## Contents of this directory
 
 | File or directory | Purpose |
 | --- | --- |
+| [Latest GPT-OSS/Qwen3.8/DeepSeek results](reports/20261119-results.md) | Three complete 140-question conditions and four smoke tests; 448 responses verified. |
+| [DeepSeek compatibility retry](campaigns/20261118-deepseekfix/README.md) | Isolated fix for job 1644’s preflight failure; new smoke/full IDs; original campaign unchanged. |
+| [New model campaign instructions](campaigns/20261118/README.md) | Manual upload/install and smoke/full batch commands for GPT-OSS-120B, Qwen3.8-27B and DeepSeek-R1-70B. |
 | [archives/](archives/) | Recovery package, results backup and SHA-256 checksums; stored locally and excluded from Git. |
 | [Follow-up result report](reports/20261117-results.md) | JSON-schema reruns and higher-budget retries: all 221 responses verified. |
 | [November campaign report](reports/20261116-results.md) | Verified results for the four 140-task runs and the additional model smoke tests. |
@@ -70,6 +80,8 @@ The sections below retain the detailed outcomes, timings and historical context.
 
 | Archive | Contents |
 | --- | --- |
+| [LLF-Bio-LLM-campaign-20261118-results-20261119-081406.tar.gz](archives/LLF-Bio-LLM-campaign-20261118-results-20261119-081406.tar.gz) | GPT-OSS/Qwen3.8 smoke and full runs, original campaign and input sources. |
+| [LLF-Bio-LLM-deepseekfix-20261118-results-20261119-081409.tar.gz](archives/LLF-Bio-LLM-deepseekfix-20261118-results-20261119-081409.tar.gz) | Corrected DeepSeek smoke, private source snapshot and logs; no full run. |
 | [LLF-Bio-LLM-followup-results-20261117.tar.gz](archives/LLF-Bio-LLM-followup-results-20261117.tar.gz) | All follow-up runs, original response data and campaign status/logs. |
 | [LLF-Bio-LLM-mercury-v2.tar.gz](archives/LLF-Bio-LLM-mercury-v2.tar.gz) | Project snapshot with portable dataset paths, the corrected Ollama adapter, offline review and setup. |
 | [LLF-Bio-LLM-results-20261116-092349.tar.gz](archives/LLF-Bio-LLM-results-20261116-092349.tar.gz) | November campaign: original responses, configurations, campaign records and runtime logs. |
@@ -180,3 +192,38 @@ All 147 format-phase outputs are evaluable. Among Qwen3-32B's 67 original format
 | Qwen3-235B | on | 3 | 2 | 1 | 0 | 256.9 s |
 
 Of the 74 retry outputs, **21 are correct, 37 are incorrect and 16 still truncate**; none fail the JSON format or transport checks. These are selected subsets, not new complete benchmark scores. For Qwen3-32B off and Gemma, both schema output and the budget changed. The original full-run results above remain unchanged; retry successes must not silently replace their original answers.
+
+## Prepared model campaign: 18 November 2026
+
+The [new campaign](campaigns/20261118/README.md) defines GPT-OSS-120B (`medium`), Qwen3.8-27B (Thinking off and `medium`) and DeepSeek-R1-70B (Thinking on). Each condition starts with the same seven-question smoke test, then can run all 140 questions in fourteen disjoint ten-task blocks. Shared settings: JSON Schema, context 40,960, output limit 32,768, temperature 0 and seed 42. Total if all phases run: **588 new requests**. Results are now verified in the [19 November report](reports/20261119-results.md): 448 responses are recorded. Three 140-question conditions are complete; DeepSeek has only its corrected smoke result. Codex submitted Qwen medium as array 1653 after user authentication and explicit acceptance of its smoke length stop. The upload package installs the named-Thinking extension with exact source checks and backups; see the linked instructions before using the new batches.
+
+### DeepSeek preflight compatibility retry
+
+User-provided Mercury logs show that DeepSeek job **1644** failed at preflight with `inference_performed: false`: the legacy boolean-Thinking resolver did not allow the installed DeepSeek-R1-70B model. The [isolated correction](campaigns/20261118-deepseekfix/README.md) uses a private, hash-checked runner snapshot, pins the observed model digest, and preserves the explicit `think=true` request. It defines seven new smoke requests, then fourteen ten-task full-run blocks under distinct `mercury-20261118-deepseekfix-*` IDs. The main runner and original GPT-OSS/Qwen smoke identities are unchanged. No corrected DeepSeek benchmark has been performed by Codex.
+
+### Explicit acceptance of smoke token-limit stops
+
+User-provided results for Qwen3.8 `medium` show **5/7 correct**, one incorrect transcription and one alignment token-limit stop, with no transport failures. The [gate update](campaigns/20261118-gatefix/README.md) adds optional `--allow-smoke-truncation` for full submission, retaining the original strict default and all other technical checks. Acceptance and smoke-response hashes are recorded and checked by every full block. Budgets, prompt, model, run IDs and scientific scoring do not change; a truncated answer still fails overall success. The update modifies only campaign launcher scripts and preserves their original versions. DeepSeek job 1645 was running in the supplied queue snapshot; no new final model results have been imported.
+
+## Verified model results: 19 November 2026
+
+### Complete 140-question conditions
+
+| Model | Thinking | Correct | Overall success | Incorrect | Format errors | Truncated | Mean time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS-120B | medium | 130/140 | 92.9% | 10 | 0 | 0 | 17.4 s |
+| Qwen3.8-27B | medium | 121/140 | 86.4% | 18 | 1 | 0 | 30.5 s |
+| Qwen3.8-27B | off | 38/140 | 27.1% | 100 | 0 | 2 | 21.6 s |
+
+### Seven-question smoke conditions
+
+| Model | Thinking | Correct | Overall success | Incorrect | Format errors | Truncated | Mean time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS-120B | medium | 6/7 | 85.7% | 1 | 0 | 0 | 26.3 s |
+| Qwen3.8-27B | off | 3/7 | 42.9% | 4 | 0 | 0 | 8.8 s |
+| Qwen3.8-27B | medium | 5/7 | 71.4% | 1 | 0 | 1 | 92.9 s |
+| DeepSeek-R1-70B | on (legacy API control) | 4/7 | 57.1% | 2 | 0 | 1 | 355.5 s |
+
+GPT-OSS medium has the best observed full score: **130/140 (92.9%)**, followed by Qwen3.8 medium at **121/140 (86.4%)**. These new runs share the JSON-Schema protocol and larger 32,768-token output budget. All 140 outputs per full condition are recorded; there are no transport failures. Qwen off truncates two tasks; Qwen medium has one empty final response classified as a format error, not truncation. The historical results above retain their original settings and scores.
+
+DeepSeek's corrected smoke yields **4/7**, with two incorrect answers and one transcription length stop. **No DeepSeek 140-question results or full submission record are present in the backups.** See the [detailed report](reports/20261119-results.md) for all task-type results, failure diagnostics, archive checksums and import provenance. All 443 evaluable answers were independently re-evaluated; all 448 original response records remain unchanged.

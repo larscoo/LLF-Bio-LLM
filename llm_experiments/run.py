@@ -1,4 +1,5 @@
 """Run or prepare a local LM Studio/Ollama pilot; explanations remain unassessed."""
+from .ollama import THINKING_CHOICES
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -129,8 +130,10 @@ def prepare(dataset, runs_dir, run_id=None, mode="smoke", selection_seed=42, tas
     parameters["endpoint"] = parameters["endpoint"] or DEFAULT_URLS[parameters["backend"]]
     if parameters["backend"] == "ollama" and parameters["model"] is None:
         parameters["model"] = "qwen3:8b"
-    if (parameters["model"] is not None and (not isinstance(parameters["model"], str) or not parameters["model"].strip())) or parameters["thinking"] not in ("false", "true", "auto"):
-        raise ValueError("Specify a nonempty model ID or allow discovery, and thinking=false/true/auto.")
+    if (parameters["model"] is not None and (not isinstance(parameters["model"], str) or not parameters["model"].strip())) or parameters["thinking"] not in THINKING_CHOICES:
+        raise ValueError("Specify a nonempty model ID or allow discovery, and a supported thinking setting.")
+    if parameters["backend"] != "ollama" and parameters["thinking"] not in ("false", "true", "auto"):
+        raise ValueError("Named thinking levels are supported only for Ollama.")
     if parameters["lmstudio_api"] not in ("native", "openai"):
         raise ValueError("lmstudio_api must be native or openai.")
     if parameters["structured_output"] not in ("off", "json", "schema"):
@@ -326,7 +329,7 @@ def main(argv=None):
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--context-size", type=int, default=8192)
     parser.add_argument("--timeout", type=float, default=120)
-    parser.add_argument("--thinking", choices=("false", "true", "auto"), default="false")
+    parser.add_argument("--thinking", choices=THINKING_CHOICES, default="false")
     parser.add_argument("--endpoint", "--base-url", help="Backend API URL; defaults to LM Studio /v1 or Ollama origin.")
     parser.add_argument("--structured-output", choices=("off", "json", "schema"), default="off")
     parser.add_argument("--require-verified-thinking", action="store_true", help="Abort before inference if thinking control is unverified.")

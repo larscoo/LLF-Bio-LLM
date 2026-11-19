@@ -1,4 +1,5 @@
 """Read-only model/connectivity checks; never sends a completion request."""
+from .ollama import THINKING_CHOICES
 import argparse
 import json
 from pathlib import Path
@@ -41,7 +42,7 @@ def main(argv=None):
     parser.add_argument("--base-url", "--endpoint", dest="endpoint")
     parser.add_argument("--lmstudio-api", choices=("native", "openai"), default="native")
     parser.add_argument("--model")
-    parser.add_argument("--thinking", choices=("false", "true", "auto"), default="false")
+    parser.add_argument("--thinking", choices=THINKING_CHOICES, default="false")
     parser.add_argument("--timeout", type=float, default=5)
     parser.add_argument("--output", type=Path, help="Optional NEW JSON report file; existing files are not overwritten.")
     args = parser.parse_args(argv)

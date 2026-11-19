@@ -1,0 +1,244 @@
+{
+  "selection": {
+    "mode": "ids",
+    "seed": 42,
+    "task_ids": [
+      "transkription-187c0c81777b3340",
+      "hamming-0139d9cf8dba4102",
+      "translation-5230dd454e323691",
+      "motivsuche-4d18b041598645ff",
+      "alignment-5ff45ef7446eb52e",
+      "phylo_distanz-19cda1e476ea53b3",
+      "phylo_verwandtschaft-2bfa4e9d2956b541"
+    ],
+    "events": [],
+    "procedure_version": "1.0",
+    "procedure": "Canonical type/ID ordering; seeded uniform choice. Stratification chooses easy/medium/hard without replacement; nearest-level fallback is logged."
+  },
+  "tasks": [
+    {
+      "id": "transkription-187c0c81777b3340",
+      "task_type": "transkription",
+      "question": "Given:\nA DNA template strand written 5->3 from left to right:\nTATGCTTTCTATCGTAAGGAAATCCCAGACGTGAG\n\nQuestion:\nDetermine the corresponding RNA sequence, written 5->3. Assume a simple transcription model without splicing or RNA processing.\n\nReturn:\nA JSON object with key \"rna\" and the RNA sequence as its string value.",
+      "input": {
+        "dna": "TATGCTTTCTATCGTAAGGAAATCCCAGACGTGAG",
+        "richtung": "5->3",
+        "strangtyp": "matrize"
+      },
+      "difficulty": {
+        "components": {
+          "length": 2,
+          "reversal": 1,
+          "template_strand": 1
+        },
+        "features": {
+          "complement_required": true,
+          "input_orientation": "5->3",
+          "reversal_required": true,
+          "reverse_complement_required": true,
+          "sequence_length": 35,
+          "strand_type": "matrize"
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "hamming-0139d9cf8dba4102",
+      "task_type": "hamming",
+      "question": "Given:\nTwo DNA sequences of equal length, already aligned position by position:\nSequence 1: TATCGACCCAAGGCGACCGCCGTTCTGACGATA\nSequence 2: TATCGACCCAAGGCGACCGCCGTTCTGACGATA\n\nQuestion:\nCalculate their Hamming distance. Do not insert gaps or realign the sequences.\n\nReturn:\nA JSON object with key \"distanz\" and a nonnegative integer value (number of differing positions).",
+      "input": {
+        "dna_1": "TATCGACCCAAGGCGACCGCCGTTCTGACGATA",
+        "dna_2": "TATCGACCCAAGGCGACCGCCGTTCTGACGATA"
+      },
+      "difficulty": {
+        "components": {
+          "length": 2,
+          "mismatch_count": 0,
+          "mixed_positions": 0
+        },
+        "features": {
+          "comparison_class": "identical",
+          "mismatch_count": 0,
+          "mismatch_proportion": 0.0,
+          "sequence_length": 33
+        },
+        "level": "medium",
+        "score": 2,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-5230dd454e323691",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nGGGCCAUUGCGAGCUAGGCUUGACACG\nThe first codon begins at nucleotide position 2 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. Ignore any trailing incomplete codon. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 2,
+        "rna": "GGGCCAUUGCGAGCUAGGCUUGACACG",
+        "unvollstaendig": "ignorieren"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 2,
+          "early_termination": 0,
+          "frame_offset": 1,
+          "incomplete_codon_handling": 1,
+          "stop_handling": 0
+        },
+        "features": {
+          "complete_codons_in_frame": 8,
+          "first_stop_codon_index": null,
+          "first_stop_position": null,
+          "has_stop": false,
+          "incomplete_codon_relevant": true,
+          "processed_codons": 8,
+          "reading_frame": 2,
+          "terminal_incomplete_length": 2,
+          "terminates_early": false
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "motivsuche-4d18b041598645ff",
+      "task_type": "motivsuche",
+      "question": "Given:\nA DNA sequence and an exact DNA motif:\nDNA: TTTATTGTTAATCTAATTTTTTGCATGG\nMotif: ATTG\n\nQuestion:\nFind all starting positions of the motif on the supplied strand. Use 1-based positions, include overlapping occurrences, and do not search the reverse complement.\n\nReturn:\nA JSON object with key \"positionen\" and an ascending list of integer positions. Use an empty list if there are no matches.",
+      "input": {
+        "dna": "TTTATTGTTAATCTAATTTTTTGCATGG",
+        "motiv": "ATTG"
+      },
+      "difficulty": {
+        "components": {
+          "absence_check": 0,
+          "candidate_windows": 1,
+          "motif_length": 1,
+          "multiple_occurrences": 0,
+          "overlap": 0
+        },
+        "features": {
+          "motif_absent": false,
+          "motif_length": 4,
+          "occurrence_count": 1,
+          "overlapping_occurrences": false,
+          "sequence_length": 28,
+          "window_count": 25
+        },
+        "level": "medium",
+        "score": 2,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "alignment-5ff45ef7446eb52e",
+      "task_type": "alignment",
+      "question": "Given:\nTwo DNA sequences:\nSequence 1: ACTGTCTC\nSequence 2: CATCATTC\nScores: match = 2; mismatch = -1; each gap character = -2.\n\nQuestion:\nFind a maximum-scoring global alignment. Use linear gap penalties, including terminal gaps. Preserve the order of both input sequences; use '-' for gaps and no columns containing two gaps.\n\nReturn:\nA JSON object with integer \"score\" and strings \"alignment_1\" and \"alignment_2\". Any optimal alignment is acceptable; the stored reference is one representative.",
+      "input": {
+        "dna_1": "ACTGTCTC",
+        "dna_2": "CATCATTC",
+        "luecke": -2,
+        "match": 2,
+        "mismatch": -1
+      },
+      "difficulty": {
+        "components": {
+          "dp_cells": 2,
+          "gaps": 0,
+          "length_difference": 0,
+          "mismatches": 1,
+          "multiple_optima": 1,
+          "scoring_tradeoff": 0
+        },
+        "features": {
+          "dp_cell_count": 64,
+          "gap": -2,
+          "gap_pair_preferred_to_mismatch": false,
+          "length_difference": 0,
+          "match": 2,
+          "mismatch": -1,
+          "multiple_optimal_alignments": true,
+          "optimal_alignment_count_capped": 2,
+          "representative_gap_count": 0,
+          "representative_mismatch_count": 5,
+          "sequence_length_1": 8,
+          "sequence_length_2": 8
+        },
+        "level": "medium",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "phylo_distanz-19cda1e476ea53b3",
+      "task_type": "phylo_distanz",
+      "question": "Given:\nA tree in Newick format with edge lengths in arbitrary distance units:\n(T6:1,(T14:3,(T19:8,(T15:8,T17:8):9):6):12);\nTaxa: T14 and T17.\n\nQuestion:\nCalculate the distance between these taxa as the sum of edge lengths on their connecting path.\n\nReturn:\nA JSON object with key \"distanz\" and a number in the same distance units as the edge lengths. No rounding is needed.",
+      "input": {
+        "newick": "(T6:1,(T14:3,(T19:8,(T15:8,T17:8):9):6):12);",
+        "taxon_1": "T14",
+        "taxon_2": "T17"
+      },
+      "difficulty": {
+        "components": {
+          "depth": 1,
+          "internal_path": 1,
+          "path_edges": 1,
+          "taxa": 0
+        },
+        "features": {
+          "internal_node_count": 4,
+          "max_children": 2,
+          "path_edge_count": 4,
+          "path_internal_node_count": 3,
+          "taxon_count": 5,
+          "tree_depth": 4
+        },
+        "level": "medium",
+        "score": 3,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "phylo_verwandtschaft-2bfa4e9d2956b541",
+      "task_type": "phylo_verwandtschaft",
+      "question": "Given:\nA rooted tree in Newick format; the outermost node is the root:\n(T5,((T20,T14),T11));\nFocal taxon: T5. Comparison taxa: T14 and T20.\n\nQuestion:\nAccording to the rooted topology, is T5 more closely related to T14 or to T20, or equally related to both?\n\nReturn:\nA JSON object with key \"naeher_mit\". Use \"T14\" or \"T20\" for the closer taxon, or JSON null if neither is closer in this tree.",
+      "input": {
+        "a": "T5",
+        "b": "T14",
+        "c": "T20",
+        "newick": "(T5,((T20,T14),T11));"
+      },
+      "difficulty": {
+        "components": {
+          "depth": 0,
+          "mrca_separation": 0,
+          "relevant_branching": 1,
+          "taxa": 0,
+          "tie": 1
+        },
+        "features": {
+          "internal_node_count": 3,
+          "max_children": 2,
+          "mrca_ab_depth": 0,
+          "mrca_ac_depth": 0,
+          "mrca_depth_separation": 0,
+          "relevant_internal_node_count": 3,
+          "taxon_count": 4,
+          "tie": true,
+          "tree_depth": 3
+        },
+        "level": "medium",
+        "score": 2,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    }
+  ]
+}

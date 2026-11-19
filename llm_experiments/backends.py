@@ -99,6 +99,8 @@ class LMStudioBackend:
         return self.info
 
     def configuration(self, parameters, metadata):
+        if parameters["thinking"] not in ("false", "true", "auto"):
+            raise ValueError("Named thinking levels are supported only for Ollama.")
         thinking = thinking_configuration(metadata, parameters["thinking"], parameters.get("lmstudio_api", "native"))
         if parameters.get("lmstudio_api", "native") == "native":
             if parameters.get("structured_output", "off") != "off":
