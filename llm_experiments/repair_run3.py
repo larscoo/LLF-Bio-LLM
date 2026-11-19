@@ -1,4 +1,5 @@
 """Bounded, audited in-place Run 3 repair; only output-exhausted samples repeat."""
+from .paths import run_directory
 import argparse
 from copy import deepcopy
 import json
@@ -14,7 +15,7 @@ from .http_client import BackendError
 from .run import (ROOT, _collect, digest, now, read_json, run_lock, summarize,
                   write_json)
 
-DEFAULT_RUN = ROOT / "experiments/runs/qwen3_8b_run3_thinking"
+DEFAULT_RUN = run_directory("qwen3_8b_run3_thinking")
 BUDGETS = ((8192, 12288, 240), (12288, 16384, 360))
 
 
@@ -94,7 +95,7 @@ def prepare_repair(directory=DEFAULT_RUN):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
             hashes[str(relative)] = digest(source)
-        protected = {str(p.resolve()): digest(p) for parent in (ROOT / "datasets", ROOT / "experiments/runs")
+        protected = {str(p.resolve()): digest(p) for parent in (ROOT / "datasets", ROOT / "results/runs", ROOT / "results/archives/runs")
                      for p in parent.rglob("*") if p.is_file() and directory.resolve() not in p.resolve().parents}
         manifest = {"repair_version": "1.0", "experiment": "Run 3", "created_at": now(), "status": "prepared",
                     "backup": str(backup.relative_to(directory)), "backup_sha256": hashes,

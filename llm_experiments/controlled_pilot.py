@@ -1,4 +1,5 @@
 """One diagnostic plus exactly seven matched Thinking-on samples; no retries."""
+from .paths import run_directory
 import argparse
 from dataclasses import asdict
 import json
@@ -11,7 +12,7 @@ from .paths import resolve_dataset, resolve_recorded_file
 from .run import (ROOT, PROMPT_FILE, prepare, execute, read_json, write_json, digest,
                   configuration_digest, now)
 
-BASELINE = ROOT / "experiments/runs/20261015T091903Z-b6a13494"
+BASELINE = run_directory("20261015T091903Z-b6a13494")
 RUN_ID = "qwen3_8b_run3_thinking"
 
 
@@ -72,7 +73,7 @@ def identity_comparison(old, new):
 
 
 def prepare_controlled(baseline=BASELINE, dataset=ROOT / "datasets/pilot_v3",
-                       runs_dir=ROOT / "experiments/runs", run_id=RUN_ID, max_tokens=4096):
+                       runs_dir=ROOT / "results/archives/runs", run_id=RUN_ID, max_tokens=4096):
     baseline, dataset = Path(baseline), Path(dataset)
     old, rows, responses = baseline_data(baseline)
     full = {r["id"]: r for r in map(json.loads, (dataset / "dataset.jsonl").read_text().splitlines())}
@@ -84,7 +85,7 @@ def prepare_controlled(baseline=BASELINE, dataset=ROOT / "datasets/pilot_v3",
                 raise ValueError(f"Controlled task differs from Run 2: {row['id']} {field}")
         if original[row["id"]]["gold_answer"] != full[row["id"]]["gold_answer"] or full[row["id"]]["rubric"]["version"] != "1.1":
             raise ValueError("Reference answer changed or dataset does not use Rubric v1.1.")
-    historical = [p for parent in (ROOT / "experiments", ROOT / "datasets") for p in parent.rglob("*") if p.is_file()]
+    historical = [p for parent in (ROOT / "results/runs", ROOT / "results/archives/runs", ROOT / "datasets") for p in parent.rglob("*") if p.is_file()]
     historical += [ROOT / "dataset_pipeline/rubrics.v1.json", ROOT / "dataset_pipeline/rubrics.v1.1.json", PROMPT_FILE]
     workbook = ROOT / "docs/Qwen3_Run2_Rubric_v1_1_Review.xlsx"
     if workbook.is_file():
@@ -236,7 +237,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=BASELINE)
     parser.add_argument("--dataset", type=Path, default=ROOT / "datasets/pilot_v3")
-    parser.add_argument("--runs-dir", type=Path, default=ROOT / "experiments/runs")
+    parser.add_argument("--runs-dir", type=Path, default=ROOT / "results/archives/runs")
     parser.add_argument("--run-id", default=RUN_ID)
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--execute-prepared", type=Path)

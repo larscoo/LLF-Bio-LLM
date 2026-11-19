@@ -316,7 +316,7 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=ROOT / "datasets/pilot_v3")
-    parser.add_argument("--runs-dir", type=Path, default=ROOT / "experiments/runs")
+    parser.add_argument("--runs-dir", type=Path, default=ROOT / "results/archives/runs")
     parser.add_argument("--run-id")
     parser.add_argument("--selection", "--mode", choices=("smoke", "stratified", "full", "ids"), default="smoke")
     parser.add_argument("--task-ids", nargs="+")
