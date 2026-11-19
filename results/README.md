@@ -4,7 +4,7 @@ Best saved Mercury run per model, selected **separately for seven and 140 questi
 
 All Thinking on/off conditions, Fabian’s runs and historical comparisons remain in [the complete comparison](comparisons.md). Original answers and exact settings are linked in [the catalogue](runs.md). The comparison uses different budgets and task selections and is not a controlled ranking.
 
-## Seven questions
+## 7 questions
 
 | Model | Thinking | Correct | Success | Output limit | JSON Schema |
 | --- | --- | ---: | ---: | ---: | --- |
