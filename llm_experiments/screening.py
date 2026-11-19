@@ -3,6 +3,7 @@
 Runs the authorized 14B configurations. Bounded Thinking is gated on stored
 empirical verification for this installed GGUF runtime, never inferred from acceptance.
 """
+from .paths import run_directory
 import argparse
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from .run import (ROOT, append_json, digest, evaluate_answer, execute, now, prep
 from .schema import parse_response
 from .selection import load_dataset
 
-BASELINE = ROOT / "experiments/runs/20261015T091903Z-b6a13494"
+BASELINE = run_directory("20261015T091903Z-b6a13494")
 RUN_ID = "qwen3_14b_screening_no_thinking"
 STATUSES = ("Complete", "Incomplete", "Invalid format", "Timeout", "API error")
 
@@ -115,7 +116,7 @@ class RecordingClient(LMStudioClient):
 
 
 def verified_budget_evidence(metadata, evidence_dir=None):
-    evidence_dir = Path(evidence_dir or ROOT / "experiments/model_screening")
+    evidence_dir = Path(evidence_dir or ROOT / "results/reports/model_screening")
     native = metadata.get("backend_specific", {}).get("model", {})
     if metadata.get("model") != "qwen3-14b" or native.get("format") != "gguf" or metadata.get("quantization") != "Q4_K_M":
         raise ValueError("Budget verification is scoped to the installed 14B GGUF Q4_K_M model.")
@@ -180,7 +181,7 @@ def prepare_off(runs_dir=None, bounded=False):
         run_id = "qwen3_14b_screening_thinking_bounded"
         parameters.update(thinking="true", temperature=.6, top_p=.95, top_k=20,
                           reasoning_budget=2048, max_tokens=4096, context_size=16384, timeout=300)
-    directory = prepare(dataset, runs_dir or ROOT / "experiments/runs", run_id, "ids", 42,
+    directory = prepare(dataset, runs_dir or ROOT / "results/archives/runs", run_id, "ids", 42,
                         [r["id"] for r in original], parameters)
     config = read_json(directory / "config.json")
     if config["prompt"] != baseline["prompt"] or digest(directory / "response_schemas.json") != baseline["response_schemas_sha256"]:

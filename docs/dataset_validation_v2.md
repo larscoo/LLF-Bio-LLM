@@ -34,4 +34,4 @@ Configuration: seed **42**, **20 questions per type**, **140 total**. Baseline: 
 - Uncertain claims and missing assessments need explicit adjudication/missingness reporting before conditional failure-rate analysis.
 - VC-A6 is an evaluator acceptance policy. Solver evidence is not a unique required solution trace or empirically validated Gold Evidence.
 
-See [exact rules, rubric definitions and schema migration](difficulty_and_rubric.md), [shared Rubric v1.0](../datasets/pilot_v2/rubrics.v1.json), and [machine-readable validation results with test output](dataset_validation_v2.json).
+See [exact rules, rubric definitions and schema migration](difficulty_and_rubric.md), [shared Rubric v1.0](../datasets/pilot_v2/rubrics.v1.json), and [machine-readable validation results with test output](../results/provenance/validation/dataset_validation_v2.json).

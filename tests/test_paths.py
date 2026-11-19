@@ -87,7 +87,7 @@ class DatasetPathTests(unittest.TestCase):
             resolve_recorded_file(recorded, sha(local), self.root)
 
     def test_archived_source_path_is_preferred_and_cannot_mask_corruption(self):
-        relative = Path("experiments/runs/run/source_snapshot/llm_experiments/run.py")
+        relative = Path("results/runs/run/source_snapshot/llm_experiments/run.py")
         archived = self.root / relative
         current = self.root / "llm_experiments/run.py"
         for path in (archived, current):

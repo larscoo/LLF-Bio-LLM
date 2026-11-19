@@ -193,5 +193,5 @@ difficulty/rubric, local experiment and LM Studio documentation.
 Validation: the full unittest suite, migration/evaluator checks for all 140 gold
 answers, seven-task offline smoke preparation, source-description fidelity and
 historical-artifact hash comparison are recorded in
-`docs/rubric_v1.1_validation.json`. No model inference or explanation assessment
+`results/provenance/validation/rubric_v1.1_validation.json`. No model inference or explanation assessment
 is performed as part of this migration.

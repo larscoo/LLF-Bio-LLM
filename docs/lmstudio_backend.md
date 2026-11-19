@@ -33,7 +33,7 @@ an uncontrolled request. No GUI setting, prompt suffix or template edit is used.
 
 A small **non-benchmark diagnostic** on the installed server accepted `off`,
 returned `{"ok": true}` and reported zero reasoning tokens. Its request and raw
-response are preserved in [the diagnostic report](lmstudio_native_thinking_diagnostic.json).
+response are preserved in [the diagnostic report](../results/provenance/validation/lmstudio_native_thinking_diagnostic.json).
 This establishes observed support on the installed MLX model; it does not prove
 that every future request will honor the setting. No benchmark was rerun.
 
