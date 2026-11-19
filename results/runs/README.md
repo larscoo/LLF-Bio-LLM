@@ -4,7 +4,7 @@ One best seven-question run and one best 140-question run per model, when availa
 
 | Model | Seven questions | 140 questions |
 | --- | --- | --- |
-| deepseek-r1-70b | [4/7](deepseek-r1-70b/smoke/README.md) | — |
+| deepseek-r1-70b | [4/7](deepseek-r1-70b/smoke/README.md) | [77/140](deepseek-r1-70b/full/README.md) |
 | gemma3-27b | [1/7](gemma3-27b/smoke/README.md) | — |
 | gpt-oss-120b | [6/7](gpt-oss-120b/smoke/README.md) | [130/140](gpt-oss-120b/full/README.md) |
 | qwen3-14b | [3/7](qwen3-14b/smoke/README.md) | — |

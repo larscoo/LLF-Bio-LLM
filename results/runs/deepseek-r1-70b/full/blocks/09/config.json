@@ -1,0 +1,265 @@
+{
+  "experiment_version": "1.2",
+  "run_id": "mercury-20261118-deepseekfix-full-deepseek70-on-09-s42",
+  "created_at": "2026-11-19T10:26:36.610806+00:00",
+  "parameters": {
+    "backend": "ollama",
+    "model": "deepseek-r1:70b",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 32768,
+    "context_size": 40960,
+    "timeout": 2400.0,
+    "thinking": "true",
+    "lmstudio_api": "native",
+    "endpoint": "http://127.0.0.1:54293",
+    "structured_output": "schema",
+    "require_verified_thinking": true
+  },
+  "prompt": {
+    "version": "1.0",
+    "sha256": "e57f6ccacd1553a1aa102ed84f47bdb485ed530ce3e7eef5c715a7f088f7f05a",
+    "content": "You are solving classical bioinformatics problems. Follow the problem statement precisely, including its assumptions, conventions, and output requirements.\nProvide your final answer and a concise scientific explanation. The explanation should identify the relevant biological principles and computational operations and justify how the result follows from the given input.\nDo not merely repeat the final answer. Avoid unsupported claims and unnecessary details.\nReturn exactly one valid JSON object with two keys:\n- \"answer\": an object containing the final answer in the task-specific format.\n- \"explanation\": a string containing your scientific justification.\nThe task-specific JSON object requested by the problem's Return section belongs inside the outer \"answer\" field. Its keys and values must follow the problem statement. The outer object must also contain \"explanation\".\nDo not include Markdown formatting, code fences, or text outside the JSON object.\n"
+  },
+  "response_schema_version": "1.0",
+  "format_strategy": "backend_enforced_schema",
+  "dataset": {
+    "directory": "/scratch/coolslars/LLF-Bio-LLM-mercury/project/datasets/pilot_v3",
+    "manifest_sha256": "76fe2d11466e3f0764b59807ca13da7b76dbdb4bc5922e8e006072c11cda116e",
+    "files_sha256": {
+      "dataset.jsonl": "c2bf048ff7db8dfb1565afb18076bef2198ac63923f991298bc2fcd3a852937e",
+      "questions.jsonl": "05129737cf4085fb04bf36680ec7b35be8931447e857eff3bd4963c1d30f5d31",
+      "tasks.json": "1fc43551f8a9e3c24e030f293364bc099a8974ddf55d992a7468a88ecd73987f",
+      "rubrics.v1.1.json": "ede8915501cf634536090f201b8505cf290182183c87106c7ead816875e43771",
+      "assessments.unassessed.jsonl": "a65d80bc28fe3af0cfadbe6ffeeee7cc753bb87915a11e69052c227a5654bbb1"
+    },
+    "schema_version": 2
+  },
+  "selected_tasks_sha256": "f9dff22474d5918b6027227d076fedbb45450cb676cc6281ec61ea6838e73e5e",
+  "response_schemas_sha256": "432b907e951636d7a55b1864b6919715287471257291bf8e8181b7b46aa9903e",
+  "source_sha256": {
+    "llm_experiments/__init__.py": "236ce27f3b424002d316483a66a3485107043cbf220f8099b4d66c6f68be3380",
+    "llm_experiments/backends.py": "e119657c794a24c171a9aeb5f9777e951e3c2e63fd442b45fcbdcd4d4e404d34",
+    "llm_experiments/check_backend.py": "35abc53c8fa8e78f5fdd54b37286ea78809665f43e54dcef848b4425b11e3700",
+    "llm_experiments/controlled_pilot.py": "aabadbdfe701dbc249ddbbc5d22296ccab6ed3a9e216280c8ca766f685949802",
+    "llm_experiments/http_client.py": "62199bb5bff8844da885337d120742dc0ff875692798ac1d8bec626141b47a5a",
+    "llm_experiments/lmstudio.py": "3d78c4513b23cc8f6ea1c8e064b7d700fcb129b1a2ff1ce02429b041ed4f9ae6",
+    "llm_experiments/ollama.py": "efe94701113d0a0d78bc1c623f0d807b18300cd4352498600a2c2e5704cdd556",
+    "llm_experiments/paths.py": "8f065f8f43e8a1a24e69b5c721b7a7dd8c5b74592fcdcb519fa51c209b396991",
+    "llm_experiments/repair_run3.py": "d6d227b28b6a8ed5536b68d424dd4e752abde7c4557298fcfe4c183654b55c5d",
+    "llm_experiments/review_controlled.py": "a7914a82943842ed1893b025a68c894b5450f8f1acddbeb1e53bdded29ae0757",
+    "llm_experiments/review_ollama.py": "3afe56af0aa48b0168ebd60039d9eba6ba627883987a3d1d4c62270a21288f79",
+    "llm_experiments/run.py": "e7a2d58debe202fb8e6fae738ea6e37a85b0a6d866b8511639373bb4918f51f1",
+    "llm_experiments/schema.py": "0fd1c0be3c2da531963852ad37b694826146e66c9918a118046949781e0635c3",
+    "llm_experiments/screening.py": "12b1b5c7ebe1e110355265a02bc61962ccc953dff0660461ef4ddafa51150211",
+    "llm_experiments/selection.py": "e6dd3eba5c572ab6dc2e73d1065d5450c89b93f1b9e977f848763abdf3922f0a",
+    "llm_experiments/prompts/bioinformatics_explanation_v1.txt": "e57f6ccacd1553a1aa102ed84f47bdb485ed530ce3e7eef5c715a7f088f7f05a",
+    "benchmark/evaluate.py": "e44d80d8f21de170b7fed36e154f54b2753d1fd4aeac2ae5b0423ca0e44b6913",
+    "reference_solvers/__init__.py": "db5304f3c5dc63ffeb1b093a468de4dfa911510d76672a32fe3abd6bdf9ea4e9",
+    "reference_solvers/_common.py": "63e548d8bdbb825ba7c7a4eab3e3d9342d6491962023b3a58418dcb9ece2cf07",
+    "reference_solvers/alignment.py": "22b5d155c1d1f6f0e3f2b271bba31faafa641fbb7a7cdaf4053b8b2c36bd14ce",
+    "reference_solvers/hamming.py": "bf5c4a474f6eadf537031674d4f6d278599db7149d12e27f58885b7282b1bbda",
+    "reference_solvers/motivsuche.py": "88a70cbd4bfa7b7b7e9e0c944cec5cd597030d7d297f6d2caff9eb76db4ca640",
+    "reference_solvers/phylogenetik.py": "0a9ec594d4acc9b73c464a3c2cc5ef6d5832b6eff7794e87b369b5ff243c33f0",
+    "reference_solvers/transkription.py": "2b92c3186e67996ab21b8f68535d00e99dd6a67d8e504b9e07273925d66e108b",
+    "reference_solvers/translation.py": "0b3f66f08fd1e334e9ad937e282e67d9badb2db3666107ff72d0bfc6971c7f0b"
+  },
+  "host": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:00:33) [GCC 14.3.0]"
+  },
+  "reproducibility_note": "Seeded selection and submitted generation seed do not guarantee identical generations, even at temperature zero.",
+  "model_metadata": {
+    "model": "deepseek-r1:70b",
+    "digest": "d37b54d01a76512a5adbaa9da4ee1c00833bf2dfefb0d4cc54351ba529e0f4da",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.15",
+    "show": {
+      "license": "MIT License\n\nCopyright (c) 2023 DeepSeek\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "modelfile": "# Modelfile generated by \"ollama show\"\n# To build a new Modelfile based on this, replace FROM with:\n# FROM deepseek-r1:70b\n\nFROM /scratch/coolslars/models/ollama/blobs/sha256-4cd576d9aa16961244012223abf01445567b061f1814b57dfef699e4cf8df339\nTEMPLATE \"\"\"{{- if .System }}{{ .System }}{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1}}\n{{- if eq .Role \"user\" }}<｜User｜>{{ .Content }}\n{{- else if eq .Role \"assistant\" }}<｜Assistant｜>\n  {{- if and $.IsThinkSet (and $last .Thinking) -}}\n<think>\n{{ .Thinking }}\n</think>\n{{- end }}{{ .Content }}{{- if not $last }}<｜end▁of▁sentence｜>{{- end }}\n{{- end }}\n{{- if and $last (ne .Role \"assistant\") }}<｜Assistant｜>\n{{- if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end }}\n{{- end -}}\n{{- end }}\"\"\"\nPARAMETER stop <｜begin▁of▁sentence｜>\nPARAMETER stop <｜end▁of▁sentence｜>\nPARAMETER stop <｜User｜>\nPARAMETER stop <｜Assistant｜>\nLICENSE \"\"\"MIT License\n\nCopyright (c) 2023 DeepSeek\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\"\"\"\n",
+      "parameters": "stop                           \"<｜begin▁of▁sentence｜>\"\nstop                           \"<｜end▁of▁sentence｜>\"\nstop                           \"<｜User｜>\"\nstop                           \"<｜Assistant｜>\"",
+      "template": "{% if not add_generation_prompt is defined %}{% set add_generation_prompt = false %}{% endif %}{% set ns = namespace(is_first=false, is_tool=false, is_output_first=true, system_prompt='') %}{%- for message in messages %}{%- if message['role'] == 'system' %}{% set ns.system_prompt = message['content'] %}{%- endif %}{%- endfor %}{{bos_token}}{{ns.system_prompt}}{%- for message in messages %}{%- if message['role'] == 'user' %}{%- set ns.is_tool = false -%}{{'<｜User｜>' + message['content']}}{%- endif %}{%- if message['role'] == 'assistant' and message['content'] is none %}{%- set ns.is_tool = false -%}{%- for tool in message['tool_calls']%}{%- if not ns.is_first %}{{'<｜Assistant｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>' + tool['type'] + '<｜tool▁sep｜>' + tool['function']['name'] + '\\n' + '```json' + '\\n' + tool['function']['arguments'] + '\\n' + '```' + '<｜tool▁call▁end｜>'}}{%- set ns.is_first = true -%}{%- else %}{{'\\n' + '<｜tool▁call▁begin｜>' + tool['type'] + '<｜tool▁sep｜>' + tool['function']['name'] + '\\n' + '```json' + '\\n' + tool['function']['arguments'] + '\\n' + '```' + '<｜tool▁call▁end｜>'}}{{'<｜tool▁calls▁end｜><｜end▁of▁sentence｜>'}}{%- endif %}{%- endfor %}{%- endif %}{%- if message['role'] == 'assistant' and message['content'] is not none %}{%- if ns.is_tool %}{{'<｜tool▁outputs▁end｜>' + message['content'] + '<｜end▁of▁sentence｜>'}}{%- set ns.is_tool = false -%}{%- else %}{% set content = message['content'] %}{% if '</think>' in content %}{% set content = content.split('</think>')[-1] %}{% endif %}{{'<｜Assistant｜>' + content + '<｜end▁of▁sentence｜>'}}{%- endif %}{%- endif %}{%- if message['role'] == 'tool' %}{%- set ns.is_tool = true -%}{%- if ns.is_output_first %}{{'<｜tool▁outputs▁begin｜><｜tool▁output▁begin｜>' + message['content'] + '<｜tool▁output▁end｜>'}}{%- set ns.is_output_first = false %}{%- else %}{{'\\n<｜tool▁output▁begin｜>' + message['content'] + '<｜tool▁output▁end｜>'}}{%- endif %}{%- endif %}{%- endfor -%}{% if ns.is_tool %}{{'<｜tool▁outputs▁end｜>'}}{% endif %}{% if add_generation_prompt and not ns.is_tool %}{{'<｜Assistant｜>'}}{% endif %}",
+      "template_source": "gguf_chat_template",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "70.6B",
+        "quantization_level": "Q4_K_M"
+      },
+      "model_info": {
+        "general.architecture": "llama",
+        "general.basename": "DeepSeek-R1-Distill-Llama",
+        "general.file_type": 15,
+        "general.parameter_count": 70553706560,
+        "general.quantization_version": 2,
+        "general.size_label": "70B",
+        "general.type": "model",
+        "llama.attention.head_count": 64,
+        "llama.attention.head_count_kv": 8,
+        "llama.attention.key_length": 128,
+        "llama.attention.layer_norm_rms_epsilon": 1e-05,
+        "llama.attention.value_length": 128,
+        "llama.block_count": 80,
+        "llama.context_length": 131072,
+        "llama.embedding_length": 8192,
+        "llama.feed_forward_length": 28672,
+        "llama.rope.dimension_count": 128,
+        "llama.rope.freq_base": 500000,
+        "llama.vocab_size": 128256,
+        "tokenizer.ggml.add_bos_token": true,
+        "tokenizer.ggml.add_eos_token": false,
+        "tokenizer.ggml.bos_token_id": 128000,
+        "tokenizer.ggml.eos_token_id": 128001,
+        "tokenizer.ggml.merges": [],
+        "tokenizer.ggml.model": "gpt2",
+        "tokenizer.ggml.padding_token_id": 128001,
+        "tokenizer.ggml.pre": "llama-bpe",
+        "tokenizer.ggml.token_type": [],
+        "tokenizer.ggml.tokens": []
+      },
+      "capabilities": [
+        "tools",
+        "thinking",
+        "completion"
+      ],
+      "modified_at": "2026-11-18T17:11:18.823195216+01:00"
+    },
+    "tag": {
+      "name": "deepseek-r1:70b",
+      "model": "deepseek-r1:70b",
+      "modified_at": "2026-11-18T17:11:18.823195216+01:00",
+      "size": 42520397873,
+      "digest": "d37b54d01a76512a5adbaa9da4ee1c00833bf2dfefb0d4cc54351ba529e0f4da",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "70.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 131072,
+        "embedding_length": 8192,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "tools",
+        "thinking",
+        "completion"
+      ]
+    },
+    "discovery_errors": [],
+    "backend": "ollama",
+    "backend_version": "0.40.15",
+    "revision": null,
+    "file_metadata": {},
+    "backend_specific": {
+      "show": {
+        "license": "MIT License\n\nCopyright (c) 2023 DeepSeek\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "modelfile": "# Modelfile generated by \"ollama show\"\n# To build a new Modelfile based on this, replace FROM with:\n# FROM deepseek-r1:70b\n\nFROM /scratch/coolslars/models/ollama/blobs/sha256-4cd576d9aa16961244012223abf01445567b061f1814b57dfef699e4cf8df339\nTEMPLATE \"\"\"{{- if .System }}{{ .System }}{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1}}\n{{- if eq .Role \"user\" }}<｜User｜>{{ .Content }}\n{{- else if eq .Role \"assistant\" }}<｜Assistant｜>\n  {{- if and $.IsThinkSet (and $last .Thinking) -}}\n<think>\n{{ .Thinking }}\n</think>\n{{- end }}{{ .Content }}{{- if not $last }}<｜end▁of▁sentence｜>{{- end }}\n{{- end }}\n{{- if and $last (ne .Role \"assistant\") }}<｜Assistant｜>\n{{- if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end }}\n{{- end -}}\n{{- end }}\"\"\"\nPARAMETER stop <｜begin▁of▁sentence｜>\nPARAMETER stop <｜end▁of▁sentence｜>\nPARAMETER stop <｜User｜>\nPARAMETER stop <｜Assistant｜>\nLICENSE \"\"\"MIT License\n\nCopyright (c) 2023 DeepSeek\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\"\"\"\n",
+        "parameters": "stop                           \"<｜begin▁of▁sentence｜>\"\nstop                           \"<｜end▁of▁sentence｜>\"\nstop                           \"<｜User｜>\"\nstop                           \"<｜Assistant｜>\"",
+        "template": "{% if not add_generation_prompt is defined %}{% set add_generation_prompt = false %}{% endif %}{% set ns = namespace(is_first=false, is_tool=false, is_output_first=true, system_prompt='') %}{%- for message in messages %}{%- if message['role'] == 'system' %}{% set ns.system_prompt = message['content'] %}{%- endif %}{%- endfor %}{{bos_token}}{{ns.system_prompt}}{%- for message in messages %}{%- if message['role'] == 'user' %}{%- set ns.is_tool = false -%}{{'<｜User｜>' + message['content']}}{%- endif %}{%- if message['role'] == 'assistant' and message['content'] is none %}{%- set ns.is_tool = false -%}{%- for tool in message['tool_calls']%}{%- if not ns.is_first %}{{'<｜Assistant｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>' + tool['type'] + '<｜tool▁sep｜>' + tool['function']['name'] + '\\n' + '```json' + '\\n' + tool['function']['arguments'] + '\\n' + '```' + '<｜tool▁call▁end｜>'}}{%- set ns.is_first = true -%}{%- else %}{{'\\n' + '<｜tool▁call▁begin｜>' + tool['type'] + '<｜tool▁sep｜>' + tool['function']['name'] + '\\n' + '```json' + '\\n' + tool['function']['arguments'] + '\\n' + '```' + '<｜tool▁call▁end｜>'}}{{'<｜tool▁calls▁end｜><｜end▁of▁sentence｜>'}}{%- endif %}{%- endfor %}{%- endif %}{%- if message['role'] == 'assistant' and message['content'] is not none %}{%- if ns.is_tool %}{{'<｜tool▁outputs▁end｜>' + message['content'] + '<｜end▁of▁sentence｜>'}}{%- set ns.is_tool = false -%}{%- else %}{% set content = message['content'] %}{% if '</think>' in content %}{% set content = content.split('</think>')[-1] %}{% endif %}{{'<｜Assistant｜>' + content + '<｜end▁of▁sentence｜>'}}{%- endif %}{%- endif %}{%- if message['role'] == 'tool' %}{%- set ns.is_tool = true -%}{%- if ns.is_output_first %}{{'<｜tool▁outputs▁begin｜><｜tool▁output▁begin｜>' + message['content'] + '<｜tool▁output▁end｜>'}}{%- set ns.is_output_first = false %}{%- else %}{{'\\n<｜tool▁output▁begin｜>' + message['content'] + '<｜tool▁output▁end｜>'}}{%- endif %}{%- endif %}{%- endfor -%}{% if ns.is_tool %}{{'<｜tool▁outputs▁end｜>'}}{% endif %}{% if add_generation_prompt and not ns.is_tool %}{{'<｜Assistant｜>'}}{% endif %}",
+        "template_source": "gguf_chat_template",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "70.6B",
+          "quantization_level": "Q4_K_M"
+        },
+        "model_info": {
+          "general.architecture": "llama",
+          "general.basename": "DeepSeek-R1-Distill-Llama",
+          "general.file_type": 15,
+          "general.parameter_count": 70553706560,
+          "general.quantization_version": 2,
+          "general.size_label": "70B",
+          "general.type": "model",
+          "llama.attention.head_count": 64,
+          "llama.attention.head_count_kv": 8,
+          "llama.attention.key_length": 128,
+          "llama.attention.layer_norm_rms_epsilon": 1e-05,
+          "llama.attention.value_length": 128,
+          "llama.block_count": 80,
+          "llama.context_length": 131072,
+          "llama.embedding_length": 8192,
+          "llama.feed_forward_length": 28672,
+          "llama.rope.dimension_count": 128,
+          "llama.rope.freq_base": 500000,
+          "llama.vocab_size": 128256,
+          "tokenizer.ggml.add_bos_token": true,
+          "tokenizer.ggml.add_eos_token": false,
+          "tokenizer.ggml.bos_token_id": 128000,
+          "tokenizer.ggml.eos_token_id": 128001,
+          "tokenizer.ggml.merges": [],
+          "tokenizer.ggml.model": "gpt2",
+          "tokenizer.ggml.padding_token_id": 128001,
+          "tokenizer.ggml.pre": "llama-bpe",
+          "tokenizer.ggml.token_type": [],
+          "tokenizer.ggml.tokens": []
+        },
+        "capabilities": [
+          "tools",
+          "thinking",
+          "completion"
+        ],
+        "modified_at": "2026-11-18T17:11:18.823195216+01:00"
+      },
+      "tag": {
+        "name": "deepseek-r1:70b",
+        "model": "deepseek-r1:70b",
+        "modified_at": "2026-11-18T17:11:18.823195216+01:00",
+        "size": 42520397873,
+        "digest": "d37b54d01a76512a5adbaa9da4ee1c00833bf2dfefb0d4cc54351ba529e0f4da",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "70.6B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 8192,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "tools",
+          "thinking",
+          "completion"
+        ]
+      }
+    }
+  },
+  "effective_configuration": {
+    "submitted_options": {
+      "temperature": 0.0,
+      "seed": 42,
+      "num_predict": 32768,
+      "num_ctx": 40960
+    },
+    "thinking": {
+      "sent": true,
+      "value": true,
+      "effective": true,
+      "basis": "documented DeepSeek-R1 think=true on pinned legacy model; capability advertised; API acceptance recorded, internal reasoning not independently verified",
+      "verification": "supported_api_control"
+    },
+    "unsupported_parameters": [],
+    "warnings": [],
+    "confirmed_effective_parameters": {},
+    "verification": "Documented options submitted; Ollama does not echo all effective runtime settings."
+  },
+  "request_configuration_sha256": "9ba7821ffd89afdfe7a0c98aca95d227e49503e63a6df39805a5720740cb5ec3",
+  "resolved_model": "deepseek-r1:70b"
+}

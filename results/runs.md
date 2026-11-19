@@ -201,6 +201,29 @@ Correct: **2/3**; incorrect: 1; format errors: 0; truncated: 0; request failures
 | --- | --- | --- | --- |
 | [mercury-20261116-tokens-q235-true-01-s42](../results/archives/runs/mercury-20261116-tokens-q235-true-01-s42/) | [responses.jsonl](../results/archives/runs/mercury-20261116-tokens-q235-true-01-s42/responses.jsonl) | [config.json](../results/archives/runs/mercury-20261116-tokens-q235-true-01-s42/config.json) | [summary.json](../results/archives/runs/mercury-20261116-tokens-q235-true-01-s42/summary.json) |
 
+## mercury-20261118-deepseekfix-full-deepseek70-on
+
+**DeepSeek-R1-70B** — Lars; full; requested Thinking `true`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **77/140**; incorrect: 56; format errors: 0; truncated: 7; request failures: 0; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [00](../results/runs/deepseek-r1-70b/full/blocks/00/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/00/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/00/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/00/summary.json) |
+| [01](../results/runs/deepseek-r1-70b/full/blocks/01/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/01/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/01/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/01/summary.json) |
+| [02](../results/runs/deepseek-r1-70b/full/blocks/02/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/02/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/02/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/02/summary.json) |
+| [03](../results/runs/deepseek-r1-70b/full/blocks/03/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/03/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/03/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/03/summary.json) |
+| [04](../results/runs/deepseek-r1-70b/full/blocks/04/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/04/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/04/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/04/summary.json) |
+| [05](../results/runs/deepseek-r1-70b/full/blocks/05/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/05/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/05/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/05/summary.json) |
+| [06](../results/runs/deepseek-r1-70b/full/blocks/06/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/06/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/06/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/06/summary.json) |
+| [07](../results/runs/deepseek-r1-70b/full/blocks/07/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/07/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/07/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/07/summary.json) |
+| [08](../results/runs/deepseek-r1-70b/full/blocks/08/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/08/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/08/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/08/summary.json) |
+| [09](../results/runs/deepseek-r1-70b/full/blocks/09/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/09/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/09/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/09/summary.json) |
+| [10](../results/runs/deepseek-r1-70b/full/blocks/10/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/10/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/10/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/10/summary.json) |
+| [11](../results/runs/deepseek-r1-70b/full/blocks/11/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/11/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/11/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/11/summary.json) |
+| [12](../results/runs/deepseek-r1-70b/full/blocks/12/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/12/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/12/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/12/summary.json) |
+| [13](../results/runs/deepseek-r1-70b/full/blocks/13/) | [responses.jsonl](../results/runs/deepseek-r1-70b/full/blocks/13/responses.jsonl) | [config.json](../results/runs/deepseek-r1-70b/full/blocks/13/config.json) | [summary.json](../results/runs/deepseek-r1-70b/full/blocks/13/summary.json) |
+
 ## mercury-20261118-deepseekfix-smoke-deepseek70-on
 
 **DeepSeek-R1-70B** — Lars; smoke; requested Thinking `true`; output limit 32,768; context 40,960; structured output `schema`.

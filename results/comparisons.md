@@ -45,6 +45,7 @@ Mercury experiments, grouped by question count and requested Thinking control. O
 
 | Model | Contributor / Thinking | Output limit | JSON Schema | Correct | Overall success |
 | --- | --- | ---: | --- | ---: | ---: |
+| [DeepSeek-R1-70B](runs.md#mercury-20261118-deepseekfix-full-deepseek70-on) | Lars; on | 32,768 | Yes | 77/140 | 55.0% |
 | [GPT-OSS-120B](runs.md#mercury-20261118-full-gptoss120-medium) | Lars; medium | 32,768 | Yes | 130/140 | 92.9% |
 | [Qwen3.8-27B](runs.md#mercury-20261118-full-qwen38-medium) | Lars; medium | 32,768 | Yes | 121/140 | 86.4% |
 | [Qwen3-32B](runs.md#mercury-20261115-mercury-20261115-full-qwen332b-true-s42) | Lars; on | 6,144 | No | 90/140 | 64.3% |
@@ -57,11 +58,12 @@ Mercury experiments, grouped by question count and requested Thinking control. O
 - Named Thinking levels are model-specific. GPT-OSS `auto` is distinct from explicitly requested `medium`.
 - Targeted retries are not full runs and are excluded from the tables above. [Retry and local-experiment details](runs.md) remain available.
 - Historical November 8 smoke summaries are sourced from the separately checksummed reviewed archive; their provenance is explicit in the index.
-- DeepSeek full results appear only after the 140 answers are imported. No local result is evidence of the current Slurm state.
+- DeepSeek full results are included when imported; no local result is evidence of the current Slurm state.
 
 ## Detailed reports
 
-- [19 November: GPT-OSS, Qwen3.8 and DeepSeek](reports/20261119-results.md)
+- [19 November: DeepSeek full dataset](reports/20261119-deepseek-full.md)
+- [19 November: GPT-OSS, Qwen3.8 and DeepSeek smoke](reports/20261119-results.md)
 - [17 November: JSON format and larger budgets](reports/20261117-results.md)
 - [16 November: initial Mercury comparison](reports/20261116-results.md)
 
