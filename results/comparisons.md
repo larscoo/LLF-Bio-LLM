@@ -8,6 +8,8 @@ Mercury experiments, grouped by question count and requested Thinking control. O
 | --- | --- | ---: | --- | ---: |
 | [Gemma3-27B](runs.md#mercury-20261115-mercury-20261115-smoke-gemma327b-false-s42) | Lars; off | 6,144 | No | 0/7 |
 | [Gemma3-27B](runs.md#mercury-20261116-followup-mercury-20261116-format-gemma-false-s42) | Lars; off | 6,144 | Yes | 1/7 |
+| [Qwen3.5-122B-A10B](runs.md#qwen35-20261119-r2-smoke-qwen35-122b-off) | Lars; off | 32,768 | Yes | 3/7 |
+| [Qwen3.5-9B](runs.md#qwen35-20261120-9b-off-smoke-qwen35-9b-off) | Lars; off | 32,768 | Yes | 1/7 |
 | [Qwen3.8-27B](runs.md#mercury-20261118-smoke-qwen38-off) | Lars; off | 32,768 | Yes | 3/7 |
 | [Qwen3-32B](runs.md#qwen32b-pilot-off-1527) | Fabian; off | 1,024 | No | 0/7 |
 | [Qwen3-8B](runs.md#20261108t130151z-736872c9) | Lars; off | 2,048 | No | 1/7 |
@@ -18,6 +20,8 @@ Mercury experiments, grouped by question count and requested Thinking control. O
 | --- | --- | ---: | --- | ---: |
 | [DeepSeek-R1-70B](runs.md#mercury-20261118-deepseekfix-smoke-deepseek70-on) | Lars; on | 32,768 | Yes | 4/7 |
 | [GPT-OSS-120B](runs.md#mercury-20261118-smoke-gptoss120-medium) | Lars; medium | 32,768 | Yes | 6/7 |
+| [Qwen3.5-122B-A10B](runs.md#qwen35-20261119-r2-smoke-qwen35-122b-on) | Lars; on | 32,768 | Yes | 6/7 |
+| [Qwen3.5-9B](runs.md#qwen35-20261119-r2-smoke-qwen35-9b-on) | Lars; on | 32,768 | Yes | 2/7 |
 | [Qwen3.8-27B](runs.md#mercury-20261118-smoke-qwen38-medium) | Lars; medium | 32,768 | Yes | 5/7 |
 | [Qwen3-235B](runs.md#qwen235-smoke-1585) | Lars; on | 6,144 | No | 4/7 |
 | [Qwen3-32B](runs.md#qwen32b-pilot-on-1528) | Fabian; on | 1,024 | No | 2/7 |
@@ -36,6 +40,8 @@ Mercury experiments, grouped by question count and requested Thinking control. O
 
 | Model | Contributor / Thinking | Output limit | JSON Schema | Correct | Overall success |
 | --- | --- | ---: | --- | ---: | ---: |
+| [Qwen3.5-122B-A10B](runs.md#qwen35-20261119-r2-full-qwen35-122b-off) | Lars; off | 32,768 | Yes | 52/140 | 37.1% |
+| [Qwen3.5-9B](runs.md#qwen35-20261120-9b-off-full-qwen35-9b-off) | Lars; off | 32,768 | Yes | 31/140 | 22.1% |
 | [Qwen3.8-27B](runs.md#mercury-20261118-full-qwen38-off) | Lars; off | 32,768 | Yes | 38/140 | 27.1% |
 | [Qwen3-32B](runs.md#mercury-20261115-mercury-20261115-full-qwen332b-false-s42) | Lars; off | 6,144 | No | 4/140 | 2.9% |
 | [Qwen3-32B](runs.md#mercury-20261116-followup-mercury-20261116-format-q32-false-s42) | Lars; off | 6,144 | Yes | 34/140 | 24.3% |
@@ -47,6 +53,8 @@ Mercury experiments, grouped by question count and requested Thinking control. O
 | --- | --- | ---: | --- | ---: | ---: |
 | [DeepSeek-R1-70B](runs.md#mercury-20261118-deepseekfix-full-deepseek70-on) | Lars; on | 32,768 | Yes | 77/140 | 55.0% |
 | [GPT-OSS-120B](runs.md#mercury-20261118-full-gptoss120-medium) | Lars; medium | 32,768 | Yes | 130/140 | 92.9% |
+| [Qwen3.5-122B-A10B](runs.md#qwen35-20261119-r2-full-qwen35-122b-on) | Lars; on | 32,768 | Yes | 128/140 | 91.4% |
+| [Qwen3.5-9B](runs.md#qwen35-20261119-r2-full-qwen35-9b-on) | Lars; on | 32,768 | Yes | 52/140 | 37.1% |
 | [Qwen3.8-27B](runs.md#mercury-20261118-full-qwen38-medium) | Lars; medium | 32,768 | Yes | 121/140 | 86.4% |
 | [Qwen3-32B](runs.md#mercury-20261115-mercury-20261115-full-qwen332b-true-s42) | Lars; on | 6,144 | No | 90/140 | 64.3% |
 | [Qwen3-8B](runs.md#mercury-20261115-mercury-20261115-full-qwen38b-true-s42) | Lars; on | 6,144 | No | 74/140 | 52.9% |
@@ -62,6 +70,7 @@ Mercury experiments, grouped by question count and requested Thinking control. O
 
 ## Detailed reports
 
+- [21 November: Qwen3.5 size and Thinking comparison](reports/20261121-qwen35-comparison.md)
 - [19 November: DeepSeek full dataset](reports/20261119-deepseek-full.md)
 - [19 November: GPT-OSS, Qwen3.8 and DeepSeek smoke](reports/20261119-results.md)
 - [17 November: JSON format and larger budgets](reports/20261117-results.md)

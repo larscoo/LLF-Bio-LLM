@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).resolve().parent))
 from llm_experiments.paths import run_directory
-from engine import prepare,validate,smoke_gate,folders,write,digest,safe_id
+from engine import prepare,validate,smoke_gate,folders,write,digest,safe_id,gpu_count
 
 
 def load_campaign(campaign,root=ROOT):
@@ -61,7 +61,7 @@ def submit(plan,folder,phase,conditions,allow=False,dry_run=False,root=ROOT):
         cases=[x for x in plan['cases'] if x['condition']==c['id'] and x['phase']==phase]
         if any(run_directory(x['run_id'],root).exists() or (folder/'status'/x['group']).exists() for x in cases):raise ValueError('Existing run artifacts will not be repeated.')
         log=str(folder/'logs'/(group+'-%A_%a.log'))
-        args=['sbatch','--parsable','--partition=students','--gres=gpu:a100:1','--ntasks=1','--cpus-per-task=8','--mem=128G','--time=12:00:00','--job-name='+group,'--output='+log,'--error='+log]
+        args=['sbatch','--parsable','--partition=students','--gres=gpu:a100:'+str(gpu_count(c)),'--ntasks=1','--cpus-per-task=8','--mem=128G','--time=12:00:00','--job-name='+group,'--output='+log,'--error='+log]
         if phase=='full':args+=['--array=0-13%1']
         args+=[str(root/'scripts/mercury/run_job.sh'),str(folder/'plan.json'),phase,c['id']]
         print(group,sum(x['expected_count'] for x in cases),'requests')

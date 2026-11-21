@@ -2,7 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
-import json,os,shutil,sys,tarfile,tempfile,unittest
+import json,os,shutil,subprocess,sys,tarfile,tempfile,unittest
 from unittest.mock import patch
 from scripts.mercury import campaign as cli
 engine=sys.modules['engine']
@@ -42,6 +42,57 @@ class MercuryLayoutTests(unittest.TestCase):
         self.assertEqual(len(p['cases']),15);self.assertEqual(sum(c['expected_count'] for c in p['cases']),147)
         self.assertEqual(len({t for c in p['cases'] if c['phase']=='full' for t in c['task_ids']}),140)
         self.assertFalse((self.root/'experiments').exists());self.assertFalse((self.root/'mercury_artifacts').exists())
+
+    def test_two_gpu_condition_is_frozen_and_requested_by_slurm(self):
+        self.config['conditions'][0]['gpus']=2
+        plan=self.create();engine.validate(plan,self.folder,self.root)
+        self.assertTrue(all(case['gpus']==2 for case in plan['cases']))
+        with patch('subprocess.run') as submit,patch('builtins.print') as output:
+            cli.submit(plan,self.folder,'smoke',plan['conditions'],dry_run=True,root=self.root)
+            submit.assert_not_called()
+            self.assertTrue(any('--gres=gpu:a100:2' in str(call) for call in output.call_args_list))
+        plan['cases'][0]['gpus']=1
+        with self.assertRaisesRegex(ValueError,'declared condition'):engine.validate(plan,self.folder,self.root)
+
+    def test_isolated_upload_package_matches_frozen_checksums(self):
+        from scripts.mercury.build_campaign_package import build
+        from hashlib import sha256
+        self.config['conditions'][0]['gpus']=2;self.create()
+        archive=self.root/'upload.tar.gz'
+        with patch('builtins.print'):build('fresh-test',archive,root=self.root)
+        with tarfile.open(archive) as tar:
+            prefix='LLF-Bio-LLM-fresh-test/'
+            checks=tar.extractfile(prefix+'SHA256SUMS').read().decode()
+            for line in checks.splitlines():
+                expected,name=line.split('  ',1)
+                self.assertEqual(sha256(tar.extractfile(prefix+name).read()).hexdigest(),expected)
+            self.assertIn(prefix+'project/scripts/mercury/run_job.sh',tar.getnames())
+            self.assertFalse(any('/results/archives/runs/' in name for name in tar.getnames()))
+        with self.assertRaises(FileExistsError):build('fresh-test',archive,root=self.root)
+
+    def test_invalid_gpu_count_is_rejected_before_creating_a_plan(self):
+        for count in (0,3,True,'2'):
+            self.config['conditions'][0]['gpus']=count
+            with self.assertRaisesRegex(ValueError,'one or two GPUs'):self.create()
+            self.assertFalse((self.root/'results/provenance/campaigns/fresh-test').exists())
+
+    def test_slurm_spooled_script_resolves_project_from_plan(self):
+        self.create()
+        spool=self.root/'slurm_spool/job123/slurm_script';spool.parent.mkdir(parents=True)
+        shutil.copy2(self.root/'scripts/mercury/run_job.sh',spool)
+        python=self.root/'.mercury-venv/bin/python';python.parent.mkdir(parents=True)
+        python.write_text('#!'+sys.executable+'\nimport json,os,sys\nfrom pathlib import Path\nPath(os.environ["LLF_LAUNCH_TRACE"]).write_text(json.dumps({"cwd":os.getcwd(),"args":sys.argv[1:]}))\n')
+        python.chmod(0o755)
+        trace=self.root/'launch.json'
+        for phase,index in (('smoke',None),('full','5')):
+            env={**os.environ,'LLF_LAUNCH_TRACE':str(trace)}
+            env.pop('SLURM_ARRAY_TASK_ID',None)
+            if index:env['SLURM_ARRAY_TASK_ID']=index
+            completed=subprocess.run(['bash',str(spool),str(self.file),phase,'fixture'],cwd=spool.parent,env=env,capture_output=True,text=True)
+            self.assertEqual(completed.returncode,0,completed.stderr)
+            launched=json.loads(trace.read_text())
+            self.assertEqual(launched['cwd'],str(self.root.resolve()))
+            self.assertEqual(launched['args'],[str(self.root/'scripts/mercury/run_job.py'),str(self.file),phase,'fixture',index or '0'])
 
     def test_fresh_id_and_safe_paths_required(self):
         self.create()

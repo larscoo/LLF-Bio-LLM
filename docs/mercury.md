@@ -87,3 +87,7 @@ python3 scripts/mercury/build_package.py . \
 ```
 
 The package builder uses tracked working-tree files; commit/add the new layout before packaging. It excludes local environments, caches and ignored archives. For the historical v2 package procedure, see [recovery instructions](mercury-recovery.md). That old package intentionally restores its own older layout.
+
+## Prepared Qwen3.5 comparison
+
+The [Qwen3.5 9B versus 122B guide](qwen35-comparison.md) contains the ready upload package, isolated-directory setup, four smoke submissions, full-run gates and result-backup commands. The 9B conditions request one A100; the 122B conditions request both A100s. All server commands are run by the user.

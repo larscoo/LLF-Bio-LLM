@@ -1,0 +1,56 @@
+{
+  "state": "submitted",
+  "phase": "full",
+  "condition": "qwen35-9b-on",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--partition=students",
+    "--gres=gpu:a100:1",
+    "--ntasks=1",
+    "--cpus-per-task=8",
+    "--mem=128G",
+    "--time=12:00:00",
+    "--job-name=full-qwen35-9b-on",
+    "--output=/scratch/coolslars/LLF-Bio-LLM-qwen35-20261119/project/results/provenance/campaigns/qwen35-20261119-r2/logs/full-qwen35-9b-on-%A_%a.log",
+    "--error=/scratch/coolslars/LLF-Bio-LLM-qwen35-20261119/project/results/provenance/campaigns/qwen35-20261119-r2/logs/full-qwen35-9b-on-%A_%a.log",
+    "--array=0-13%1",
+    "/scratch/coolslars/LLF-Bio-LLM-qwen35-20261119/project/scripts/mercury/run_job.sh",
+    "/scratch/coolslars/LLF-Bio-LLM-qwen35-20261119/project/results/provenance/campaigns/qwen35-20261119-r2/plan.json",
+    "full",
+    "qwen35-9b-on"
+  ],
+  "allow_smoke_truncation": true,
+  "smoke_gate": {
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "ollama_version": "0.40.15",
+    "responses_sha256": "89913f5b92af984d0ec1ae56c8bc49fd5b558aab9010b533f589ecdb0db8d462",
+    "overall": {
+      "selected": 7,
+      "recorded": 7,
+      "pending": 0,
+      "completed_model_requests": 7,
+      "failed_requests": 0,
+      "truncated_generations": 5,
+      "valid_json_responses": 2,
+      "valid_outer_formats": 2,
+      "schema_valid_answers": 2,
+      "schema_valid_responses": 2,
+      "evaluable_answers": 2,
+      "correct_final_answers": 2,
+      "accuracy_among_evaluable": 1.0,
+      "overall_final_answer_success_rate": 0.2857142857142857,
+      "average_response_seconds": 288.0403707826876,
+      "status_counts": {
+        "completed": 2,
+        "output_truncated": 5
+      }
+    },
+    "allow_smoke_truncation": true
+  },
+  "created_at": "2026-11-20T06:25:32.841052+00:00",
+  "stdout": "1723\n",
+  "stderr": "",
+  "returncode": 0,
+  "job_id": "1723"
+}

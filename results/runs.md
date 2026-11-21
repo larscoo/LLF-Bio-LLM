@@ -383,6 +383,138 @@ Correct: **5/7**; incorrect: 2; format errors: 0; truncated: 0; request failures
 | --- | --- | --- | --- |
 | [smoke](../results/runs/qwen3-32b/smoke/) | [responses.jsonl](../results/runs/qwen3-32b/smoke/responses.jsonl) | [config.json](../results/runs/qwen3-32b/smoke/config.json) | [summary.json](../results/runs/qwen3-32b/smoke/summary.json) |
 
+## qwen35-20261119-r2-full-qwen35-122b-off
+
+**Qwen3.5-122B-A10B** — Lars; full; requested Thinking `false`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **52/140**; incorrect: 65; format errors: 0; truncated: 23; request failures: 0; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [qwen35-20261119-r2-full-qwen35-122b-off-00](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-00/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-00/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-00/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-00/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-01](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-01/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-01/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-01/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-01/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-02](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-02/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-02/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-02/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-02/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-03](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-03/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-03/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-03/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-03/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-04](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-04/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-04/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-04/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-04/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-05](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-05/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-05/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-05/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-05/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-06](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-06/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-06/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-06/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-06/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-07](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-07/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-07/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-07/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-07/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-08](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-08/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-08/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-08/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-08/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-09](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-09/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-09/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-09/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-09/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-10](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-10/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-10/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-10/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-10/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-11](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-11/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-11/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-11/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-11/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-12](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-12/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-12/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-12/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-12/summary.json) |
+| [qwen35-20261119-r2-full-qwen35-122b-off-13](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-13/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-13/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-13/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-full-qwen35-122b-off-13/summary.json) |
+
+## qwen35-20261119-r2-full-qwen35-122b-on
+
+**Qwen3.5-122B-A10B** — Lars; full; requested Thinking `true`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **128/140**; incorrect: 5; format errors: 0; truncated: 7; request failures: 0; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [00](../results/runs/qwen3.5-122b/full/blocks/00/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/00/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/00/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/00/summary.json) |
+| [01](../results/runs/qwen3.5-122b/full/blocks/01/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/01/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/01/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/01/summary.json) |
+| [02](../results/runs/qwen3.5-122b/full/blocks/02/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/02/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/02/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/02/summary.json) |
+| [03](../results/runs/qwen3.5-122b/full/blocks/03/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/03/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/03/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/03/summary.json) |
+| [04](../results/runs/qwen3.5-122b/full/blocks/04/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/04/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/04/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/04/summary.json) |
+| [05](../results/runs/qwen3.5-122b/full/blocks/05/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/05/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/05/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/05/summary.json) |
+| [06](../results/runs/qwen3.5-122b/full/blocks/06/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/06/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/06/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/06/summary.json) |
+| [07](../results/runs/qwen3.5-122b/full/blocks/07/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/07/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/07/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/07/summary.json) |
+| [08](../results/runs/qwen3.5-122b/full/blocks/08/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/08/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/08/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/08/summary.json) |
+| [09](../results/runs/qwen3.5-122b/full/blocks/09/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/09/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/09/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/09/summary.json) |
+| [10](../results/runs/qwen3.5-122b/full/blocks/10/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/10/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/10/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/10/summary.json) |
+| [11](../results/runs/qwen3.5-122b/full/blocks/11/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/11/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/11/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/11/summary.json) |
+| [12](../results/runs/qwen3.5-122b/full/blocks/12/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/12/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/12/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/12/summary.json) |
+| [13](../results/runs/qwen3.5-122b/full/blocks/13/) | [responses.jsonl](../results/runs/qwen3.5-122b/full/blocks/13/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/full/blocks/13/config.json) | [summary.json](../results/runs/qwen3.5-122b/full/blocks/13/summary.json) |
+
+## qwen35-20261119-r2-full-qwen35-9b-on
+
+**Qwen3.5-9B** — Lars; full; requested Thinking `true`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **52/140**; incorrect: 2; format errors: 0; truncated: 85; request failures: 1; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [00](../results/runs/qwen3.5-9b/full/blocks/00/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/00/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/00/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/00/summary.json) |
+| [01](../results/runs/qwen3.5-9b/full/blocks/01/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/01/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/01/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/01/summary.json) |
+| [02](../results/runs/qwen3.5-9b/full/blocks/02/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/02/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/02/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/02/summary.json) |
+| [03](../results/runs/qwen3.5-9b/full/blocks/03/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/03/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/03/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/03/summary.json) |
+| [04](../results/runs/qwen3.5-9b/full/blocks/04/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/04/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/04/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/04/summary.json) |
+| [05](../results/runs/qwen3.5-9b/full/blocks/05/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/05/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/05/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/05/summary.json) |
+| [06](../results/runs/qwen3.5-9b/full/blocks/06/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/06/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/06/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/06/summary.json) |
+| [07](../results/runs/qwen3.5-9b/full/blocks/07/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/07/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/07/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/07/summary.json) |
+| [08](../results/runs/qwen3.5-9b/full/blocks/08/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/08/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/08/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/08/summary.json) |
+| [09](../results/runs/qwen3.5-9b/full/blocks/09/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/09/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/09/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/09/summary.json) |
+| [10](../results/runs/qwen3.5-9b/full/blocks/10/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/10/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/10/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/10/summary.json) |
+| [11](../results/runs/qwen3.5-9b/full/blocks/11/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/11/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/11/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/11/summary.json) |
+| [12](../results/runs/qwen3.5-9b/full/blocks/12/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/12/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/12/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/12/summary.json) |
+| [13](../results/runs/qwen3.5-9b/full/blocks/13/) | [responses.jsonl](../results/runs/qwen3.5-9b/full/blocks/13/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/full/blocks/13/config.json) | [summary.json](../results/runs/qwen3.5-9b/full/blocks/13/summary.json) |
+
+## qwen35-20261119-r2-smoke-qwen35-122b-off
+
+**Qwen3.5-122B-A10B** — Lars; smoke; requested Thinking `false`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **3/7**; incorrect: 3; format errors: 0; truncated: 1; request failures: 0; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [qwen35-20261119-r2-smoke-qwen35-122b-off-00](../results/archives/runs/qwen35-20261119-r2-smoke-qwen35-122b-off-00/) | [responses.jsonl](../results/archives/runs/qwen35-20261119-r2-smoke-qwen35-122b-off-00/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261119-r2-smoke-qwen35-122b-off-00/config.json) | [summary.json](../results/archives/runs/qwen35-20261119-r2-smoke-qwen35-122b-off-00/summary.json) |
+
+## qwen35-20261119-r2-smoke-qwen35-122b-on
+
+**Qwen3.5-122B-A10B** — Lars; smoke; requested Thinking `true`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **6/7**; incorrect: 0; format errors: 0; truncated: 1; request failures: 0; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [smoke](../results/runs/qwen3.5-122b/smoke/) | [responses.jsonl](../results/runs/qwen3.5-122b/smoke/responses.jsonl) | [config.json](../results/runs/qwen3.5-122b/smoke/config.json) | [summary.json](../results/runs/qwen3.5-122b/smoke/summary.json) |
+
+## qwen35-20261119-r2-smoke-qwen35-9b-on
+
+**Qwen3.5-9B** — Lars; smoke; requested Thinking `true`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **2/7**; incorrect: 0; format errors: 0; truncated: 5; request failures: 0; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [smoke](../results/runs/qwen3.5-9b/smoke/) | [responses.jsonl](../results/runs/qwen3.5-9b/smoke/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/smoke/config.json) | [summary.json](../results/runs/qwen3.5-9b/smoke/summary.json) |
+
+## qwen35-20261120-9b-off-full-qwen35-9b-off
+
+**Qwen3.5-9B** — Lars; full; requested Thinking `false`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **31/140**; incorrect: 107; format errors: 0; truncated: 2; request failures: 0; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-00](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-00/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-00/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-00/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-00/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-01](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-01/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-01/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-01/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-01/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-02](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-02/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-02/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-02/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-02/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-03](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-03/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-03/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-03/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-03/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-04](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-04/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-04/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-04/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-04/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-05](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-05/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-05/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-05/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-05/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-06](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-06/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-06/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-06/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-06/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-07](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-07/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-07/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-07/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-07/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-08](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-08/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-08/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-08/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-08/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-09](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-09/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-09/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-09/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-09/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-10](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-10/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-10/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-10/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-10/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-11](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-11/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-11/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-11/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-11/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-12](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-12/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-12/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-12/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-12/summary.json) |
+| [qwen35-20261120-9b-off-full-qwen35-9b-off-13](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-13/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-13/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-13/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-full-qwen35-9b-off-13/summary.json) |
+
+## qwen35-20261120-9b-off-smoke-qwen35-9b-off
+
+**Qwen3.5-9B** — Lars; smoke; requested Thinking `false`; output limit 32,768; context 40,960; structured output `schema`.
+
+Correct: **1/7**; incorrect: 6; format errors: 0; truncated: 0; request failures: 0; pending: 0.
+
+| Run | Answers and explanations | Configuration | Summary |
+| --- | --- | --- | --- |
+| [qwen35-20261120-9b-off-smoke-qwen35-9b-off-00](../results/archives/runs/qwen35-20261120-9b-off-smoke-qwen35-9b-off-00/) | [responses.jsonl](../results/archives/runs/qwen35-20261120-9b-off-smoke-qwen35-9b-off-00/responses.jsonl) | [config.json](../results/archives/runs/qwen35-20261120-9b-off-smoke-qwen35-9b-off-00/config.json) | [summary.json](../results/archives/runs/qwen35-20261120-9b-off-smoke-qwen35-9b-off-00/summary.json) |
+
 ## qwen3-14b-screening-no-thinking
 
 **qwen3-14b** — Historical local experiment; smoke; requested Thinking `false`; output limit 1,024; context 8,192; structured output `off`.
@@ -433,4 +565,4 @@ Correct: **1/7**; incorrect: 0; format errors: 0; truncated: 6; request failures
 
 | Run | Answers and explanations | Configuration | Summary |
 | --- | --- | --- | --- |
-| [smoke](../results/runs/qwen3.5-9b/smoke/) | [responses.jsonl](../results/runs/qwen3.5-9b/smoke/responses.jsonl) | [config.json](../results/runs/qwen3.5-9b/smoke/config.json) | [summary.json](../results/runs/qwen3.5-9b/smoke/summary.json) |
+| [thinking_on_default](../results/archives/runs/thinking_on_default/) | [responses.jsonl](../results/archives/runs/thinking_on_default/responses.jsonl) | [config.json](../results/archives/runs/thinking_on_default/config.json) | [summary.json](../results/archives/runs/thinking_on_default/summary.json) |

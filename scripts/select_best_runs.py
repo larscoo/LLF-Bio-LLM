@@ -7,7 +7,9 @@ sys.path.insert(0,str(ROOT))
 from scripts.build_results import catalogue
 
 
-def model_key(model):return re.sub('[^a-z0-9._-]+','-',model.split('/')[-1].lower().replace(':','-'))
+def model_key(model):
+    if model.lower()=='qwen3.5:9b-q4_k_m':model='qwen3.5:9b'
+    return re.sub('[^a-z0-9._-]+','-',model.split('/')[-1].lower().replace(':','-'))
 
 def winners(index):
     chosen={}

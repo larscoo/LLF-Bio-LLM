@@ -14,6 +14,12 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def write(path,value):
     temporary=path.with_suffix(path.suffix+'.tmp');temporary.write_text(json.dumps(value,indent=2)+'\n');temporary.replace(path)
 def folders(root=ROOT):return Path(root)/'results/provenance/campaigns'
+def gpu_count(condition):
+    count=condition.get('gpus',1)
+    if type(count) is not int or count not in (1,2):raise ValueError('Choose one or two GPUs per condition.')
+    return count
+
+
 def safe_id(value):
     if not isinstance(value,str) or not re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}',value):raise ValueError('Use a short campaign/condition ID containing letters, digits, underscores or hyphens.')
     return value
@@ -41,12 +47,12 @@ def prepare(config,campaign_id,root=ROOT):
         else:raise ValueError('Unsupported compatibility source.')
         source_root=root/relative
         if not isinstance(c['model'],str) or not c['model'].strip() or c['thinking'] not in ('false','true','auto','low','medium','high','xhigh'):raise ValueError('Invalid model or Thinking value.')
-        condition={**c,'source_root':relative.as_posix()};plan['conditions'].append(condition)
+        condition={**c,'gpus':gpu_count(c),'source_root':relative.as_posix()};plan['conditions'].append(condition)
         for name in ('llm_experiments','reference_solvers','dataset_pipeline','benchmark'):
             files.update(p for p in (source_root/name).rglob('*') if p.is_file() and p.suffix in ('.py','.json','.txt') and '__pycache__' not in p.parts)
         files.update(p for p in (source_root/'datasets/pilot_v3').glob('*') if p.is_file())
         for phase,chunks in (('smoke',[[r['id'] for r in smoke]]),('full',[all_ids[i:i+10] for i in range(0,140,10)])):
-            for index,ids in enumerate(chunks):plan['cases'].append({'condition':c['id'],'model':c['model'],'thinking':c['thinking'],'phase':phase,'index':index,'group':f'{phase}-{c["id"]}-{index:02}','run_id':f'{campaign_id}-{phase}-{c["id"]}-{index:02}','task_ids':ids,'expected_count':len(ids),'gpus':1,'parameters':params})
+            for index,ids in enumerate(chunks):plan['cases'].append({'condition':c['id'],'model':c['model'],'thinking':c['thinking'],'phase':phase,'index':index,'group':f'{phase}-{c["id"]}-{index:02}','run_id':f'{campaign_id}-{phase}-{c["id"]}-{index:02}','task_ids':ids,'expected_count':len(ids),'gpus':gpu_count(c),'parameters':params})
     files.update(p for p in (root/'datasets/pilot_v3').glob('*') if p.is_file())
     for name in ('campaign.py','engine.py','run_job.sh','run_job.py'):
         p=root/'scripts/mercury'/name
@@ -78,7 +84,7 @@ def validate(plan,folder,root=ROOT):
     for condition in plan['conditions']:
         safe_id(condition['id']);cases=[c for c in plan['cases'] if c['condition']==condition['id']]
         for c in cases:
-            if c['model']!=condition['model'] or c['thinking']!=condition['thinking'] or c['parameters']!=plan['parameters'] or c['gpus']!=1 or c['expected_count']!=len(c['task_ids']):raise ValueError('Case differs from its declared condition.')
+            if c['model']!=condition['model'] or c['thinking']!=condition['thinking'] or c['parameters']!=plan['parameters'] or c['gpus']!=gpu_count(condition) or c['expected_count']!=len(c['task_ids']):raise ValueError('Case differs from its declared condition.')
         smoke=[c for c in cases if c['phase']=='smoke'];full=[c for c in cases if c['phase']=='full'];ids=[t for c in full for t in c['task_ids']]
         if len(smoke)!=1 or set(smoke[0]['task_ids'])!=expected_smoke or set(ids)!=expected_ids or len(smoke[0]['task_ids'])!=7 or len(full)!=14 or len(ids)!=140 or len(set(ids))!=140 or {c['index'] for c in full}!=set(range(14)):raise ValueError('Invalid smoke/full coverage.')
 
@@ -153,6 +159,7 @@ def run_case(plan_path,phase,condition_id,index=0):
            'OLLAMA_NUM_PARALLEL': '1', 'OLLAMA_MAX_LOADED_MODELS': '1',
            'OLLAMA_CONTEXT_LENGTH': str(max(c['parameters']['context_size'] for c in cases)),
            'OLLAMA_LOAD_TIMEOUT': '15m', 'PYTHONDONTWRITEBYTECODE': '1'}
+    if required_gpus>1:env['OLLAMA_SCHED_SPREAD']='1'
     ollama = os.environ.get('OLLAMA_BIN','/scratch/coolslars/software/ollama/bin/ollama')
     python = sys.executable
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -214,7 +221,7 @@ def run_case(plan_path,phase,condition_id,index=0):
             write(case_dir / 'gpu-model-placement.json', loaded)
             instance = next((m for m in loaded.get('models', []) if (m.get('name') or m.get('model')) == case['model']), None)
             if not instance or instance.get('size', 0) <= 0 or instance.get('size_vram', 0) < instance['size'] * 0.98:
-                raise RuntimeError('Model is not fully resident on the allocated GPU: ' + case['model'])
+                raise RuntimeError('Model is not fully resident on the allocated GPUs: ' + case['model'])
             command = benchmark_command(case, endpoint, python, PROJECT)
             write(case_dir / 'command.json', {'command': command, 'submitted_at': now()})
             with (case_dir / 'runner.log').open('w') as runner_log:
