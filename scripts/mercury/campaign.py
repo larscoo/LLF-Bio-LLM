@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).resolve().parent))
 from llm_experiments.paths import run_directory
-from engine import prepare,validate,smoke_gate,folders,write,digest,safe_id,gpu_count
+from engine import prepare,validate,smoke_gate,folders,write,digest,safe_id,gpu_count,requires_smoke
 
 
 def load_campaign(campaign,root=ROOT):
@@ -32,6 +32,7 @@ def progress(campaign,root=ROOT):
         if campaign=='20261118' and condition['id']=='deepseek70-on' and (folders(root)/'20261118-deepseekfix/plan.json').exists():continue
         for phase in ('smoke','full'):
             cases=[c for c in plan['cases'] if c.get('condition')==condition['id'] and c.get('phase')==phase];records=[]
+            if not cases:continue
             for c in cases:
                 p=run_directory(c['run_id'],root)/'responses.jsonl'
                 if p.exists():
@@ -45,7 +46,8 @@ def progress(campaign,root=ROOT):
 def submit(plan,folder,phase,conditions,allow=False,dry_run=False,root=ROOT):
     root=Path(root);folder=Path(folder);validate(plan,folder,root)
     if allow and phase!='full':raise ValueError('Length-stop acknowledgement is full-phase only.')
-    gates={c['id']:smoke_gate(plan,c['id'],folder,root,allow) for c in conditions} if phase=='full' else {}
+    if not requires_smoke(plan) and (phase!='full' or allow):raise ValueError('Full-only campaign: submit full without smoke acknowledgement.')
+    gates={c['id']:smoke_gate(plan,c['id'],folder,root,allow) for c in conditions} if phase=='full' and requires_smoke(plan) else {}
     weights={}
     for c in conditions:
         if c['id'] in gates:

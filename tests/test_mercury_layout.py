@@ -94,6 +94,23 @@ class MercuryLayoutTests(unittest.TestCase):
             self.assertEqual(launched['cwd'],str(self.root.resolve()))
             self.assertEqual(launched['args'],[str(self.root/'scripts/mercury/run_job.py'),str(self.file),phase,'fixture',index or '0'])
 
+    def test_full_only_has_140_tasks_and_no_smoke_gate(self):
+        self.config['smoke_required']=False
+        self.config['conditions'][0]['expected_digest']='a'*64
+        self.create();engine.validate(self.plan,self.folder,self.root)
+        self.assertEqual(len(self.plan['cases']),14)
+        self.assertTrue(all(c['phase']=='full' for c in self.plan['cases']))
+        self.assertEqual(sum(c['expected_count'] for c in self.plan['cases']),140)
+        with patch.object(cli,'smoke_gate',side_effect=AssertionError('No smoke gate')),patch('subprocess.run') as sbatch,patch('builtins.print'):
+            cli.submit(self.plan,self.folder,'full',self.plan['conditions'],dry_run=True,root=self.root)
+            sbatch.assert_not_called()
+        with self.assertRaises(ValueError):cli.submit(self.plan,self.folder,'smoke',self.plan['conditions'],dry_run=True,root=self.root)
+
+    def test_full_only_requires_a_model_digest(self):
+        self.config['smoke_required']=False
+        with self.assertRaisesRegex(ValueError,'pinned model digests'):self.create()
+        self.assertFalse((self.root/'results/provenance/campaigns/fresh-test').exists())
+
     def test_fresh_id_and_safe_paths_required(self):
         self.create()
         with self.assertRaises(ValueError):engine.prepare(self.config,'fresh-test',self.root)

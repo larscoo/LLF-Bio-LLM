@@ -182,7 +182,7 @@ def prepare_off(runs_dir=None, bounded=False):
         parameters.update(thinking="true", temperature=.6, top_p=.95, top_k=20,
                           reasoning_budget=2048, max_tokens=4096, context_size=16384, timeout=300)
     directory = prepare(dataset, runs_dir or ROOT / "results/archives/runs", run_id, "ids", 42,
-                        [r["id"] for r in original], parameters)
+                        [r["id"] for r in original], parameters, prompt_version=baseline["prompt"]["version"])
     config = read_json(directory / "config.json")
     if config["prompt"] != baseline["prompt"] or digest(directory / "response_schemas.json") != baseline["response_schemas_sha256"]:
         raise ValueError("Screening prompt/schema differs from historical baseline.")

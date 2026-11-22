@@ -22,8 +22,14 @@ from .schema import parse_response, strict_json, response_schema, ANSWER_FIELDS,
 from .selection import load_dataset, select
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPT_FILE = Path(__file__).with_name("prompts") / "bioinformatics_explanation_v1.txt"
-PROMPT_VERSION = "1.0"
+PROMPT_FILE = Path(__file__).with_name("prompts") / "bioinformatics_explanation_v2.txt"
+PROMPT_VERSION = "2.0"
+
+
+def prompt_file(version):
+    files={"1.0":"bioinformatics_explanation_v1.txt","2.0":"bioinformatics_explanation_v2.txt"}
+    if version not in files:raise ValueError("Unsupported prompt version: "+str(version))
+    return Path(__file__).with_name("prompts")/files[version]
 
 
 def now():
@@ -119,7 +125,9 @@ def summarize(rows, results, execution_status):
             "denominator_note": "Scientific accuracy uses only fully schema-valid, non-truncated evaluable responses; truncation and format/transport failures remain separate. Overall success divides correct answers by all selected tasks, including pending/failed outputs."}
 
 
-def prepare(dataset, runs_dir, run_id=None, mode="smoke", selection_seed=42, task_ids=None, parameters=None):
+def prepare(dataset, runs_dir, run_id=None, mode="smoke", selection_seed=42, task_ids=None, parameters=None, *, prompt_version=None):
+    prompt_version=prompt_version or PROMPT_VERSION
+    selected_prompt=prompt_file(prompt_version)
     # Preserve the existing Python prepare() API default; the CLI defaults to
     # LM Studio and explicitly passes backend='lmstudio'.
     parameters = {"backend": "ollama", "model": None, "temperature": 0.0, "seed": 42, "max_tokens": 1024,
@@ -153,9 +161,9 @@ def prepare(dataset, runs_dir, run_id=None, mode="smoke", selection_seed=42, tas
     selected = {"selection": procedure, "tasks": rows}
     write_json(directory / "selected_tasks.json", selected)
     write_json(directory / "response_schemas.json", {kind: response_schema(kind) for kind in ANSWER_FIELDS})
-    source_files = sorted(Path(__file__).parent.glob("*.py")) + [PROMPT_FILE, ROOT / "benchmark/evaluate.py"] + sorted((ROOT / "reference_solvers").glob("*.py"))
+    source_files = sorted(Path(__file__).parent.glob("*.py")) + [selected_prompt, ROOT / "benchmark/evaluate.py"] + sorted((ROOT / "reference_solvers").glob("*.py"))
     config = {"experiment_version": "1.2", "run_id": run_id, "created_at": now(), "parameters": parameters,
-              "prompt": {"version": PROMPT_VERSION, "sha256": digest(PROMPT_FILE), "content": PROMPT_FILE.read_text(encoding="utf-8")},
+              "prompt": {"version": prompt_version, "sha256": digest(selected_prompt), "content": selected_prompt.read_text(encoding="utf-8")},
               "response_schema_version": SCHEMA_VERSION, "format_strategy": "prompt_only_strict_parsing_no_repair" if parameters["structured_output"] == "off" else "backend_enforced_" + parameters["structured_output"],
               "dataset": {"directory": str(Path(dataset).resolve()), "manifest_sha256": digest(Path(dataset) / "manifest.json"),
                           "files_sha256": manifest["files_sha256"], "schema_version": manifest["schema_version"]},

@@ -9,6 +9,7 @@ from dataset_pipeline.rubrics import new_assessment, validate_assessment
 from .backends import LMStudioBackend, create_backend
 from .http_client import BackendError
 from .paths import resolve_dataset, resolve_recorded_file
+from .run import prompt_file
 from .run import (ROOT, PROMPT_FILE, prepare, execute, read_json, write_json, digest,
                   configuration_digest, now)
 
@@ -28,7 +29,7 @@ def baseline_data(directory):
         raise ValueError("Baseline task snapshot hash mismatch.")
     if digest(directory / "response_schemas.json") != config["response_schemas_sha256"]:
         raise ValueError("Baseline response schemas hash mismatch.")
-    if config["prompt"]["sha256"] != digest(PROMPT_FILE) or config["prompt"]["content"] != PROMPT_FILE.read_text():
+    if config["prompt"]["sha256"] != digest(prompt_file(config["prompt"]["version"])) or config["prompt"]["content"] != prompt_file(config["prompt"]["version"]).read_text():
         raise ValueError("Current scientific prompt differs from baseline.")
     rows = read_json(directory / "selected_tasks.json")["tasks"]
     responses = [json.loads(line) for line in (directory / "responses.jsonl").read_text().splitlines()]
@@ -93,7 +94,7 @@ def prepare_controlled(baseline=BASELINE, dataset=ROOT / "datasets/pilot_v3",
     hashes = file_hashes(historical)
     params = {**old["parameters"], "thinking": "true", "max_tokens": max_tokens}
     directory = prepare(dataset, runs_dir, run_id, "ids", read_json(baseline / "selected_tasks.json")["selection"]["seed"],
-                        [r["id"] for r in rows], params)
+                        [r["id"] for r in rows], params, prompt_version=old["prompt"]["version"])
     config = read_json(directory / "config.json")
     if read_json(directory / "response_schemas.json") != read_json(baseline / "response_schemas.json"):
         raise ValueError("Response schema differs from Run 2.")

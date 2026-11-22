@@ -14,6 +14,15 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def write(path,value):
     temporary=path.with_suffix(path.suffix+'.tmp');temporary.write_text(json.dumps(value,indent=2)+'\n');temporary.replace(path)
 def folders(root=ROOT):return Path(root)/'results/provenance/campaigns'
+def requires_smoke(plan):
+    value=plan.get('smoke_required',True)
+    if type(value) is not bool:raise ValueError('smoke_required must be boolean.')
+    if not value:
+        for c in plan['conditions']:
+            if not isinstance(c.get('expected_digest'),str) or not re.fullmatch('[a-f0-9]{64}',c['expected_digest']):raise ValueError('Full-only campaigns require pinned model digests.')
+    return value
+
+
 def gpu_count(condition):
     count=condition.get('gpus',1)
     if type(count) is not int or count not in (1,2):raise ValueError('Choose one or two GPUs per condition.')
@@ -35,10 +44,11 @@ def prepare(config,campaign_id,root=ROOT):
         raise ValueError('Unsupported parameters or invalid context/output budget.')
     conditions=config['conditions']
     if not conditions or len({safe_id(c['id']) for c in conditions})!=len(conditions):raise ValueError('Conditions must have unique IDs.')
+    smoke_required=requires_smoke(config)
     rows=load_dataset(root/'datasets/pilot_v3')[0];smoke=select(rows,'smoke',42)[0]
     all_ids=[r['id'] for r in select(rows,'full',42)[0]]
     if len(all_ids)!=140:raise ValueError('Expected the original 140-task dataset.')
-    plan={'schema_version':2,'campaign_id':campaign_id,'created_at':now(),'parameters':params,'conditions':[],'cases':[],'source_sha256':{},'orchestrator_sha256':{},'read_only':False}
+    plan={'schema_version':2,'campaign_id':campaign_id,'created_at':now(),'parameters':params,'conditions':[],'cases':[],'source_sha256':{},'orchestrator_sha256':{},'read_only':False,'smoke_required':smoke_required}
     files=set()
     for c in conditions:
         source=c.get('source','current')
@@ -52,6 +62,7 @@ def prepare(config,campaign_id,root=ROOT):
             files.update(p for p in (source_root/name).rglob('*') if p.is_file() and p.suffix in ('.py','.json','.txt') and '__pycache__' not in p.parts)
         files.update(p for p in (source_root/'datasets/pilot_v3').glob('*') if p.is_file())
         for phase,chunks in (('smoke',[[r['id'] for r in smoke]]),('full',[all_ids[i:i+10] for i in range(0,140,10)])):
+            if phase=='smoke' and not smoke_required:continue
             for index,ids in enumerate(chunks):plan['cases'].append({'condition':c['id'],'model':c['model'],'thinking':c['thinking'],'phase':phase,'index':index,'group':f'{phase}-{c["id"]}-{index:02}','run_id':f'{campaign_id}-{phase}-{c["id"]}-{index:02}','task_ids':ids,'expected_count':len(ids),'gpus':gpu_count(c),'parameters':params})
     files.update(p for p in (root/'datasets/pilot_v3').glob('*') if p.is_file())
     for name in ('campaign.py','engine.py','run_job.sh','run_job.py'):
@@ -72,6 +83,7 @@ def prepare(config,campaign_id,root=ROOT):
 def validate(plan,folder,root=ROOT):
     root=Path(root);folder=Path(folder)
     if plan.get('schema_version')!=2:raise ValueError('Historical campaigns are read-only. Prepare a fresh v2 plan for a new submission.')
+    smoke_required=requires_smoke(plan)
     for name,h in plan['source_sha256'].items():
         if Path(name).is_absolute() or '..' in Path(name).parts:raise ValueError('Unsafe snapshot path.')
         if digest(folder/'source_snapshot'/name)!=h:raise ValueError('Frozen input changed: '+name)
@@ -86,7 +98,8 @@ def validate(plan,folder,root=ROOT):
         for c in cases:
             if c['model']!=condition['model'] or c['thinking']!=condition['thinking'] or c['parameters']!=plan['parameters'] or c['gpus']!=gpu_count(condition) or c['expected_count']!=len(c['task_ids']):raise ValueError('Case differs from its declared condition.')
         smoke=[c for c in cases if c['phase']=='smoke'];full=[c for c in cases if c['phase']=='full'];ids=[t for c in full for t in c['task_ids']]
-        if len(smoke)!=1 or set(smoke[0]['task_ids'])!=expected_smoke or set(ids)!=expected_ids or len(smoke[0]['task_ids'])!=7 or len(full)!=14 or len(ids)!=140 or len(set(ids))!=140 or {c['index'] for c in full}!=set(range(14)):raise ValueError('Invalid smoke/full coverage.')
+        valid_smoke=(len(smoke)==1 and set(smoke[0]['task_ids'])==expected_smoke and len(smoke[0]['task_ids'])==7) if smoke_required else not smoke
+        if not valid_smoke or set(ids)!=expected_ids or len(full)!=14 or len(ids)!=140 or len(set(ids))!=140 or {c['index'] for c in full}!=set(range(14)):raise ValueError('Invalid smoke/full coverage.')
 
 
 def smoke_gate(plan,condition_id,folder,root=ROOT,allow=False):
@@ -101,7 +114,10 @@ def smoke_gate(plan,condition_id,folder,root=ROOT,allow=False):
     condition=next(c for c in plan['conditions'] if c['id']==condition_id)
     source=Path(folder)/'source_snapshot'/condition['source_root']
     if any(digest(source/name)!=h for name,h in config['source_sha256'].items()):raise ValueError('Smoke source differs from the frozen source.')
-    if digest(source/'llm_experiments/prompts/bioinformatics_explanation_v1.txt')!=config['prompt']['sha256']:raise ValueError('Smoke prompt differs.')
+    prompt_files={'1.0':'bioinformatics_explanation_v1.txt','2.0':'bioinformatics_explanation_v2.txt'}
+    version=config['prompt']['version']
+    if version not in prompt_files:raise ValueError('Unsupported smoke prompt version.')
+    if digest(source/'llm_experiments/prompts'/prompt_files[version])!=config['prompt']['sha256']:raise ValueError('Smoke prompt differs.')
     for r in rs:
         api=r.get('api_response') or {};trunc=allow and r['status']=='output_truncated' and r['request_completed'] and api.get('done') is True and api.get('done_reason')=='length' and r['answer_correct'] is None
         complete=r['status']=='completed' and r['request_completed'] and r['response_schema_valid'] and parse_response(r['raw_response'],r['task_type'])['status']=='completed' and api.get('done_reason')!='length'
@@ -134,7 +150,7 @@ def run_case(plan_path,phase,condition_id,index=0):
     condition=next(c for c in plan['conditions'] if c['id']==condition_id)
     SOURCE=HERE/'source_snapshot'/condition['source_root']
     gate=None
-    if phase=='full':
+    if phase=='full' and requires_smoke(plan):
         record=json.loads((HERE/'submissions'/('full-'+condition_id+'.json')).read_text())
         gate=smoke_gate(plan,condition_id,HERE,PROJECT,allow=record.get('allow_smoke_truncation') is True)
         if gate['responses_sha256']!=record['smoke_gate']['responses_sha256']:raise ValueError('Smoke evidence changed after submission.')

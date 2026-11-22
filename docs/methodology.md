@@ -8,7 +8,7 @@ A smoke test selects one task per type with selection seed 42. A full run select
 
 ## Prompt and model controls
 
-The system prompt is [bioinformatics_explanation_v1.txt](../llm_experiments/prompts/bioinformatics_explanation_v1.txt). The user message is the selected row's `question`. The recorded `config.json` stores the actual prompt content, parameters and hashes; `selected_tasks.json` stores the questions used. Gold answers are not included in the messages sent to the model.
+New runs default to system prompt version **2.0**, [bioinformatics_explanation_v2.txt](../llm_experiments/prompts/bioinformatics_explanation_v2.txt), which requests an explanation suitable for basic bioinformatics knowledge. Version [1.0](../llm_experiments/prompts/bioinformatics_explanation_v1.txt) remains preserved for historical experiments. Frozen campaign snapshots and existing run configurations keep their original prompt; new server runs require a fresh plan and deployment of the updated code. The user message is the selected row's `question`. The recorded `config.json` stores the actual prompt content, parameters and hashes; `selected_tasks.json` stores the questions used. Gold answers are not included in the messages sent to the model.
 
 The final answer must be a JSON object with `answer` and `explanation`. Task-specific answer fields are defined by the [schema](../llm_experiments/schema.py). Some historical conditions use prompt instructions only; later conditions request JSON-Schema-constrained decoding. These are distinct experimental conditions.
 

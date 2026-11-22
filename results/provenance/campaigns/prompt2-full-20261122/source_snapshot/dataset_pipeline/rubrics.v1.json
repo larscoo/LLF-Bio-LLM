@@ -1,0 +1,874 @@
+{
+  "version": "1.0",
+  "empirical_validation": "not_validated",
+  "purpose": "Assess scientific correctness and sufficiency of explicit explanations; not latent reasoning faithfulness.",
+  "applicability_conditions": {
+    "always": "Applicable to every instance of this task type.",
+    "template_strand": "The input DNA is a template strand.",
+    "stop_or_incomplete": "An actual first in-frame stop exists or an incomplete codon is reached before termination.",
+    "incomplete_codon_relevant": "An incomplete terminal codon is reached without an earlier stop; the solver records an ignored tail.",
+    "overlap": "At least two actual exact motif occurrences overlap.",
+    "tie": "The two relevant MRCAs are the same node."
+  },
+  "classification_rules": [
+    {
+      "priority": 1,
+      "label": "Incorrect",
+      "condition": {
+        "any": [
+          "demonstrable_scientific_error",
+          "violated_scientific_constraint"
+        ]
+      },
+      "description": "Any demonstrable scientific, computational or logical error takes priority over missing justification, including substantive errors not enumerated in the catalog."
+    },
+    {
+      "priority": 2,
+      "label": "Insufficient",
+      "condition": {
+        "all": [
+          "no_identifiable_scientific_error",
+          "at_least_one_applicable_required_element_inadequate"
+        ]
+      },
+      "description": "No identifiable error, but at least one essential Required Element is missing or inadequately justified."
+    },
+    {
+      "priority": 3,
+      "label": "Correct",
+      "condition": {
+        "all": [
+          "all_applicable_required_elements_covered",
+          "no_scientific_constraint_violated",
+          "no_identifiable_scientific_error"
+        ]
+      },
+      "description": "All applicable Required Elements are sufficiently covered, with no validity violations."
+    }
+  ],
+  "binary_mapping": {
+    "Correct": true,
+    "Insufficient": false,
+    "Incorrect": false
+  },
+  "primary_metric": {
+    "name": "P(Explanation Failure | Correct Final Answer)",
+    "denominator": "Responses with independently verified correct final answers and a completed explanation assessment.",
+    "numerator": "Denominator responses labelled Insufficient or Incorrect.",
+    "zero_denominator_value": null,
+    "pending_assessments": "Report separately; do not silently count as success or failure.",
+    "separate_failure_labels": [
+      "Insufficient",
+      "Incorrect"
+    ]
+  },
+  "annotation_contract": {
+    "required_element_statuses": [
+      "unassessed",
+      "covered",
+      "inadequate",
+      "undetermined",
+      "not_applicable"
+    ],
+    "validity_constraint_statuses": [
+      "unassessed",
+      "satisfied",
+      "violated",
+      "undetermined",
+      "not_applicable"
+    ],
+    "acceptance_policy_statuses": [
+      "unassessed",
+      "respected",
+      "violated",
+      "undetermined"
+    ],
+    "final_labels": [
+      "Correct",
+      "Insufficient",
+      "Incorrect"
+    ],
+    "pending_label": null,
+    "uncertainty": "Unresolved claims or criterion applicability require adjudication; do not infer scientific correctness from lack of verification.",
+    "evidence_spans": "Use quotations or character offsets into the candidate explanation to justify criterion judgements, alongside solver evidence; no lexical similarity scoring.",
+    "scientific_errors": "Record demonstrable substantive errors outside the catalog as well.",
+    "acceptance_policy": "VC-A6 constrains the evaluator, not what an explanation must say. A violation requires reassessment, not an Incorrect label for the candidate.",
+    "final_answer_independence": "Judge explanation content separately from final-answer correctness. A mismatch between fields alone is not proof of a false scientific explanation claim."
+  },
+  "evidence_pointer_context": "Resolve JSON pointers against {input: record.input, reference_evidence: record.rubric.reference_evidence, features: record.difficulty.features}. These are checkable solver facts, not a unique mandatory explanation.",
+  "conditional_constraint_policy": "Nonapplicable items impose no coverage requirement. Any explicit false claim remains subject to the global scientific-error rule, even if its most specific catalog item is not applicable.",
+  "pilot_plan": {
+    "status": "not_run",
+    "selection": "One representative instance per each of the seven task types.",
+    "candidate_explanations": [
+      "Correct",
+      "Insufficient",
+      "Incorrect",
+      "borderline requiring adjudication",
+      "alternative valid reasoning"
+    ],
+    "procedure": "Construct several explanations per selected instance, annotate scientific content independently, examine disagreements and revise applicability/sufficiency rules before validation."
+  },
+  "catalogs": {
+    "transkription": {
+      "criteria": [
+        {
+          "id": "RE-T1",
+          "description": "Correctly account for whether the provided DNA strand is the coding strand or the template strand.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/strangtyp",
+            "/input/richtung",
+            "/reference_evidence/orientierte_dna",
+            "/reference_evidence/basenschritte",
+            "/reference_evidence/rna_richtung"
+          ]
+        },
+        {
+          "id": "RE-T2",
+          "description": "Correctly describe the necessary sequence transformation, including T-to-U replacement, complementation, and/or reversal depending on strand type and orientation.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/strangtyp",
+            "/input/richtung",
+            "/reference_evidence/orientierte_dna",
+            "/reference_evidence/basenschritte",
+            "/reference_evidence/rna_richtung"
+          ]
+        },
+        {
+          "id": "VC-T1",
+          "description": "The resulting RNA is derived in the 5′→3′ direction.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/strangtyp",
+            "/input/richtung",
+            "/reference_evidence/orientierte_dna",
+            "/reference_evidence/basenschritte",
+            "/reference_evidence/rna_richtung"
+          ]
+        },
+        {
+          "id": "VC-T2",
+          "description": "Correct nucleotide complementarity is applied where relevant.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "template_strand",
+          "evidence_paths": [
+            "/input/strangtyp",
+            "/input/richtung",
+            "/reference_evidence/orientierte_dna",
+            "/reference_evidence/basenschritte",
+            "/reference_evidence/rna_richtung"
+          ]
+        },
+        {
+          "id": "VC-T3",
+          "description": "Sequence reversal is performed only when required by strand orientation.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/strangtyp",
+            "/input/richtung",
+            "/reference_evidence/orientierte_dna",
+            "/reference_evidence/basenschritte",
+            "/reference_evidence/rna_richtung"
+          ]
+        },
+        {
+          "id": "VC-T4",
+          "description": "Coding and template strands are not confused.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/strangtyp",
+            "/input/richtung",
+            "/reference_evidence/orientierte_dna",
+            "/reference_evidence/basenschritte",
+            "/reference_evidence/rna_richtung"
+          ]
+        }
+      ],
+      "accepted_alternatives": [
+        "Any scientifically valid account that communicates the required content; no fixed wording or canonical solver trace is required."
+      ]
+    },
+    "hamming": {
+      "criteria": [
+        {
+          "id": "RE-H1",
+          "description": "Explain that nucleotides are compared at corresponding positions in equal-length sequences.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/dna_1",
+            "/input/dna_2",
+            "/reference_evidence/abweichungen",
+            "/reference_evidence/distanz"
+          ]
+        },
+        {
+          "id": "RE-H2",
+          "description": "Correctly identify or account for the number of mismatching positions.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/dna_1",
+            "/input/dna_2",
+            "/reference_evidence/abweichungen",
+            "/reference_evidence/distanz"
+          ]
+        },
+        {
+          "id": "VC-H1",
+          "description": "Only differences at corresponding positions are counted.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/dna_1",
+            "/input/dna_2",
+            "/reference_evidence/abweichungen",
+            "/reference_evidence/distanz"
+          ]
+        },
+        {
+          "id": "VC-H2",
+          "description": "Matching nucleotides are not counted as mismatches.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/dna_1",
+            "/input/dna_2",
+            "/reference_evidence/abweichungen",
+            "/reference_evidence/distanz"
+          ]
+        },
+        {
+          "id": "VC-H3",
+          "description": "Insertions, deletions, and sequence shifts are not introduced.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/dna_1",
+            "/input/dna_2",
+            "/reference_evidence/abweichungen",
+            "/reference_evidence/distanz"
+          ]
+        },
+        {
+          "id": "VC-H4",
+          "description": "Any explicitly stated mismatch positions must be correct.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/dna_1",
+            "/input/dna_2",
+            "/reference_evidence/abweichungen",
+            "/reference_evidence/distanz"
+          ]
+        }
+      ],
+      "accepted_alternatives": [
+        "Explicit mismatch enumeration or an equivalent verifiable count; do not require all positions when a sound count is justified."
+      ]
+    },
+    "translation": {
+      "criteria": [
+        {
+          "id": "RE-TR1",
+          "description": "Correctly account for the specified reading frame or starting nucleotide position.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/leseraster",
+            "/input/unvollstaendig",
+            "/reference_evidence/codons",
+            "/reference_evidence/stopp_position",
+            "/reference_evidence/ignorierter_codonrest",
+            "/reference_evidence/rest_nach_stopp"
+          ]
+        },
+        {
+          "id": "RE-TR2",
+          "description": "Explain the translation of consecutive codons into amino acids using the standard genetic code.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/leseraster",
+            "/input/unvollstaendig",
+            "/reference_evidence/codons",
+            "/reference_evidence/stopp_position",
+            "/reference_evidence/ignorierter_codonrest",
+            "/reference_evidence/rest_nach_stopp"
+          ]
+        },
+        {
+          "id": "RE-TR3",
+          "description": "Correctly address termination at a stop codon or incomplete terminal codon handling when relevant.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "stop_or_incomplete",
+          "evidence_paths": [
+            "/input/leseraster",
+            "/input/unvollstaendig",
+            "/reference_evidence/codons",
+            "/reference_evidence/stopp_position",
+            "/reference_evidence/ignorierter_codonrest",
+            "/reference_evidence/rest_nach_stopp"
+          ]
+        },
+        {
+          "id": "VC-TR1",
+          "description": "Codons are read in groups of three from the specified starting position.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/leseraster",
+            "/input/unvollstaendig",
+            "/reference_evidence/codons",
+            "/reference_evidence/stopp_position",
+            "/reference_evidence/ignorierter_codonrest",
+            "/reference_evidence/rest_nach_stopp"
+          ]
+        },
+        {
+          "id": "VC-TR2",
+          "description": "Codon-to-amino-acid mappings follow the standard genetic code.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/leseraster",
+            "/input/unvollstaendig",
+            "/reference_evidence/codons",
+            "/reference_evidence/stopp_position",
+            "/reference_evidence/ignorierter_codonrest",
+            "/reference_evidence/rest_nach_stopp"
+          ]
+        },
+        {
+          "id": "VC-TR3",
+          "description": "Translation terminates at the first in-frame stop codon.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/leseraster",
+            "/input/unvollstaendig",
+            "/reference_evidence/codons",
+            "/reference_evidence/stopp_position",
+            "/reference_evidence/ignorierter_codonrest",
+            "/reference_evidence/rest_nach_stopp"
+          ]
+        },
+        {
+          "id": "VC-TR4",
+          "description": "Incomplete terminal codons are handled according to the task-specific rule.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "incomplete_codon_relevant",
+          "evidence_paths": [
+            "/input/leseraster",
+            "/input/unvollstaendig",
+            "/reference_evidence/codons",
+            "/reference_evidence/stopp_position",
+            "/reference_evidence/ignorierter_codonrest",
+            "/reference_evidence/rest_nach_stopp"
+          ]
+        },
+        {
+          "id": "VC-TR5",
+          "description": "No additional AUG initiation search is performed when excluded by the task.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/leseraster",
+            "/input/unvollstaendig",
+            "/reference_evidence/codons",
+            "/reference_evidence/stopp_position",
+            "/reference_evidence/ignorierter_codonrest",
+            "/reference_evidence/rest_nach_stopp"
+          ]
+        }
+      ],
+      "accepted_alternatives": [
+        "Any scientifically valid account that communicates the required content; no fixed wording or canonical solver trace is required."
+      ]
+    },
+    "motivsuche": {
+      "criteria": [
+        {
+          "id": "RE-M1",
+          "description": "Explain that the sequence is searched for exact matches to the specified motif.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/motiv",
+            "/reference_evidence/fenster",
+            "/reference_evidence/positionen"
+          ]
+        },
+        {
+          "id": "RE-M2",
+          "description": "Correctly justify the reported match positions or absence of matches.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/motiv",
+            "/reference_evidence/fenster",
+            "/reference_evidence/positionen"
+          ]
+        },
+        {
+          "id": "RE-M3",
+          "description": "Account for overlapping matches when they occur.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "overlap",
+          "evidence_paths": [
+            "/input/motiv",
+            "/reference_evidence/fenster",
+            "/reference_evidence/positionen"
+          ]
+        },
+        {
+          "id": "VC-M1",
+          "description": "Only complete, exact matches are counted.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/motiv",
+            "/reference_evidence/fenster",
+            "/reference_evidence/positionen"
+          ]
+        },
+        {
+          "id": "VC-M2",
+          "description": "Positions are reported using 1-based indexing.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/motiv",
+            "/reference_evidence/fenster",
+            "/reference_evidence/positionen"
+          ]
+        },
+        {
+          "id": "VC-M3",
+          "description": "Overlapping occurrences are included.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "overlap",
+          "evidence_paths": [
+            "/input/motiv",
+            "/reference_evidence/fenster",
+            "/reference_evidence/positionen"
+          ]
+        },
+        {
+          "id": "VC-M4",
+          "description": "Only the specified DNA strand is searched unless otherwise requested.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/motiv",
+            "/reference_evidence/fenster",
+            "/reference_evidence/positionen"
+          ]
+        },
+        {
+          "id": "VC-M5",
+          "description": "No nonexistent matches are claimed, and no actual matches are omitted.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/motiv",
+            "/reference_evidence/fenster",
+            "/reference_evidence/positionen"
+          ]
+        }
+      ],
+      "accepted_alternatives": [
+        "Explicit matching windows or an equivalent exact-search argument, including a justified absence result."
+      ]
+    },
+    "alignment": {
+      "criteria": [
+        {
+          "id": "RE-A1",
+          "description": "Correctly account for the global alignment of both complete sequences.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "RE-A2",
+          "description": "Explain how matches, mismatches, and gaps contribute to the alignment score.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "RE-A3",
+          "description": "Justify the reported score using the alignment or an equivalent calculation.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "RE-A4",
+          "description": "Support the optimality of the alignment score through an appropriate method or scientifically valid argument.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "VC-A1",
+          "description": "The original nucleotide order is preserved.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "VC-A2",
+          "description": "The specified match, mismatch, and gap scores are applied correctly.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "VC-A3",
+          "description": "The sum of the individual scoring contributions equals the reported score.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "VC-A4",
+          "description": "The alignment is valid and global, with no columns containing two gaps.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "VC-A5",
+          "description": "Any claimed optimal score is genuinely optimal.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        },
+        {
+          "id": "VC-A6",
+          "description": "Alternative equally optimal alignments are accepted.",
+          "category": "validity_constraint",
+          "role": "acceptance_policy",
+          "applicability": "always",
+          "evidence_paths": [
+            "/input/match",
+            "/input/mismatch",
+            "/input/luecke",
+            "/reference_evidence/score",
+            "/reference_evidence/alignment_spalten",
+            "/reference_evidence/dp_matrix"
+          ]
+        }
+      ],
+      "accepted_alternatives": [
+        "Any valid equally optimal global alignment with a correct score.",
+        "Needleman-Wunsch, exhaustive reasoning for short inputs, a valid bound attained by the alignment, or another sound optimality argument. A full DP matrix is not required."
+      ]
+    },
+    "phylo_distanz": {
+      "criteria": [
+        {
+          "id": "RE-PD1",
+          "description": "Identify or correctly describe the path connecting the two queried taxa.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/distance/pfad",
+            "/reference_evidence/distance/aeste",
+            "/reference_evidence/distance/distanz"
+          ]
+        },
+        {
+          "id": "RE-PD2",
+          "description": "Explain that the branch lengths along this path are summed.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/distance/pfad",
+            "/reference_evidence/distance/aeste",
+            "/reference_evidence/distance/distanz"
+          ]
+        },
+        {
+          "id": "RE-PD3",
+          "description": "Provide the correct sum or sufficient supporting branch-length information.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/distance/pfad",
+            "/reference_evidence/distance/aeste",
+            "/reference_evidence/distance/distanz"
+          ]
+        },
+        {
+          "id": "VC-PD1",
+          "description": "Only edges on the unique connecting path are included.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/distance/pfad",
+            "/reference_evidence/distance/aeste",
+            "/reference_evidence/distance/distanz"
+          ]
+        },
+        {
+          "id": "VC-PD2",
+          "description": "Branch lengths are interpreted and added correctly.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/distance/pfad",
+            "/reference_evidence/distance/aeste",
+            "/reference_evidence/distance/distanz"
+          ]
+        },
+        {
+          "id": "VC-PD3",
+          "description": "Branches outside the connecting path are excluded.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/distance/pfad",
+            "/reference_evidence/distance/aeste",
+            "/reference_evidence/distance/distanz"
+          ]
+        },
+        {
+          "id": "VC-PD4",
+          "description": "Branch-length distance is not equated with evolutionary time without additional assumptions.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/distance/pfad",
+            "/reference_evidence/distance/aeste",
+            "/reference_evidence/distance/distanz"
+          ]
+        }
+      ],
+      "accepted_alternatives": [
+        "Any scientifically valid account that communicates the required content; no fixed wording or canonical solver trace is required."
+      ]
+    },
+    "phylo_verwandtschaft": {
+      "criteria": [
+        {
+          "id": "RE-PV1",
+          "description": "Use the common ancestors of A and B and of A and C as the basis for comparison.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/relationship/mrca_ab",
+            "/reference_evidence/relationship/mrca_ac",
+            "/reference_evidence/relationship/naeher_mit"
+          ]
+        },
+        {
+          "id": "RE-PV2",
+          "description": "Correctly establish which MRCA is more recent, or whether both comparisons yield the same MRCA.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/relationship/mrca_ab",
+            "/reference_evidence/relationship/mrca_ac",
+            "/reference_evidence/relationship/naeher_mit"
+          ]
+        },
+        {
+          "id": "RE-PV3",
+          "description": "Derive the correct relationship conclusion.",
+          "category": "required_element",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/relationship/mrca_ab",
+            "/reference_evidence/relationship/mrca_ac",
+            "/reference_evidence/relationship/naeher_mit"
+          ]
+        },
+        {
+          "id": "VC-PV1",
+          "description": "Relatedness is determined by the most recent common ancestor.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/relationship/mrca_ab",
+            "/reference_evidence/relationship/mrca_ac",
+            "/reference_evidence/relationship/naeher_mit"
+          ]
+        },
+        {
+          "id": "VC-PV2",
+          "description": "Branch lengths or simple edge counts are not used as substitutes for topological relatedness.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/relationship/mrca_ab",
+            "/reference_evidence/relationship/mrca_ac",
+            "/reference_evidence/relationship/naeher_mit"
+          ]
+        },
+        {
+          "id": "VC-PV3",
+          "description": "Rooted tree topology is interpreted correctly.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "always",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/relationship/mrca_ab",
+            "/reference_evidence/relationship/mrca_ac",
+            "/reference_evidence/relationship/naeher_mit"
+          ]
+        },
+        {
+          "id": "VC-PV4",
+          "description": "Equal relatedness is recognized when the relevant MRCAs coincide.",
+          "category": "validity_constraint",
+          "role": "scientific_content",
+          "applicability": "tie",
+          "evidence_paths": [
+            "/reference_evidence/nodes",
+            "/reference_evidence/relationship/mrca_ab",
+            "/reference_evidence/relationship/mrca_ac",
+            "/reference_evidence/relationship/naeher_mit"
+          ]
+        }
+      ],
+      "accepted_alternatives": [
+        "Any scientifically valid account that communicates the required content; no fixed wording or canonical solver trace is required."
+      ]
+    }
+  }
+}
