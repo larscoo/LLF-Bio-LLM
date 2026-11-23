@@ -17,7 +17,7 @@ class CatalogueTests(unittest.TestCase):
         row={'id':task_id,'task_type':'hamming','difficulty':{'level':'medium'}}
         record={'task_id':task_id,'task_type':'hamming','request_completed':True,'status':'completed','answer_correct':True,'response_seconds':1.0,'json_valid':True,'format_valid':True,'answer_schema_valid':True,'response_schema_valid':True}
         params={'backend':'ollama','model':'fixture','thinking':'true','temperature':0,'seed':42,'context_size':4096,'max_tokens':max_tokens,'structured_output':'schema'}
-        data={'config.json':{'run_id':name,'parameters':params,'model_metadata':{'digest':'same-weights'},'dataset':{'manifest_sha256':'same-dataset'},'prompt':{'sha256':'same-prompt'}},'selected_tasks.json':{'tasks':[row]},'response_schemas.json':{},'summary.json':summarize([row],[record],'finished')}
+        data={'config.json':{'run_id':name,'parameters':params,'model_metadata':{'digest':'same-weights'},'dataset':{'manifest_sha256':'same-dataset'},'prompt':{'version':'1.0','sha256':'same-prompt'}},'selected_tasks.json':{'tasks':[row]},'response_schemas.json':{},'summary.json':summarize([row],[record],'finished')}
         for file,value in data.items():(p/file).write_text(json.dumps(value))
         (p/'responses.jsonl').write_text(json.dumps(record)+'\n')
         return p

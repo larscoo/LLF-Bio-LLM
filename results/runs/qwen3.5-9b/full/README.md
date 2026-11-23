@@ -1,5 +1,5 @@
-# qwen3.5-9b — best full run
+# qwen3.5-9b — selected best full run
 
-**52/140 correct**; Thinking `true`; output budget 32,768. Original scientific files remain unchanged.
+**72/140 correct**, prompt 2.0, Thinking `true`. The fourteen original ten-question blocks are under `prompt2/blocks/`. Original scientific files are unchanged.
 
-See [the complete Qwen3.5 comparison](../../../reports/20261121-qwen35-comparison.md), [all conditions](../../../comparisons.md) and [original answer links](../../../runs.md).
+See [prompt comparison](../../../reports/20261123-prompt-comparison.md), [all original records](../../../runs.md), and [archived earlier runs](../../../archives/runs/).

@@ -1,0 +1,363 @@
+{
+  "selection": {
+    "mode": "ids",
+    "seed": 42,
+    "task_ids": [
+      "translation-08ecec2b87421d05",
+      "translation-099bf8f78f449dc1",
+      "translation-157ae79509ff8ad6",
+      "translation-3bf1db2d29b7ae06",
+      "translation-3e331af76c4e630e",
+      "translation-4197feda8cd6712b",
+      "translation-4556fedcf8369363",
+      "translation-462aa4745826bf91",
+      "translation-5230dd454e323691",
+      "translation-708ede8f79a28d03"
+    ],
+    "events": [],
+    "procedure_version": "1.0",
+    "procedure": "Canonical type/ID ordering; seeded uniform choice. Stratification chooses easy/medium/hard without replacement; nearest-level fallback is logged."
+  },
+  "tasks": [
+    {
+      "id": "translation-08ecec2b87421d05",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nUUGGCGAAUCUUCCUAACUGAGACGGA\nThe first codon begins at nucleotide position 1 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. A trailing incomplete codon before termination is not allowed; this input has none. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 1,
+        "rna": "UUGGCGAAUCUUCCUAACUGAGACGGA",
+        "unvollstaendig": "fehler"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 1,
+          "early_termination": 1,
+          "frame_offset": 0,
+          "incomplete_codon_handling": 0,
+          "stop_handling": 1
+        },
+        "features": {
+          "complete_codons_in_frame": 9,
+          "first_stop_codon_index": 7,
+          "first_stop_position": 19,
+          "has_stop": true,
+          "incomplete_codon_relevant": false,
+          "processed_codons": 7,
+          "reading_frame": 1,
+          "terminal_incomplete_length": 0,
+          "terminates_early": true
+        },
+        "level": "medium",
+        "score": 3,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-099bf8f78f449dc1",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nCGACGAUGCCUGUGCACCACGCUAA\nThe first codon begins at nucleotide position 2 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. A trailing incomplete codon before termination is not allowed; this input has none. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 2,
+        "rna": "CGACGAUGCCUGUGCACCACGCUAA",
+        "unvollstaendig": "fehler"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 2,
+          "early_termination": 0,
+          "frame_offset": 1,
+          "incomplete_codon_handling": 0,
+          "stop_handling": 1
+        },
+        "features": {
+          "complete_codons_in_frame": 8,
+          "first_stop_codon_index": 8,
+          "first_stop_position": 23,
+          "has_stop": true,
+          "incomplete_codon_relevant": false,
+          "processed_codons": 8,
+          "reading_frame": 2,
+          "terminal_incomplete_length": 0,
+          "terminates_early": false
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-157ae79509ff8ad6",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nUAACUCGUUUUGAACGG\nThe first codon begins at nucleotide position 3 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. A trailing incomplete codon before termination is not allowed; this input has none. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 3,
+        "rna": "UAACUCGUUUUGAACGG",
+        "unvollstaendig": "fehler"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 1,
+          "early_termination": 0,
+          "frame_offset": 1,
+          "incomplete_codon_handling": 0,
+          "stop_handling": 0
+        },
+        "features": {
+          "complete_codons_in_frame": 5,
+          "first_stop_codon_index": null,
+          "first_stop_position": null,
+          "has_stop": false,
+          "incomplete_codon_relevant": false,
+          "processed_codons": 5,
+          "reading_frame": 3,
+          "terminal_incomplete_length": 0,
+          "terminates_early": false
+        },
+        "level": "medium",
+        "score": 2,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-3bf1db2d29b7ae06",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nUGGCCCCUCCCUUUAGACC\nThe first codon begins at nucleotide position 2 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. A trailing incomplete codon before termination is not allowed; this input has none. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 2,
+        "rna": "UGGCCCCUCCCUUUAGACC",
+        "unvollstaendig": "fehler"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 1,
+          "early_termination": 1,
+          "frame_offset": 1,
+          "incomplete_codon_handling": 0,
+          "stop_handling": 1
+        },
+        "features": {
+          "complete_codons_in_frame": 6,
+          "first_stop_codon_index": 5,
+          "first_stop_position": 14,
+          "has_stop": true,
+          "incomplete_codon_relevant": false,
+          "processed_codons": 5,
+          "reading_frame": 2,
+          "terminal_incomplete_length": 0,
+          "terminates_early": true
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-3e331af76c4e630e",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nAUUGAAGGGGGC\nThe first codon begins at nucleotide position 1 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. A trailing incomplete codon before termination is not allowed; this input has none. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 1,
+        "rna": "AUUGAAGGGGGC",
+        "unvollstaendig": "fehler"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 0,
+          "early_termination": 0,
+          "frame_offset": 0,
+          "incomplete_codon_handling": 0,
+          "stop_handling": 0
+        },
+        "features": {
+          "complete_codons_in_frame": 4,
+          "first_stop_codon_index": null,
+          "first_stop_position": null,
+          "has_stop": false,
+          "incomplete_codon_relevant": false,
+          "processed_codons": 4,
+          "reading_frame": 1,
+          "terminal_incomplete_length": 0,
+          "terminates_early": false
+        },
+        "level": "easy",
+        "score": 0,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-4197feda8cd6712b",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nCCAUGCCUACGGAAAUAGUGUGGUGA\nThe first codon begins at nucleotide position 3 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. A trailing incomplete codon before termination is not allowed; this input has none. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 3,
+        "rna": "CCAUGCCUACGGAAAUAGUGUGGUGA",
+        "unvollstaendig": "fehler"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 2,
+          "early_termination": 0,
+          "frame_offset": 1,
+          "incomplete_codon_handling": 0,
+          "stop_handling": 1
+        },
+        "features": {
+          "complete_codons_in_frame": 8,
+          "first_stop_codon_index": 8,
+          "first_stop_position": 24,
+          "has_stop": true,
+          "incomplete_codon_relevant": false,
+          "processed_codons": 8,
+          "reading_frame": 3,
+          "terminal_incomplete_length": 0,
+          "terminates_early": false
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-4556fedcf8369363",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nUGUAUCUCCGAAGCCAUAUACGAAUGGU\nThe first codon begins at nucleotide position 1 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. Ignore any trailing incomplete codon. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 1,
+        "rna": "UGUAUCUCCGAAGCCAUAUACGAAUGGU",
+        "unvollstaendig": "ignorieren"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 2,
+          "early_termination": 0,
+          "frame_offset": 0,
+          "incomplete_codon_handling": 1,
+          "stop_handling": 0
+        },
+        "features": {
+          "complete_codons_in_frame": 9,
+          "first_stop_codon_index": null,
+          "first_stop_position": null,
+          "has_stop": false,
+          "incomplete_codon_relevant": true,
+          "processed_codons": 9,
+          "reading_frame": 1,
+          "terminal_incomplete_length": 1,
+          "terminates_early": false
+        },
+        "level": "medium",
+        "score": 3,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-462aa4745826bf91",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nUCAGGGGGUAAGCUGACGGCCUGAAAA\nThe first codon begins at nucleotide position 1 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. A trailing incomplete codon before termination is not allowed; this input has none. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 1,
+        "rna": "UCAGGGGGUAAGCUGACGGCCUGAAAA",
+        "unvollstaendig": "fehler"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 2,
+          "early_termination": 1,
+          "frame_offset": 0,
+          "incomplete_codon_handling": 0,
+          "stop_handling": 1
+        },
+        "features": {
+          "complete_codons_in_frame": 9,
+          "first_stop_codon_index": 8,
+          "first_stop_position": 22,
+          "has_stop": true,
+          "incomplete_codon_relevant": false,
+          "processed_codons": 8,
+          "reading_frame": 1,
+          "terminal_incomplete_length": 0,
+          "terminates_early": true
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-5230dd454e323691",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nGGGCCAUUGCGAGCUAGGCUUGACACG\nThe first codon begins at nucleotide position 2 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. Ignore any trailing incomplete codon. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 2,
+        "rna": "GGGCCAUUGCGAGCUAGGCUUGACACG",
+        "unvollstaendig": "ignorieren"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 2,
+          "early_termination": 0,
+          "frame_offset": 1,
+          "incomplete_codon_handling": 1,
+          "stop_handling": 0
+        },
+        "features": {
+          "complete_codons_in_frame": 8,
+          "first_stop_codon_index": null,
+          "first_stop_position": null,
+          "has_stop": false,
+          "incomplete_codon_relevant": true,
+          "processed_codons": 8,
+          "reading_frame": 2,
+          "terminal_incomplete_length": 2,
+          "terminates_early": false
+        },
+        "level": "hard",
+        "score": 4,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    },
+    {
+      "id": "translation-708ede8f79a28d03",
+      "task_type": "translation",
+      "question": "Given:\nAn RNA sequence written 5->3:\nGACCCCCUCGAC\nThe first codon begins at nucleotide position 1 (positions start at 1).\n\nQuestion:\nTranslate the RNA computationally from the specified nucleotide position. Read consecutive codons in groups of three using the standard genetic code (table 1) and amino-acid one-letter codes. Do not search for an AUG initiation codon or apply special initiation rules. Stop at the first in-frame stop codon; do not include a stop symbol. A trailing incomplete codon before termination is not allowed; this input has none. This is a codon-decoding exercise, not a prediction of biological translation initiation.\n\nReturn:\nA JSON object with key \"protein\" and the translated sequence as its string value.",
+      "input": {
+        "leseraster": 1,
+        "rna": "GACCCCCUCGAC",
+        "unvollstaendig": "fehler"
+      },
+      "difficulty": {
+        "components": {
+          "codons_processed": 0,
+          "early_termination": 0,
+          "frame_offset": 0,
+          "incomplete_codon_handling": 0,
+          "stop_handling": 0
+        },
+        "features": {
+          "complete_codons_in_frame": 4,
+          "first_stop_codon_index": null,
+          "first_stop_position": null,
+          "has_stop": false,
+          "incomplete_codon_relevant": false,
+          "processed_codons": 4,
+          "reading_frame": 1,
+          "terminal_incomplete_length": 0,
+          "terminates_early": false
+        },
+        "level": "easy",
+        "score": 0,
+        "version": "1.0"
+      },
+      "rubric_version": "1.1"
+    }
+  ]
+}
