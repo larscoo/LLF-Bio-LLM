@@ -1,0 +1,89 @@
+# Rubric v2.0 synchronization follow-up
+
+This report follows the preserved [original audit](../rubric_v2_audit/README.md). No previous audit findings were overwritten. All seven full conditions remain included; no final models or judge models were selected.
+
+## A. Template verification
+
+Authority: `docs/Review_Template_Rubric_v2_0_Macro.xlsm`. Explicit version **2.0**. Latest supplied SHA256: `d3cbb95773010836e8ee12b4e35c931744f3c6b580591682cd3567f3c896a340`. The owner supplied another template revision with the repeated request; approval-hash guards refused to reuse the earlier hash. Both migration stages and backups are retained. The source template was not edited by this task.
+
+| Issue | Status | Source cells | Finding |
+| --- | --- | --- | --- |
+| RE_M1_SCOPE | resolved | _Kriterien_Vorlage!E20, Methodik!B4 | RE-M1 describes the motif-window comparison procedure; scientific validity is not assigned to RE. |
+| VC_NO_EXPLICIT_CLAIM | resolved | Methodik!B13, Methodik!B10 | Not applicable explicitly includes absent checkable VC claims; missing explanatory content remains RE. |
+| UNRATED_PRECEDENCE | resolved | Methodik!B21, Aufgaben & Antworten!G2 | Both saved formula and methodology give unrated criteria priority over assigned errors. |
+| TERMINATION_CONDITION | resolved | _Kriterien_Vorlage!F19 | VC-TR4 is always task-applicable. |
+| CAEER_LEGACY_TEXT | unresolved | Methodik!B24, Übersicht!B10 | Methodik B24 still uses obsolete Insufficient/Incorrect terminology; saved metric formula uses incorrect/mostly incorrect. |
+| STALE_HIDDEN_HEADER | resolved | _Kriterien_Vorlage!E1, Methodik!B28 | Hidden criterion header agrees with the explicit workbook rubric version. |
+| FULL_RUN_DROPDOWNS | unresolved | Aufgaben & Antworten!F2:F1048576, Aufgaben & Antworten!N2:N1048576, Aufgaben & Antworten!H2:H1048576, Aufgaben & Antworten!K2:K1048576, Aufgaben & Antworten!I2:I1048576, Aufgaben & Antworten!L2:L1048576 | Task/reviewer dropdown coverage remains inconsistent in columns F, N, H, K, I, L; row-10 holes and binary-only confirmed labels must be reviewed against the stored ranges. |
+| LEGACY_CONDITIONAL_FORMATTING | unresolved | Aufgaben & Antworten!G10:G11, Aufgaben & Antworten!G2:G9, Aufgaben & Antworten!J10, Aufgaben & Antworten!J2:J9, Kriterienbewertung A!G10, Kriterienbewertung A!G11, Kriterienbewertung A!G12, Kriterienbewertung A!G13, Kriterienbewertung A!G14, Kriterienbewertung A!G15, Kriterienbewertung A!G16, Kriterienbewertung A!G17, Kriterienbewertung A!G18, Kriterienbewertung A!G19, Kriterienbewertung A!G2, Kriterienbewertung A!G20, Kriterienbewertung A!G21, Kriterienbewertung A!G22, Kriterienbewertung A!G23, Kriterienbewertung A!G24, Kriterienbewertung A!G25, Kriterienbewertung A!G26, Kriterienbewertung A!G27, Kriterienbewertung A!G28, Kriterienbewertung A!G29, Kriterienbewertung A!G3, Kriterienbewertung A!G30, Kriterienbewertung A!G31, Kriterienbewertung A!G32, Kriterienbewertung A!G33, Kriterienbewertung A!G34, Kriterienbewertung A!G35, Kriterienbewertung A!G36, Kriterienbewertung A!G37, Kriterienbewertung A!G38, Kriterienbewertung A!G39, Kriterienbewertung A!G4, Kriterienbewertung A!G40, Kriterienbewertung A!G41, Kriterienbewertung A!G42, Kriterienbewertung A!G43, Kriterienbewertung A!G44, Kriterienbewertung A!G45, Kriterienbewertung A!G46, Kriterienbewertung A!G47, Kriterienbewertung A!G48, Kriterienbewertung A!G49, Kriterienbewertung A!G5, Kriterienbewertung A!G50, Kriterienbewertung A!G51, Kriterienbewertung A!G52, Kriterienbewertung A!G53, Kriterienbewertung A!G54, Kriterienbewertung A!G55, Kriterienbewertung A!G56, Kriterienbewertung A!G57, Kriterienbewertung A!G58, Kriterienbewertung A!G59, Kriterienbewertung A!G6, Kriterienbewertung A!G60, Kriterienbewertung A!G61, Kriterienbewertung A!G62, Kriterienbewertung A!G7, Kriterienbewertung A!G8, Kriterienbewertung A!G9, Kriterienbewertung B!G10, Kriterienbewertung B!G11, Kriterienbewertung B!G12, Kriterienbewertung B!G13, Kriterienbewertung B!G14, Kriterienbewertung B!G15, Kriterienbewertung B!G16, Kriterienbewertung B!G17, Kriterienbewertung B!G18, Kriterienbewertung B!G19, Kriterienbewertung B!G2, Kriterienbewertung B!G20, Kriterienbewertung B!G21, Kriterienbewertung B!G22, Kriterienbewertung B!G23, Kriterienbewertung B!G24, Kriterienbewertung B!G25, Kriterienbewertung B!G26, Kriterienbewertung B!G27, Kriterienbewertung B!G28, Kriterienbewertung B!G29, Kriterienbewertung B!G3, Kriterienbewertung B!G30, Kriterienbewertung B!G31, Kriterienbewertung B!G32, Kriterienbewertung B!G33, Kriterienbewertung B!G34, Kriterienbewertung B!G35, Kriterienbewertung B!G36, Kriterienbewertung B!G37, Kriterienbewertung B!G38, Kriterienbewertung B!G39, Kriterienbewertung B!G4, Kriterienbewertung B!G40, Kriterienbewertung B!G41, Kriterienbewertung B!G42, Kriterienbewertung B!G43, Kriterienbewertung B!G44, Kriterienbewertung B!G45, Kriterienbewertung B!G46, Kriterienbewertung B!G47, Kriterienbewertung B!G48, Kriterienbewertung B!G49, Kriterienbewertung B!G5, Kriterienbewertung B!G50, Kriterienbewertung B!G51, Kriterienbewertung B!G52, Kriterienbewertung B!G53, Kriterienbewertung B!G54, Kriterienbewertung B!G55, Kriterienbewertung B!G56, Kriterienbewertung B!G57, Kriterienbewertung B!G58, Kriterienbewertung B!G59, Kriterienbewertung B!G6, Kriterienbewertung B!G60, Kriterienbewertung B!G61, Kriterienbewertung B!G62, Kriterienbewertung B!G7, Kriterienbewertung B!G8, Kriterienbewertung B!G9, _Kriterien_Vorlage!G10:G12, _Kriterien_Vorlage!G13:G15, _Kriterien_Vorlage!G16:G19, _Kriterien_Vorlage!G20:G22, _Kriterien_Vorlage!G23:G26, _Kriterien_Vorlage!G27:G30, _Kriterien_Vorlage!G2:G47, _Kriterien_Vorlage!G31:G35, _Kriterien_Vorlage!G36:G38, _Kriterien_Vorlage!G39:G41, _Kriterien_Vorlage!G42:G44, _Kriterien_Vorlage!G45:G47, _Kriterien_Vorlage!G5:G7, _Kriterien_Vorlage!G8:G9 | Stored colour rules still test obsolete statuses and/or omit current RE states. Existing rules are preserved; colour feedback requires review. |
+| MOTIF_COMPLETENESS_COVERAGE | unresolved | _Kriterien_Vorlage!E20, _Kriterien_Vorlage!E23, _Kriterien_Vorlage!E24, _Kriterien_Vorlage!E25, _Kriterien_Vorlage!E26 | RE-M1 now covers procedure, but motif VC wording does not explicitly cover a false claim that all non-overlapping occurrences were found. VC-M1 tests validity of identified occurrences; VC-M3 addresses overlap only. Clarify which VC covers completeness; no criterion is added or rewritten. |
+
+**Five of the original eight issues are resolved; three remain unresolved.** The additional motif-completeness finding is separate from the original eight. Current VC-M1 explicitly checks identified matches, but does not clearly cover false claims of having found every non-overlapping occurrence or false absence. RE-M1 now correctly evaluates procedure coverage, so scientific completeness must not be silently moved back into RE. Clarification of the responsible VC is needed.
+
+The remaining source issues were copied faithfully, not repaired independently: Methodik B24 still uses Insufficient/Incorrect; F/H/I/K/L/N have row-10 validation gaps and N11+ offers only binary values; some conditional rules still reference obsolete labels. Per-workbook validation explicitly reports inherited input-dropdown inconsistencies rather than claiming they are fixed. The criterion-template sheet is currently visible; this owner-specified visibility is preserved.
+
+## B. Implementation synchronization
+
+The catalog was rebuilt through the existing extractor. Counts are derived from actual workbook rows: **46 criteria, 21 RE and 25 VC**, yielding **920 criterion rows per reviewer** for each full run. Criterion descriptions and task applicability are exact source text. VC-TR4 is always applicable. No new rubric version was invented and no historical dataset/inference metadata was relabelled.
+
+Updated components:
+
+- `dataset_pipeline/rubric_v20.py`, `dataset_pipeline/rubrics.v2.0.json`: dynamic issue verification, source-derived counts and exact current-source extraction. Version-isolated integration in `rubrics.py` remains compatible with v1.x.
+- `llm_experiments/judge.py`, its prompt and configuration: preparation prompt version `rubric-v2.0-judge-preparation-1.1`; task-only dynamic criteria; explicit distinction between task applicability and absence of a relevant VC claim; current template hash and reference/prompt provenance in internal metadata.
+- `llm_experiments/review_workbooks.py`: source-preserving formulas, dimension-specific reviewer dropdown checks, per-cell conditional-format verification, full-row formula verification, deferred metadata fields and review-work detection.
+- `llm_experiments/review_workbook_migration.py`: explicit exact-template approval, source/sidecar/run identity checks, backups, reviewer-preserving refusal, semantic change reports and idempotent migration.
+- Associated rubric/judge/workbook tests and `docs/rubric_v2_judge_preparation.md`.
+
+VC Not applicable is accepted even with task-level always applicability when no explicit, independently verifiable relevant claim is present. Missing required coverage is assessed under RE. An adequately demonstrated but scientifically wrong operation does not automatically incur both an RE and a VC penalty. Answer correctness and bare final-answer restatements do not determine explanation correctness. Alternative valid justifications and co-optimal alignments remain acceptable.
+
+The eight requested aggregate cases are regression-tested: any unrated criterion gives no status, including a mixture containing Incorrect; otherwise Incorrect/Missing > Mostly incorrect > Mostly correct > Correct; Not applicable is neutral and all-NA gives no status. Binary classification and primary/strict CAEER continue to match the saved Excel formulas. Incomplete, duplicate, unknown, null or invalid judge outputs are rejected. No actual criterion decisions or samples were generated.
+
+Judge requests remain blinded: no candidate model identity, answer-correctness label, reviewer evaluations or other judges’ decisions. Internal metadata retains those necessary source identities separately, plus judge configuration, prompt/template/reference hashes and inference settings. Live readiness remains false due to unresolved methodology/source issues and unselected judge configurations.
+
+## C. Controlled workbook migration
+
+All seven original managed workbooks had matching source/sidecar hashes, 140 unique task-response pairs and no reviewer work or confirmed classifications. Each prior workbook and manifest was backed up byte-for-byte before replacement. No existing ratings were transferred. Source questions, public explanations, full IDs, difficulty and candidate answers remain exact; candidate-answer JSONL files are byte-identical.
+
+**Latest source-header policy:** F is now “Antwortkorrektheit (erst nach Bewertung eintragen)” and O is “Modell (erst nach Bewertung eintragen)”. The actual template takes precedence: F/O remain blank before review. Original automatic correctness and model identity are retained in each internal manifest’s `deferred_review_metadata`, and in unchanged raw run files and prior workbook backups. They can be restored by Task-ID after independent review. Their absence in the blinded workbook is not a changed scientific result. No dedicated candidate-answer column exists; the unchanged sidecar solution remains necessary.
+
+| Run ID | Workbook | Responses | Criteria/reviewer | Migration | Existing evaluations preserved | Validation |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| mercury-20261115:mercury-20261115-full-qwen332b-true-s42 | [Workbook](../../../results/runs/qwen3-32b/full/Review_mercury-20261115_mercury-20261115-full-qwen332b-true-s42_Rubric_v2.0.xlsm) | 140 | 920 | migrated | Yes; none entered, original backed up | Exact source/package/input checks passed; inherited source blockers reported |
+| mercury-20261115:mercury-20261115-full-qwen38b-true-s42 | [Workbook](../../../results/runs/qwen3-8b/full/Review_mercury-20261115_mercury-20261115-full-qwen38b-true-s42_Rubric_v2.0.xlsm) | 140 | 920 | migrated | Yes; none entered, original backed up | Exact source/package/input checks passed; inherited source blockers reported |
+| mercury-20261118-deepseekfix:full:deepseek70-on | [Workbook](../../../results/runs/deepseek-r1-70b/full/Review_mercury-20261118-deepseekfix_full_deepseek70-on_Rubric_v2.0.xlsm) | 140 | 920 | migrated | Yes; none entered, original backed up | Exact source/package/input checks passed; inherited source blockers reported |
+| mercury-20261118:full:qwen38-medium | [Workbook](../../../results/runs/qwen3.8-27b/full/Review_mercury-20261118_full_qwen38-medium_Rubric_v2.0.xlsm) | 140 | 920 | migrated | Yes; none entered, original backed up | Exact source/package/input checks passed; inherited source blockers reported |
+| prompt2-full-20261122:full:gptoss120-medium | [Workbook](../../../results/runs/gpt-oss-120b/full/prompt2/Review_prompt2-full-20261122_full_gptoss120-medium_Rubric_v2.0.xlsm) | 140 | 920 | migrated | Yes; none entered, original backed up | Exact source/package/input checks passed; inherited source blockers reported |
+| prompt2-full-20261122:full:qwen35-9b-on | [Workbook](../../../results/runs/qwen3.5-9b/full/prompt2/Review_prompt2-full-20261122_full_qwen35-9b-on_Rubric_v2.0.xlsm) | 140 | 920 | migrated | Yes; none entered, original backed up | Exact source/package/input checks passed; inherited source blockers reported |
+| qwen35-20261119-r2:full:qwen35-122b-on | [Workbook](../../../results/runs/qwen3.5-122b/full/Review_qwen35-20261119-r2_full_qwen35-122b-on_Rubric_v2.0.xlsm) | 140 | 920 | migrated | Yes; none entered, original backed up | Exact source/package/input checks passed; inherited source blockers reported |
+
+Manifests record the current and previous template hashes, migration timestamp, original workbook/manifest hashes, backup locations, source run identifiers, response/criterion counts, current workbook hash and unchanged sidecar hash. `template_migrations` preserves the chain. The initial migration to SHA62fd… was followed by migration to the owner’s latest SHAd3cbb… revision; [initial stage](migration.json), [current stage](migration_current.json), and both backup directories are retained.
+
+The ordinary generator still refuses a changed template hash. Modified unmanaged workbooks, review notes, criterion decisions, reviewer identities/progress and confirmed classifications are preserved and block migration. A matching criterion ID is not treated as permission to transfer a semantically changed review.
+
+Reproducible command (use fresh report/backup paths for any future different template):
+
+```bash
+python3 -m llm_experiments.review_workbook_migration \
+  --approved-template-sha256 d3cbb95773010836e8ee12b4e35c931744f3c6b580591682cd3567f3c896a340 \
+  --backup-directory results/reports/rubric_v2_sync/backups_current \
+  --report /tmp/rubric-v2-migration.NEW.json
+```
+
+Optional repeated `--experiment-id` arguments permit a configurable future subset. No subset/model selection was performed here.
+
+## D. Tests, preservation and native limitations
+
+- Complete suite: **225 tests passed** (`python3 -m unittest discover -s tests -q`); see [test log](test_results.txt).
+- Repeated migration: **all seven verified_existing**, without replacement; see [idempotency report](idempotency.json).
+- All 3,843 non-migrated baseline files remain unchanged, including historical raw results, datasets, legacy rubrics, solvers, candidate sidecars and the entire original audit report. The only task-controlled changes among baseline files are the seven workbooks and seven manifests. The owner’s intervening source-template update is explicitly recorded in [preservation verification](preservation_verification.json).
+- Workbook package copying preserves the current source’s VBA binary, drawings/buttons, styles, named ranges, relationships, visibility and all other untouched ZIP parts. Original formulas are retained; formula extensions are verified across all populated task rows. Criterion rows use the current source definitions and reviewer-specific dropdowns. Conditional formulas are checked at every populated criterion cell. No static explanation ratings were written.
+- Native Excel formula recalculation and VBA execution were **not** performed or claimed. The current source’s visible criterion sheet and inherited validation/color discrepancies are retained.
+
+Manual smoke test on a disposable migrated copy: open desktop Excel; enable automatic calculation; Calculate Now; confirm 140 tasks and 920 rows in each reviewer sheet. Optionally enable trusted macros and run `KriterienAktualisieren`; confirm it retains the same keys and does not fill G:K ratings. Check a disposable task with the eight documented status combinations, clearing the temporary ratings afterward. Check both RE/VC dropdowns and all confirmed-label rows. After independent review, restore F/O metadata by Task-ID and verify primary/strict CAEER against Python. Do not save temporary tests into the authoritative template.
+
+## E. Remaining prerequisites
+
+1. Correct/clarify the three remaining original source issues and explicitly assign motif-completeness/false-absence validity claims to a VC. Source changes need approval; this task did not rewrite them.
+2. Rebuild/re-audit the catalog and use a new exact approved template hash for any further migration. Preserve reviewed workbooks and reassess changed criteria independently.
+3. Perform desktop Excel recalculation/macro smoke testing.
+4. Select judge models and pin configurations only in a separate authorized step, then implement/verify execution and blinded workbook import. No live judge executor, LLM calls, model selection, calibration sampling, actual assessments or new scientific algorithms were added here.

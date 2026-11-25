@@ -31,6 +31,26 @@ Outcome categories are kept separate:
 
 Overall success is correct answers divided by **all selected tasks**, including failures and pending tasks. Accuracy among evaluable answers uses a different denominator and is not a substitute for overall success. Explanation quality remains unassessed automatically.
 
+## Explanation review: Rubric v2.0
+
+New review preparation explicitly uses the authoritative
+`docs/Review_Template_Rubric_v2_0_Macro.xlsm` and its reproducibly extracted
+`dataset_pipeline/rubrics.v2.0.json`. This is separate from the historical rubric
+version stored in the dataset and inference records; existing v1.x bindings and
+answer correctness are not relabelled. The standard inference runner still does
+not grade explanation prose. See [judge and workbook preparation](rubric_v2_judge_preparation.md)
+and the [v2.0 audit](../results/reports/rubric_v2_audit/README.md).
+
+Saved workbook formulas aggregate criterion decisions into `correct`,
+`mostly correct`, `mostly incorrect`, or `incorrect`; binary groups join the
+first two and the last two. Primary CAEER divides answer-correct cases with a
+negative explanation classification by answer-correct cases with any completed
+four-way explanation classification. Pending explanations are excluded, not
+assumed correct. Strict CAEER uses only `incorrect` in that numerator with the
+same denominator. These are prepared helpers, not newly measured results.
+Source-template ambiguities remain unresolved; no live LLM judgement or confirmed
+explanation evaluation is produced by preparation.
+
 ## Arrays, repeated samples and provenance
 
 A full Mercury condition can be split into fourteen ten-task blocks. The results builder checks task-ID uniqueness and matching settings/weights before grouping blocks. Missing blocks remain pending in the denominator. Source records remain in their individual run directories.

@@ -1,5 +1,10 @@
 # Difficulty v1.0, Rubric v1.1 and dataset schema v2
 
+This document describes the preserved v1.1 dataset contract. New explanation
+review preparation uses [Rubric v2.0](rubric_v2_judge_preparation.md), independently
+of historical inference metadata. Dataset-generation defaults remain v1.1; v2.0
+is explicitly selectable and is not an automatic migration of existing datasets.
+
 The enriched dataset adds deterministic difficulty metadata and a shared
 explanation rubric. These are transparent heuristic rules and evaluation
 definitions, **not empirically validated measures**. No explanation evaluator,

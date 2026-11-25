@@ -9,7 +9,10 @@ from pathlib import Path
 
 VERSION = "1.1"
 CATALOG_FILES = {"1.0": Path(__file__).with_name("rubrics.v1.json"),
-                 "1.1": Path(__file__).with_name("rubrics.v1.1.json")}
+                 "1.1": Path(__file__).with_name("rubrics.v1.1.json"),
+                 "2.0": Path(__file__).with_name("rubrics.v2.0.json")}
+# VERSION remains the historical dataset-generation default. New review and
+# judge workflows explicitly select 2.0; no old record is silently rebound.
 CATALOG_FILE = CATALOG_FILES[VERSION]
 EXPECTED_COUNTS = {"transkription": ("T", 3, 3), "hamming": ("H", 2, 3),
                    "translation": ("TR", 3, 4), "motivsuche": ("M", 3, 4),
@@ -32,6 +35,10 @@ def load_catalog(version=VERSION):
 def validate_catalog(catalog):
     version = catalog.get("version")
     catalog_file(version)
+    if version == "2.0":
+        from .rubric_v20 import validate_catalog as validate_v20
+        validate_v20(catalog)
+        return
     if set(catalog.get("catalogs", {})) != set(EXPECTED_COUNTS):
         raise ValueError("Rubric task catalog set is invalid.")
     # Immutable v1.0 remains an explicitly selectable legacy specification.
@@ -105,16 +112,32 @@ def new_assessment(record):
                   "review_status": "unassessed", "label": None, "successful_explanation": None,
                   "scientific_errors": [], "adjudication_notes": "",
                   "criterion_assessments": {}}
-    if version == "1.1":
+    if version in ("1.1", "2.0"):
         annotation.update(task_type=record["task_type"], material_uncertainty=False)
     for ident, applicable in expected["criteria_applicability"].items():
-        status = (None if applicable else "Not applicable") if version == "1.1" else ("unassessed" if applicable else "not_applicable")
+        status = (None if applicable else "Not applicable") if version in ("1.1", "2.0") else ("unassessed" if applicable else "not_applicable")
         annotation["criterion_assessments"][ident] = {"status": status, "evidence_spans": [], "notes": ""}
     return annotation
 
 
 def validate_assessment(assessment, record):
     """Validate v1.1 human annotation status/evidence contract, without scoring text."""
+    if record["rubric"]["version"] == "2.0":
+        from .rubric_v20 import validate_statuses
+        if assessment.get("rubric_version") != "2.0" or assessment.get("task_id") != record["id"] or assessment.get("task_type") != record["task_type"]:
+            raise ValueError("Assessment version/task identity mismatch.")
+        items = assessment["criterion_assessments"]
+        validate_statuses({ident: item["status"] for ident, item in items.items()}, record["task_type"], record["rubric"]["criteria_applicability"])
+        for item in items.values():
+            if not isinstance(item.get("evidence_spans"), list) or not isinstance(item.get("notes"), str):
+                raise ValueError("Criterion evidence and notes required.")
+            if item["status"] == "Incorrect" and not item["evidence_spans"] and not item["notes"].strip():
+                raise ValueError("Incorrect requires reviewer evidence or notes demonstrating the error.")
+        if assessment.get("scientific_errors"):
+            raise ValueError("v2.0 errors must be represented in criterion assessments, not a separate aggregation override.")
+        if assessment.get("label") not in (None, *load_catalog("2.0")["annotation_contract"]["final_labels"]):
+            raise ValueError("Invalid v2.0 explanation label.")
+        return
     if assessment.get("rubric_version") != VERSION or record["rubric"]["version"] != VERSION:
         raise ValueError("Assessment validation requires v1.1; legacy annotations must not be relabelled.")
     if assessment.get("task_id") != record["id"] or assessment.get("task_type") != record["task_type"]:
@@ -148,6 +171,14 @@ def validate_assessment(assessment, record):
 def overall_classification(assessment, record):
     """Aggregate explicit human decisions; never infer claims or correctness."""
     validate_assessment(assessment, record)
+    if record["rubric"]["version"] == "2.0":
+        from .rubric_v20 import aggregate
+        result = aggregate({ident: item["status"] for ident, item in assessment["criterion_assessments"].items()},
+                           record["task_type"], record["rubric"]["criteria_applicability"])
+        pending = result["requires_adjudication"]
+        return {"label": None if pending else result["label"], "binary_label": result["binary_label"],
+                "successful_explanation": None if pending else result["binary_label"] == "correct",
+                "requires_adjudication": pending, "review_status": "adjudication_required" if pending else "reviewed"}
     criteria = load_catalog()["catalogs"][record["task_type"]]["criteria"]
     items = assessment["criterion_assessments"]
     active = [c for c in criteria if record["rubric"]["criteria_applicability"][c["id"]]]

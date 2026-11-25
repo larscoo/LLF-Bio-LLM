@@ -1,0 +1,19 @@
+Native Excel recreation — initial test only
+
+Editing approach: byte-identical filesystem copy of the current authoritative template, then six native Microsoft Excel AppleScript value writes to A2:F141. No ZIP/XML authoring, row copying, macro execution, criterion initialization, formula extension, style or setting edits. Macros force-disabled and events disabled during opens; external links not updated. Original application settings restored. Excel version 16.115.2.
+
+| Run ID | Workbook path | Tasks | Unique task IDs | Native Excel verification | VBA preserved | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| mercury-20261115:mercury-20261115-full-qwen332b-true-s42 | /Users/luisaplasczymonka/Documents/Studium/HS26/04_NLP-Projekt/LLF-Bio-LLM/results/reports/native_review_recreation/test/Review_mercury-20261115_mercury-20261115-full-qwen332b-true-s42_Rubric_v2.0.xlsm | 140 | 140 | Native save/close/reopen succeeded; visual warning confirmation unavailable | All compound-file VBA streams identical; raw container bytes differ after Excel save | Awaiting owner confirmation; batch stopped |
+
+Data checks: exact input-cell match, including full text IDs, categories, difficulty, question wording/line breaks and public explanations; correctness copied from stored answer_correct only. Missing public explanations: 28. Missing correctness: 28. Exact affected IDs are in test_inputs.json and test_validation.json. Missing public content was not filled from reasoning.
+
+All other worksheet literal content, all formula definitions and noninput main-sheet values are preserved. Data validation, column definitions, drawings and protection compare unchanged. Excel reordered differential styles and rewrote conditional-format priority serialization; predicates and resolved formats are equivalent. VBA container bytes differ, but every contained stream, including all modules and cached project streams, is byte-identical. No claim of byte-identical package serialization is made.
+
+No active corrupted .xlsm files were present when recreation began. Their seven existing manifests were copied under previous_corrupted/. Historical workbook backups and migration reports remain in the previous synchronization report directories. No active run file was replaced; candidate sidecars and raw inputs were not changed.
+
+Manual gate: open the test workbook in Microsoft Excel, confirm there is no repair/recovery warning, check the macro button is present without running it, and confirm it closes/reopens normally. Computer Use was unavailable and System Events UI inspection was denied (-1743), so warning absence could not be independently verified. Per the request, the other six workbooks have not been generated.
+
+Template limitations deliberately preserved: formula definitions cover only the template’s existing task rows; no formulas or conditional-format ranges were extended to 140 rows. Reviewer criterion sheets still contain the original examples and will require manual KriterienAktualisieren later. No reviewer identities/statuses/ratings/consensus/model metadata were populated.
+
+Additional native limitation: Excel automatically changed 133 wrapped input-row heights when values were assigned (e.g. row 9 from 14.0 to 150.0). No row-height commands were issued. Strict row-height preservation is therefore NOT verified or met. Owner must confirm whether incidental auto-height behavior is acceptable before batch creation. Detailed changes: test_validation.json.

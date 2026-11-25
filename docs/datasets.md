@@ -12,6 +12,7 @@ Each dataset includes questions, structured task inputs, reference answers and a
 - [Task definitions and reference solvers](aufgabentypen_und_referenzsolver.md)
 - [Difficulty rules and rubric](difficulty_and_rubric.md)
 - [Rubric v1.1 migration and annotation guidelines](rubric_v1.1_migration.md)
+- [Rubric v2.0 explanation review and judge preparation](rubric_v2_judge_preparation.md) — explicit post-run review; original dataset versions stay unchanged
 - [Manual review workbooks](../Deliverables/reviews)
 
 To generate a **new** dataset, choose a new output directory:

@@ -12,6 +12,7 @@ A reproducible comparison of language models on **140 classical bioinformatics q
 | Run jobs, check progress or back up Mercury | [Mercury guide](docs/mercury.md) |
 | Understand task selection, token budgets and scoring | [Methodology](docs/methodology.md) |
 | Understand or generate datasets | [Datasets](docs/datasets.md) |
+| Prepare anonymous Rubric v2.0 reviews without model calls | [Judge preparation](docs/rubric_v2_judge_preparation.md) |
 | Inspect Fabian's four experiments | [Fabian's runs](results/archives/runs/fabian/README.md) |
 | Review what was moved or removed | [Cleanup report](docs/repository-cleanup.md) |
 
