@@ -1,5 +1,13 @@
 # Rubric v2.0: anonymous judge preparation
 
+For the final study, use [standalone scientific review infrastructure](standalone_judge_review.md),
+the unchanged authoritative Scientific Evaluation Prompt, and review schema 2.1.
+The workflow below is preserved as historical draft infrastructure. Its earlier
+prompt and completion-only contract are not the final study's review contract.
+Historical preparation artifacts are not relabelled. Later native master workbook
+recreation intentionally populated F/O; this older draft's blank-column policy
+does not describe the finalized masters.
+
 Latest synchronization: see the [follow-up report](../results/reports/rubric_v2_sync/README.md).
 The current template labels answer correctness and model identity as fields to
 enter only after review. Prepared copies therefore leave F/O blank and preserve

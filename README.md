@@ -13,6 +13,9 @@ A reproducible comparison of language models on **140 classical bioinformatics q
 | Understand task selection, token budgets and scoring | [Methodology](docs/methodology.md) |
 | Understand or generate datasets | [Datasets](docs/datasets.md) |
 | Prepare anonymous Rubric v2.0 reviews without model calls | [Judge preparation](docs/rubric_v2_judge_preparation.md) |
+| Distribute isolated final-study Codex reviews; validate, import and aggregate offline | [Standalone scientific review](docs/standalone_judge_review.md) |
+| Understand scientific response eligibility, exclusions and completion-conditioned metrics | [Response eligibility](docs/response_eligibility.md) |
+| Prepare or conduct the two isolated technical judge smoke sessions | [Smoke-test package index](results/reviews/rubric_v2_smoke_test_v1_0/README.md) |
 | Inspect Fabian's four experiments | [Fabian's runs](results/archives/runs/fabian/README.md) |
 | Review what was moved or removed | [Cleanup report](docs/repository-cleanup.md) |
 

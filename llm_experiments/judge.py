@@ -245,4 +245,11 @@ def main():
     print(json.dumps({'prepared_review_requests':len(jobs),'unavailable_explanations':len(unavailable),'inference_performed':False}))
 
 
+# Final standalone experiments use the authoritative Scientific Evaluation Prompt
+# and the extended portable contract. The preparation CLI above is retained as a
+# historical draft workflow, rather than silently changing old request artifacts.
+from .judge_review_runtime import output_schema as standalone_output_schema
+from .judge_review_runtime import validate_review as validate_standalone_output
+
+
 if __name__=='__main__':main()

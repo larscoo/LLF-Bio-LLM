@@ -48,8 +48,21 @@ negative explanation classification by answer-correct cases with any completed
 four-way explanation classification. Pending explanations are excluded, not
 assumed correct. Strict CAEER uses only `incorrect` in that numerator with the
 same denominator. These are prepared helpers, not newly measured results.
-Source-template ambiguities remain unresolved; no live LLM judgement or confirmed
-explanation evaluation is produced by preparation.
+The final standalone study uses the unchanged authoritative Scientific Evaluation
+Prompt and the owner's saved transcription criteria for both strand types and
+orientations. See [standalone scientific review](standalone_judge_review.md) for
+isolated packages, null/unresolved assessments, trusted import, deterministic
+aggregation and nested human validation sampling. The master workbooks remain
+unchanged; their metadata synchronization is owned by the researchers. Inherited template dropdown and
+colour-rule findings remain documented; no live LLM judgment or confirmed
+explanation evaluation is produced by preparation. Under the finalized
+[response eligibility policy](response_eligibility.md), responses without an
+evaluable final answer, established correctness or nonempty public explanation
+are excluded from scientific reviews and quality metrics. Complete responses with
+incorrect final answers remain eligible. Scientific Answer Accuracy uses eligible
+responses; Response Completion Rate uses eligible / attempted. Historical
+benchmark metrics remain unchanged. Exclusions are distinct from unresolved
+criterion assessments and receive no rubric status or explanation classification.
 
 ## Arrays, repeated samples and provenance
 

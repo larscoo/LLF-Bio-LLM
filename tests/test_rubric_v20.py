@@ -71,7 +71,7 @@ class RubricV20Tests(unittest.TestCase):
         with self.assertRaises(ValueError): v2.validate_statuses(unrated, 'hamming', complete=True)
 
     def test_template_specific_applicability_is_preserved(self):
-        self.assertFalse(v2.applicability('transkription', {})['VC-T2'])
+        self.assertTrue(v2.applicability('transkription', {})['VC-T2'])
         self.assertTrue(v2.applicability('transkription', {'complement_required': True})['VC-T2'])
         self.assertTrue(v2.applicability('translation', {'has_stop': True})['VC-TR4'])
         self.assertTrue(v2.applicability('translation', {})['VC-TR4'])
@@ -141,7 +141,9 @@ class RubricV20Tests(unittest.TestCase):
         # These defects are actually still present, notwithstanding the request's
         # expectation that all previous findings had been resolved manually.
         issues = {c['id'] for c in self.catalog['ambiguities']}
-        self.assertEqual(issues, {'CAEER_LEGACY_TEXT','FULL_RUN_DROPDOWNS','LEGACY_CONDITIONAL_FORMATTING','MOTIF_COMPLETENESS_COVERAGE'})
+        self.assertEqual(issues, {'FULL_RUN_DROPDOWNS','LEGACY_CONDITIONAL_FORMATTING'})
+        self.assertEqual(checks['CAEER_LEGACY_TEXT']['status'], 'resolved')
+        self.assertEqual(checks['MOTIF_COMPLETENESS_COVERAGE']['status'], 'resolved')
         rem1 = next(c for c in self.catalog['catalogs']['motivsuche']['criteria'] if c['id']=='RE-M1')
         self.assertEqual(rem1['description'], 'The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.')
         self.assertNotIn('validity and completeness',rem1['description'])

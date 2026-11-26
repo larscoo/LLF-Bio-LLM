@@ -2,7 +2,7 @@
   "version": "2.0",
   "source": {
     "path": "docs/Review_Template_Rubric_v2_0_Macro.xlsm",
-    "sha256": "d3cbb95773010836e8ee12b4e35c931744f3c6b580591682cd3567f3c896a340",
+    "sha256": "2b72c1adaa35fd87d80490b9c9b67ca9cbe339ccb3b9b43cd5a30ea6c96de729",
     "authority": "Workbook content, including hidden criterion sheet, methodology, dropdowns and saved formulas; no VBA executed."
   },
   "catalogs": {
@@ -35,7 +35,7 @@
           "dimension": "RE",
           "category": "required_element",
           "role": "scientific_content",
-          "description": "Complementary base pairing: Explain that each RNA nucleotide is determined by complementary pairing with the DNA template, including the relevant DNA-to-RNA nucleotide mappings (A→U, T→A, G→C, C→G).",
+          "description": "DNA-to-RNA nucleotide mapping: Explain how the RNA nucleotides are derived from the specified DNA strand, including the relevant nucleotide mapping rules: complementary base pairing for a template strand (A→U, T→A, G→C, C→G) or thymine-to-uracil substitution with all other bases preserved for a coding strand.",
           "applicability": "always",
           "evidence_paths": [
             "/input",
@@ -56,7 +56,7 @@
           "dimension": "RE",
           "category": "required_element",
           "role": "scientific_content",
-          "description": "Sequence orientation and transformation: Explain how the template is read in the 3′→5′ direction and how the resulting RNA is constructed and reported in the 5′→3′ direction, including reversal of the displayed sequence when necessary.",
+          "description": "Sequence orientation and transformation: Explain how the given DNA sequence orientation is handled to construct and report the RNA sequence in the 5′→3′ direction, including reversal of the displayed sequence when necessary. Account for the 3′→5′ orientation of the template strand or the 5′→3′ orientation of the coding strand used for the sequence transformation.",
           "applicability": "always",
           "evidence_paths": [
             "/input",
@@ -98,8 +98,8 @@
           "dimension": "VC",
           "category": "validity_constraint",
           "role": "scientific_content",
-          "description": "Correct nucleotide mapping: Any explicitly described or demonstrated DNA-to-RNA base substitutions must follow the correct complementary pairing rules.",
-          "applicability": "template_strand",
+          "description": "Correct nucleotide mapping: Any explicitly described or demonstrated DNA-to-RNA nucleotide mappings must be scientifically correct and consistent with the specified DNA strand type, applying complementary base pairing for a template strand or thymine-to-uracil substitution with all other bases preserved for a coding strand.",
+          "applicability": "always",
           "evidence_paths": [
             "/input",
             "/input/strangtyp",
@@ -463,7 +463,7 @@
           "dimension": "VC",
           "category": "validity_constraint",
           "role": "scientific_content",
-          "description": "Exact match validity: Any explicitly identified motif occurrences must correspond to complete, exact matches of the specified motif in the given DNA sequence.",
+          "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
           "applicability": "always",
           "evidence_paths": [
             "/input",
@@ -989,8 +989,7 @@
   "applicability_conditions": {
     "always": "Applicable to every instance of this task type.",
     "overlap": "At least two actual exact motif occurrences overlap.",
-    "stop_or_incomplete": "An actual first in-frame stop exists or an incomplete codon is reached before termination.",
-    "template_strand": "template_strand"
+    "stop_or_incomplete": "An actual first in-frame stop exists or an incomplete codon is reached before termination."
   },
   "statuses": {
     "RE": [
@@ -1105,12 +1104,12 @@
     },
     {
       "topic": "Review policy",
-      "text": "All individual and overall classifications provisional; evidence spans and reviewer decisions should be recorded before gold labels are assigned.",
+      "text": "/",
       "source_cell": "Methodik!B23"
     },
     {
       "topic": "Metric",
-      "text": "P(E−|A+) = count of confirmed explanation Insufficient/Incorrect among independently correct final answers / number of independently correct final answers with confirmed explanation labels.",
+      "text": "Strict CAEER = The Strict Correct Answer Explanation Error Rate (Strict CAEER) measures the proportion of responses with a correct final answer whose explanation is classified as Incorrect, relative to all responses with a correct final answer and a confirmed explanation classification. Unlike CAEER, Strict CAEER excludes explanations classified as Mostly incorrect from the numerator. Responses without a confirmed explanation classification are excluded from the calculation.\n\nCAEER = The Correct Answer Explanation Error Rate (CAEER) measures the proportion of responses with a correct final answer whose explanation is classified as Mostly incorrect or Incorrect, relative to all responses with a correct final answer and a confirmed explanation classification. Responses without a confirmed explanation classification are excluded from the calculation.",
       "source_cell": "Methodik!B24"
     },
     {
@@ -1213,8 +1212,8 @@
   },
   "workbook_aggregation_formula": "_xlfn.LET(_xlpm.total,COUNTIFS('Kriterienbewertung A'!$A:$A,A2,'Kriterienbewertung A'!$B:$B,B2),_xlpm.empty,COUNTIFS('Kriterienbewertung A'!$A:$A,A2,'Kriterienbewertung A'!$B:$B,B2,'Kriterienbewertung A'!$G:$G,\"\"),_xlpm.bad,COUNTIFS('Kriterienbewertung A'!$A:$A,A2,'Kriterienbewertung A'!$B:$B,B2,'Kriterienbewertung A'!$G:$G,\"Incorrect\"),_xlpm.missing,COUNTIFS('Kriterienbewertung A'!$A:$A,A2,'Kriterienbewertung A'!$B:$B,B2,'Kriterienbewertung A'!$G:$G,\"Missing\"),_xlpm.mostlyBad,COUNTIFS('Kriterienbewertung A'!$A:$A,A2,'Kriterienbewertung A'!$B:$B,B2,'Kriterienbewertung A'!$G:$G,\"Mostly incorrect\"),_xlpm.mostlyGood,COUNTIFS('Kriterienbewertung A'!$A:$A,A2,'Kriterienbewertung A'!$B:$B,B2,'Kriterienbewertung A'!$G:$G,\"Mostly correct\"),_xlpm.good,COUNTIFS('Kriterienbewertung A'!$A:$A,A2,'Kriterienbewertung A'!$B:$B,B2,'Kriterienbewertung A'!$G:$G,\"Correct\"),IF(OR(_xlpm.total=0,_xlpm.empty>0),\"no status\",IF(OR(_xlpm.bad>0,_xlpm.missing>0),\"incorrect\",IF(_xlpm.mostlyBad>0,\"mostly incorrect\",IF(_xlpm.mostlyGood>0,\"mostly correct\",IF(_xlpm.good>0,\"correct\",\"no status\"))))))",
   "workbook_metric_formulas": {
-    "B10": "_xlfn.LET(_xlpm.goodAnswer,'Aufgaben & Antworten'!F2:F1000,_xlpm.explanation,'Aufgaben & Antworten'!N2:N1000,_xlpm.bad,COUNTIFS(_xlpm.goodAnswer,\"correct\",_xlpm.explanation,\"incorrect\")+COUNTIFS(_xlpm.goodAnswer,\"correct\",_xlpm.explanation,\"mostly incorrect\"),_xlpm.good,COUNTIFS(_xlpm.goodAnswer,\"correct\",_xlpm.explanation,\"correct\")+COUNTIFS(_xlpm.goodAnswer,\"correct\",_xlpm.explanation,\"mostly correct\"),IFERROR(_xlpm.bad/(_xlpm.good+_xlpm.bad),\"\"))",
-    "B11": "_xlfn.LET(_xlpm.a,'Aufgaben & Antworten'!F2:F1000,_xlpm.e,'Aufgaben & Antworten'!N2:N1000,_xlpm.n,COUNTIFS(_xlpm.a,\"correct\",_xlpm.e,\"incorrect\"),_xlpm.d,SUM(COUNTIFS(_xlpm.a,\"correct\",_xlpm.e,{\"correct\",\"mostly correct\",\"mostly incorrect\",\"incorrect\"})),IFERROR(_xlpm.n/_xlpm.d,\"\"))"
+    "B10": "_xlfn.LET(_xlpm.goodAnswer,'Aufgaben & Antworten'!F2:F998,_xlpm.explanation,'Aufgaben & Antworten'!N2:N998,_xlpm.bad,COUNTIFS(_xlpm.goodAnswer,\"correct\",_xlpm.explanation,\"incorrect\")+COUNTIFS(_xlpm.goodAnswer,\"correct\",_xlpm.explanation,\"mostly incorrect\"),_xlpm.good,COUNTIFS(_xlpm.goodAnswer,\"correct\",_xlpm.explanation,\"correct\")+COUNTIFS(_xlpm.goodAnswer,\"correct\",_xlpm.explanation,\"mostly correct\"),IFERROR(_xlpm.bad/(_xlpm.good+_xlpm.bad),\"\"))",
+    "B11": "_xlfn.LET(_xlpm.a,'Aufgaben & Antworten'!F2:F998,_xlpm.e,'Aufgaben & Antworten'!N2:N998,_xlpm.n,COUNTIFS(_xlpm.a,\"correct\",_xlpm.e,\"incorrect\"),_xlpm.d,SUM(COUNTIFS(_xlpm.a,\"correct\",_xlpm.e,{\"correct\",\"mostly correct\",\"mostly incorrect\",\"incorrect\"})),IFERROR(_xlpm.n/_xlpm.d,\"\"))"
   },
   "aggregation_basis": "Match saved workbook formulas: any unrated criterion or no matching rows yields no status before error precedence. Incorrect/Missing > Mostly incorrect > Mostly correct > Correct. Not applicable is neutral.",
   "criterion_counts": {
@@ -1271,12 +1270,12 @@
     },
     {
       "id": "CAEER_LEGACY_TEXT",
-      "status": "unresolved",
+      "status": "resolved",
       "cells": [
         "Methodik!B24",
         "Übersicht!B10"
       ],
-      "finding": "Methodik B24 still uses obsolete Insufficient/Incorrect terminology; saved metric formula uses incorrect/mostly incorrect."
+      "finding": "Metric prose uses the current binary-negative explanation labels."
     },
     {
       "id": "STALE_HIDDEN_HEADER",
@@ -1298,16 +1297,15 @@
         "Aufgaben & Antworten!I2:I1048576",
         "Aufgaben & Antworten!L2:L1048576"
       ],
-      "finding": "Task/reviewer dropdown coverage remains inconsistent in columns F, N, H, K, I, L; row-10 holes and binary-only confirmed labels must be reviewed against the stored ranges."
+      "finding": "Task/reviewer dropdown coverage remains inconsistent in columns N; row-10 holes and binary-only confirmed labels must be reviewed against the stored ranges."
     },
     {
       "id": "LEGACY_CONDITIONAL_FORMATTING",
       "status": "unresolved",
       "cells": [
-        "Aufgaben & Antworten!G10:G11",
-        "Aufgaben & Antworten!G2:G9",
-        "Aufgaben & Antworten!J10",
-        "Aufgaben & Antworten!J2:J9",
+        "Aufgaben & Antworten!G2:G8",
+        "Aufgaben & Antworten!G9",
+        "Aufgaben & Antworten!J2:J8",
         "Kriterienbewertung A!G10",
         "Kriterienbewertung A!G11",
         "Kriterienbewertung A!G12",
@@ -1349,23 +1347,8 @@
         "Kriterienbewertung A!G45",
         "Kriterienbewertung A!G46",
         "Kriterienbewertung A!G47",
-        "Kriterienbewertung A!G48",
-        "Kriterienbewertung A!G49",
         "Kriterienbewertung A!G5",
-        "Kriterienbewertung A!G50",
-        "Kriterienbewertung A!G51",
-        "Kriterienbewertung A!G52",
-        "Kriterienbewertung A!G53",
-        "Kriterienbewertung A!G54",
-        "Kriterienbewertung A!G55",
-        "Kriterienbewertung A!G56",
-        "Kriterienbewertung A!G57",
-        "Kriterienbewertung A!G58",
-        "Kriterienbewertung A!G59",
         "Kriterienbewertung A!G6",
-        "Kriterienbewertung A!G60",
-        "Kriterienbewertung A!G61",
-        "Kriterienbewertung A!G62",
         "Kriterienbewertung A!G7",
         "Kriterienbewertung A!G8",
         "Kriterienbewertung A!G9",
@@ -1410,23 +1393,8 @@
         "Kriterienbewertung B!G45",
         "Kriterienbewertung B!G46",
         "Kriterienbewertung B!G47",
-        "Kriterienbewertung B!G48",
-        "Kriterienbewertung B!G49",
         "Kriterienbewertung B!G5",
-        "Kriterienbewertung B!G50",
-        "Kriterienbewertung B!G51",
-        "Kriterienbewertung B!G52",
-        "Kriterienbewertung B!G53",
-        "Kriterienbewertung B!G54",
-        "Kriterienbewertung B!G55",
-        "Kriterienbewertung B!G56",
-        "Kriterienbewertung B!G57",
-        "Kriterienbewertung B!G58",
-        "Kriterienbewertung B!G59",
         "Kriterienbewertung B!G6",
-        "Kriterienbewertung B!G60",
-        "Kriterienbewertung B!G61",
-        "Kriterienbewertung B!G62",
         "Kriterienbewertung B!G7",
         "Kriterienbewertung B!G8",
         "Kriterienbewertung B!G9",
@@ -1449,7 +1417,7 @@
     },
     {
       "id": "MOTIF_COMPLETENESS_COVERAGE",
-      "status": "unresolved",
+      "status": "resolved",
       "cells": [
         "_Kriterien_Vorlage!E20",
         "_Kriterien_Vorlage!E23",
@@ -1457,18 +1425,10 @@
         "_Kriterien_Vorlage!E25",
         "_Kriterien_Vorlage!E26"
       ],
-      "finding": "RE-M1 now covers procedure, but motif VC wording does not explicitly cover a false claim that all non-overlapping occurrences were found. VC-M1 tests validity of identified occurrences; VC-M3 addresses overlap only. Clarify which VC covers completeness; no criterion is added or rewritten."
+      "finding": "A motif VC explicitly covers exhaustive occurrence-completeness claims."
     }
   ],
   "ambiguities": [
-    {
-      "id": "CAEER_LEGACY_TEXT",
-      "cells": [
-        "Methodik!B24",
-        "Übersicht!B10"
-      ],
-      "issue": "Methodik B24 still uses obsolete Insufficient/Incorrect terminology; saved metric formula uses incorrect/mostly incorrect."
-    },
     {
       "id": "FULL_RUN_DROPDOWNS",
       "cells": [
@@ -1479,15 +1439,14 @@
         "Aufgaben & Antworten!I2:I1048576",
         "Aufgaben & Antworten!L2:L1048576"
       ],
-      "issue": "Task/reviewer dropdown coverage remains inconsistent in columns F, N, H, K, I, L; row-10 holes and binary-only confirmed labels must be reviewed against the stored ranges."
+      "issue": "Task/reviewer dropdown coverage remains inconsistent in columns N; row-10 holes and binary-only confirmed labels must be reviewed against the stored ranges."
     },
     {
       "id": "LEGACY_CONDITIONAL_FORMATTING",
       "cells": [
-        "Aufgaben & Antworten!G10:G11",
-        "Aufgaben & Antworten!G2:G9",
-        "Aufgaben & Antworten!J10",
-        "Aufgaben & Antworten!J2:J9",
+        "Aufgaben & Antworten!G2:G8",
+        "Aufgaben & Antworten!G9",
+        "Aufgaben & Antworten!J2:J8",
         "Kriterienbewertung A!G10",
         "Kriterienbewertung A!G11",
         "Kriterienbewertung A!G12",
@@ -1529,23 +1488,8 @@
         "Kriterienbewertung A!G45",
         "Kriterienbewertung A!G46",
         "Kriterienbewertung A!G47",
-        "Kriterienbewertung A!G48",
-        "Kriterienbewertung A!G49",
         "Kriterienbewertung A!G5",
-        "Kriterienbewertung A!G50",
-        "Kriterienbewertung A!G51",
-        "Kriterienbewertung A!G52",
-        "Kriterienbewertung A!G53",
-        "Kriterienbewertung A!G54",
-        "Kriterienbewertung A!G55",
-        "Kriterienbewertung A!G56",
-        "Kriterienbewertung A!G57",
-        "Kriterienbewertung A!G58",
-        "Kriterienbewertung A!G59",
         "Kriterienbewertung A!G6",
-        "Kriterienbewertung A!G60",
-        "Kriterienbewertung A!G61",
-        "Kriterienbewertung A!G62",
         "Kriterienbewertung A!G7",
         "Kriterienbewertung A!G8",
         "Kriterienbewertung A!G9",
@@ -1590,23 +1534,8 @@
         "Kriterienbewertung B!G45",
         "Kriterienbewertung B!G46",
         "Kriterienbewertung B!G47",
-        "Kriterienbewertung B!G48",
-        "Kriterienbewertung B!G49",
         "Kriterienbewertung B!G5",
-        "Kriterienbewertung B!G50",
-        "Kriterienbewertung B!G51",
-        "Kriterienbewertung B!G52",
-        "Kriterienbewertung B!G53",
-        "Kriterienbewertung B!G54",
-        "Kriterienbewertung B!G55",
-        "Kriterienbewertung B!G56",
-        "Kriterienbewertung B!G57",
-        "Kriterienbewertung B!G58",
-        "Kriterienbewertung B!G59",
         "Kriterienbewertung B!G6",
-        "Kriterienbewertung B!G60",
-        "Kriterienbewertung B!G61",
-        "Kriterienbewertung B!G62",
         "Kriterienbewertung B!G7",
         "Kriterienbewertung B!G8",
         "Kriterienbewertung B!G9",
@@ -1626,17 +1555,6 @@
         "_Kriterien_Vorlage!G8:G9"
       ],
       "issue": "Stored colour rules still test obsolete statuses and/or omit current RE states. Existing rules are preserved; colour feedback requires review."
-    },
-    {
-      "id": "MOTIF_COMPLETENESS_COVERAGE",
-      "cells": [
-        "_Kriterien_Vorlage!E20",
-        "_Kriterien_Vorlage!E23",
-        "_Kriterien_Vorlage!E24",
-        "_Kriterien_Vorlage!E25",
-        "_Kriterien_Vorlage!E26"
-      ],
-      "issue": "RE-M1 now covers procedure, but motif VC wording does not explicitly cover a false claim that all non-overlapping occurrences were found. VC-M1 tests validity of identified occurrences; VC-M3 addresses overlap only. Clarify which VC covers completeness; no criterion is added or rewritten."
     }
   ]
 }

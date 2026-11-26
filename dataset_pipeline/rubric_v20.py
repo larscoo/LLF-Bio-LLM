@@ -24,7 +24,7 @@ def workbook_source(path=TEMPLATE):
     """Read all sheet cells/validations without evaluating formulas or VBA."""
     with zipfile.ZipFile(path) as archive:
         shared = ["".join(t.text or "" for t in item.findall(".//{*}t"))
-                  for item in ET.fromstring(archive.read("xl/sharedStrings.xml"))]
+                  for item in ET.fromstring(archive.read("xl/sharedStrings.xml"))] if "xl/sharedStrings.xml" in archive.namelist() else []
         rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))}
         result = {}
         for sheet in ET.fromstring(archive.read("xl/workbook.xml")).find("{*}sheets"):

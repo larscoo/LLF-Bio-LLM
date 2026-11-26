@@ -1,0 +1,122 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "motivsuche-4d18b041598645ff",
+  "task_type": "motivsuche",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-M1",
+      "dimension": "RE",
+      "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Mostly correct",
+      "justification": "The explanation names the full motif and target strand, gives the starting index, and illustrates a hit by giving the full motif-length string at each claimed position. It leaves the comparison against successive candidate windows implicit.",
+      "evidence_quote": "Starting from position 1, the motif is found at positions 5 (ATTG), 10 (ATTG), and 14 (ATTG) in the sequence.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M2",
+      "dimension": "RE",
+      "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation supplies the specific four-base window it associates with each claimed start. This is position-specific evidence that a reviewer can check directly against the given strand.",
+      "evidence_quote": "positions 5 (ATTG), 10 (ATTG), and 14 (ATTG)",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M3",
+      "dimension": "RE",
+      "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": null,
+      "status": "Not applicable",
+      "justification": "The forward strand contains exactly one occurrence, so the task has no overlapping pair of exact occurrences.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M1",
+      "dimension": "VC",
+      "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Incorrect",
+      "justification": "Comparing all 25 forward-strand windows with ATTG gives a single exact match at position 4. The windows at positions 5, 10, and 14 are TTGT, AATC, and TAAT, respectively. None equals ATTG.",
+      "evidence_quote": "the motif is found at positions 5 (ATTG), 10 (ATTG), and 14 (ATTG)",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M2",
+      "dimension": "VC",
+      "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Incorrect",
+      "justification": "The explanation explicitly uses 1-based numbering, but the sequence window ATTG spans bases 4–7. None of the three annotated start positions locates that window in the supplied strand.",
+      "evidence_quote": "positions 5 (ATTG), 10 (ATTG), and 14 (ATTG) in the sequence. These positions are 1-based",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M3",
+      "dimension": "VC",
+      "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": "not_task_applicable",
+      "status": "Not applicable",
+      "justification": "The verified set of exact occurrence starts is [4]. With a single match there are no overlapping occurrences to handle.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M4",
+      "dimension": "VC",
+      "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The search is explicitly applied to the exact sequence as supplied in its displayed orientation, which is the requested strand.",
+      "evidence_quote": "The motif 'ATTG' is searched for in the DNA sequence 'TTTATTGTTAATCTAATTTTTTGCATGG'.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Enumerate the forward-strand windows, check exact matches and positions, and establish overlap applicability.",
+      "input": "motivsuche-4d18b041598645ff",
+      "result": "reference_verified=true. There are 25 windows of length 4. Position 4 is the only exact match. Positions 5, 10, and 14 give TTGT, AATC, and TAAT. overlapping_occurrences=false."
+    }
+  ]
+}
