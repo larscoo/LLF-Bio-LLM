@@ -1,0 +1,92 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "hamming-0139d9cf8dba4102",
+  "task_type": "hamming",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-H1",
+      "dimension": "RE",
+      "description": "Comparison method: Explain that the Hamming distance is determined by comparing nucleotides at corresponding positions in two equal-length sequences and counting the mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation describes comparing corresponding positions and deriving the Hamming distance from how many differ. The stated identity of the inputs also establishes that they have the same length.",
+      "evidence_quote": "The Hamming distance is calculated by comparing each corresponding position in the two sequences. Since both sequences are identical, there are no differing positions, resulting in a Hamming distance of 0.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-H2",
+      "dimension": "RE",
+      "description": "Task-specific mismatch assessment: Explain how the comparison applies to the given sequences, providing sufficient information to verify the mismatch count, such as mismatch positions, an explicit comparison, or an equivalent verifiable justification.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation identifies exact sequence identity as the reason the mismatch set is empty. For these inputs, sequence identity is a directly verifiable justification covering all positions.",
+      "evidence_quote": "Since both sequences are identical, there are no differing positions",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H1",
+      "dimension": "VC",
+      "description": "Position-wise comparison: Any explicitly described or demonstrated comparisons must use corresponding nucleotide positions without introducing sequence shifts, insertions, or deletions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The stated comparison pairs each position with the same position in the other input. Both inputs contain 33 nucleotides, so this comparison covers them without shifts or gaps.",
+      "evidence_quote": "comparing each corresponding position in the two sequences",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H2",
+      "dimension": "VC",
+      "description": "Mismatch identification: Any explicitly identified mismatches or matches must agree with the given sequences; matching nucleotides must not be counted as mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The two original strings agree at every one of the 33 positions. The verifier returns an empty mismatch list, confirming the stated sequence identity.",
+      "evidence_quote": "Since both sequences are identical, there are no differing positions",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H3",
+      "dimension": "VC",
+      "description": "Mismatch counting: Any explicitly demonstrated mismatch count or calculation must be arithmetically correct and consistent with the identified positions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The explanation derives zero by counting the empty set of differing positions. The verifier independently confirms zero mismatches.",
+      "evidence_quote": "there are no differing positions, resulting in a Hamming distance of 0.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Compare nucleotides at corresponding positions and verify the mismatch count and positions against the frozen reference.",
+      "input": "hamming-0139d9cf8dba4102",
+      "result": "reference_verified=true. Both sequences have length 33. Mismatch positions=[], mismatch count=0."
+    }
+  ]
+}

@@ -16,6 +16,7 @@ A reproducible comparison of language models on **140 classical bioinformatics q
 | Distribute isolated final-study Codex reviews; validate, import and aggregate offline | [Standalone scientific review](docs/standalone_judge_review.md) |
 | Understand scientific response eligibility, exclusions and completion-conditioned metrics | [Response eligibility](docs/response_eligibility.md) |
 | Prepare or conduct the two isolated technical judge smoke sessions | [Smoke-test package index](results/reviews/rubric_v2_smoke_test_v1_0/README.md) |
+| Inspect completed smoke-test acceptance and current judge assignments | [Technical acceptance](docs/judge_smoke_acceptance.md) |
 | Inspect Fabian's four experiments | [Fabian's runs](results/archives/runs/fabian/README.md) |
 | Review what was moved or removed | [Cleanup report](docs/repository-cleanup.md) |
 

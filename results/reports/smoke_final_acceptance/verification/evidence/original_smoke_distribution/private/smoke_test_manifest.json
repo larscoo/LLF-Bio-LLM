@@ -1,0 +1,90 @@
+{
+  "smoke_distribution_version": "1.0",
+  "purpose": "technical_smoke_test",
+  "experiment_manifest": "experiment_manifest.json",
+  "experiment_manifest_sha256": "528f60d4367f19d2b44c32a7282cc26b5fab58c28a9615630fefde8232396110",
+  "task_selection": "task_selection.json",
+  "task_selection_sha256": "92b6e67eaa4df9c9850fe07bb693da1ff2352a56e20bd5c32be6261632c637e9",
+  "scientific_prompt_sha256": "f10a4520425048e7de84d8998316a50bfc47805fa1aee8c92d838e0cba5898d3",
+  "initial_prompt_sha256": "b7094d59d46e9579fbfca8d5420f07e3235ad6cce0dc26f672290f7d6b5db544",
+  "intended_judge_configurations": [
+    {
+      "judge_slot": "judge_a",
+      "model": "GPT-6.2 Astra",
+      "reasoning_effort": "High",
+      "execution_environment": "Codex",
+      "deterministic_verification_permitted": true,
+      "external_llm_access_permitted": false,
+      "external_web_access_permitted": false,
+      "isolated_session_required": true
+    },
+    {
+      "judge_slot": "judge_b",
+      "model": "GPT-6.2 Sol",
+      "reasoning_effort": "High",
+      "execution_environment": "Codex",
+      "deterministic_verification_permitted": true,
+      "external_llm_access_permitted": false,
+      "external_web_access_permitted": false,
+      "isolated_session_required": true
+    }
+  ],
+  "actual_execution_metadata": "Separate per-judge templates; unknown/unverified until configured manually",
+  "packages": [
+    {
+      "path": "judge_a/smoke_test",
+      "package_id": "judge_a_smoke_test",
+      "manifest_sha256": "b1cecfbd36a4531a2286e06c8c72eee3788e5cf4d6b47503ff123fdd62311806",
+      "content_sha256": "f41ef5cdb21595f1327bd592edeedfd203ac181821cce83870abbc66d1e05471"
+    },
+    {
+      "path": "judge_b/smoke_test",
+      "package_id": "judge_b_smoke_test",
+      "manifest_sha256": "d2b5ef9e05297cd4b6c3c69d000f92229dcb313d77393ce2d542c27eb72f8913",
+      "content_sha256": "f41ef5cdb21595f1327bd592edeedfd203ac181821cce83870abbc66d1e05471"
+    }
+  ],
+  "overlap": {
+    "response_identity": "original run ID + full task ID; source is not a final-model full run",
+    "main_response_overlap": [],
+    "main_task_id_overlap": [
+      "alignment-5ff45ef7446eb52e",
+      "hamming-0139d9cf8dba4102",
+      "motivsuche-4d18b041598645ff",
+      "phylo_distanz-19cda1e476ea53b3",
+      "phylo_verwandtschaft-2bfa4e9d2956b541",
+      "transkription-187c0c81777b3340",
+      "translation-5230dd454e323691"
+    ],
+    "main_eligible_task_id_overlap_by_candidate": {
+      "candidate_01": [
+        "alignment-5ff45ef7446eb52e",
+        "hamming-0139d9cf8dba4102",
+        "motivsuche-4d18b041598645ff",
+        "phylo_distanz-19cda1e476ea53b3",
+        "phylo_verwandtschaft-2bfa4e9d2956b541",
+        "transkription-187c0c81777b3340",
+        "translation-5230dd454e323691"
+      ],
+      "candidate_02": [
+        "alignment-5ff45ef7446eb52e",
+        "hamming-0139d9cf8dba4102",
+        "motivsuche-4d18b041598645ff",
+        "phylo_distanz-19cda1e476ea53b3",
+        "phylo_verwandtschaft-2bfa4e9d2956b541",
+        "transkription-187c0c81777b3340"
+      ],
+      "candidate_03": [
+        "hamming-0139d9cf8dba4102",
+        "phylo_verwandtschaft-2bfa4e9d2956b541",
+        "translation-5230dd454e323691"
+      ]
+    },
+    "human_validation_task_id_overlap": {
+      "10_percent": [],
+      "15_percent": []
+    },
+    "limitation": "All seven task questions have appeared in historical development. They share task IDs with main questions but are different generating-model/run responses. No main population or sample is changed."
+  },
+  "contributes_to_main_scientific_metrics": false
+}

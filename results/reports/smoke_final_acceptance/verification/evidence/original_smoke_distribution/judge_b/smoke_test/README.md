@@ -1,0 +1,3 @@
+# Technical smoke-test package
+
+Read initial_prompt.txt, judge_prompt.txt, methodology.md, review_instructions.md, rubric.v2.0.json, output_schema.json and package_manifest.json. This package contains seven assigned responses in a fixed order, batch size 3. Process only one batch (3, then 3, then 1) per researcher request and pause after persistence. The initial prompt is unchanged; operational session control requires this pause. Do not access anything outside this package or use the web, external LLMs or evaluation systems. Actual access restrictions and model settings are configured privately by the researcher. No scientific reviews are prefilled. Scientific disagreement, negative ratings and unresolved criteria are not technical failures.

@@ -15,6 +15,7 @@ from llm_experiments import judge_smoke as smoke
 from llm_experiments import judge_review_runtime as runtime
 from llm_experiments import judge_import as importer
 from llm_experiments import judge_standalone as builder
+from llm_experiments.judge_smoke_acceptance import project_package
 from tests.test_judge_standalone import synthetic_review
 
 ROOT = smoke.ROOT
@@ -29,7 +30,10 @@ def replace_json(path, value):
 def synthetic_smoke_distribution(destination):
     """Temporary synthetic explanations and IDs; real candidate text never rated."""
     destination = Path(destination)
-    shutil.copytree(DISTRIBUTION, destination)
+    destination.mkdir()
+    shutil.copytree(DISTRIBUTION / "private", destination / "private")
+    for slot in ("judge_a", "judge_b"):
+        project_package(DISTRIBUTION / slot / "smoke_test", destination / slot / "smoke_test")
     experiment = runtime.read_json(destination / "private/experiment_manifest.json")
     package_meta = []
     for slot in ("judge_a", "judge_b"):
@@ -46,6 +50,7 @@ def synthetic_smoke_distribution(destination):
         # Spreadsheet is not used in these synthetic review-processing tests;
         # remove genuine text so no original public explanation is in the fixture.
         (p / "review_inputs/smoke_test.xlsx").unlink()
+        (p / "review_inputs/smoke_test.xlsx.inspect.ndjson").unlink(missing_ok=True)
         pm = runtime.read_json(p / "package_manifest.json")
         pm["task_order"] = [r["task_id"] for r in candidates]
         pm["files_sha256"] = {str(f.relative_to(p)): runtime.digest(f) for f in p.rglob("*")
@@ -87,9 +92,16 @@ class SmokePackageTests(unittest.TestCase):
         if not (DISTRIBUTION / "private/experiment_manifest.json").exists():
             raise unittest.SkipTest("Generate smoke packages first")
         cls.manifest = runtime.read_json(DISTRIBUTION / "private/experiment_manifest.json")
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cls.issued = Path(cls.temp.name)
+        # Package-preparation tests use an empty issued-file view, not actual
+        # returned scientific outputs. Original returns are never modified.
+        for slot in ("judge_a", "judge_b"):
+            project_package(DISTRIBUTION / slot / "smoke_test", cls.issued / slot / "smoke_test")
 
     def test_two_packages_seven_types_identical_data_tools_and_frozen_prompts(self):
-        a = DISTRIBUTION / "judge_a/smoke_test"; b = DISTRIBUTION / "judge_b/smoke_test"
+        a = self.issued / "judge_a/smoke_test"; b = self.issued / "judge_b/smoke_test"
         ma, ca, refs, catalog = runtime.package_data(a); mb, cb, _, _ = runtime.package_data(b)
         self.assertEqual(ma["files_sha256"], mb["files_sha256"]); self.assertEqual(ca, cb)
         self.assertEqual(len(ca), 7); self.assertEqual(len(refs), 7)
@@ -109,7 +121,7 @@ class SmokePackageTests(unittest.TestCase):
         config = runtime.read_json(smoke.CONFIG)
         _, main = importer.experiment_data(MAIN)
         selected = smoke.select_historical(config, MAIN, main)
-        package = DISTRIBUTION / "judge_a/smoke_test"
+        package = self.issued / "judge_a/smoke_test"
         _, candidates, refs, _ = runtime.package_data(package)
         self.assertEqual(list(candidates.values()), selected["inputs"])
         self.assertTrue(all(r["evaluation_eligible"] for r in selected["eligibility"]))
@@ -130,7 +142,7 @@ class SmokePackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for slot in ("judge_a", "judge_b"):
                 package = Path(tmp) / slot
-                shutil.copytree(DISTRIBUTION / slot / "smoke_test", package)
+                shutil.copytree(self.issued / slot / "smoke_test", package)
                 for command in ("verify-package", "next-batch", "completion"):
                     result = subprocess.run([sys.executable, "-I", str(package / "tools/validate_reviews.py"), command],
                         cwd=tmp, capture_output=True, text=True, check=True)

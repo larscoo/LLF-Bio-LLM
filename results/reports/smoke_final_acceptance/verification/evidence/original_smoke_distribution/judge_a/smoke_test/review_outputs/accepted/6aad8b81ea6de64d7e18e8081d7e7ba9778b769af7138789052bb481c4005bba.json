@@ -1,0 +1,107 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "transkription-187c0c81777b3340",
+  "task_type": "transkription",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-T1",
+      "dimension": "RE",
+      "description": "Strand type and orientation: Explain how the specified DNA strand type and its given orientation determine the transcription procedure.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Mostly correct",
+      "justification": "The explanation identifies the given strand as the template and links template reading direction to RNA synthesis direction. It leaves the relationship between the given left-to-right 5′→3′ display and the stated template reading direction implicit.",
+      "evidence_quote": "The DNA template is read 3' to 5', so the RNA is synthesized 5' to 3'.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-T2",
+      "dimension": "RE",
+      "description": "DNA-to-RNA nucleotide mapping: Explain how the RNA nucleotides are derived from the specified DNA strand, including the relevant nucleotide mapping rules: complementary base pairing for a template strand (A→U, T→A, G→C, C→G) or thymine-to-uracil substitution with all other bases preserved for a coding strand.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Mostly incorrect",
+      "justification": "The explanation invokes complementary pairing and states one specific substitution. It does not specify the other template base mappings or show enough of the nucleotide conversion to make the mapping procedure reproducible.",
+      "evidence_quote": "by replacing thymine (T) with uracil (U), while maintaining the complementary base pairing",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-T3",
+      "dimension": "RE",
+      "description": "Sequence orientation and transformation: Explain how the given DNA sequence orientation is handled to construct and report the RNA sequence in the 5′→3′ direction, including reversal of the displayed sequence when necessary. Account for the 3′→5′ orientation of the template strand or the 5′→3′ orientation of the coding strand used for the sequence transformation.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Mostly incorrect",
+      "justification": "The explanation gives the template and RNA synthesis directions and their antiparallel relationship. It omits the task-specific reversal of the displayed DNA or an equivalent instruction to start at the right-hand end.",
+      "evidence_quote": "The DNA template is read 3' to 5', so the RNA is synthesized 5' to 3'. The resulting RNA sequence is complementary and antiparallel to the DNA template.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-T1",
+      "dimension": "VC",
+      "description": "Correct strand interpretation: Any statements about the coding/template strand and its reading direction must be scientifically correct and consistent with the given input orientation.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The input explicitly identifies a template strand. Its 3′ end is at the right of the display, so the stated 3′→5′ template reading direction is scientifically consistent with the input.",
+      "evidence_quote": "The DNA template is read 3' to 5'",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-T2",
+      "dimension": "VC",
+      "description": "Correct nucleotide mapping: Any explicitly described or demonstrated DNA-to-RNA nucleotide mappings must be scientifically correct and consistent with the specified DNA strand type, applying complementary base pairing for a template strand or thymine-to-uracil substitution with all other bases preserved for a coding strand.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Incorrect",
+      "justification": "Template T pairs with RNA A. The verified mapping gives RNA A at position 4 for template T at input position 32. RNA U pairs with template A, so the claimed T-to-U substitution violates template complementarity.",
+      "evidence_quote": "by replacing thymine (T) with uracil (U)",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-T3",
+      "dimension": "VC",
+      "description": "Correct sequence orientation: Any explicitly described or demonstrated reversal, strand orientation or transcription direction must be consistent with the input strand and the required RNA orientation.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Reading the template 3′→5′ yields RNA 5′→3′ antiparallel to the DNA. The verifier confirms these orientations, using input position 35 as the first template position.",
+      "evidence_quote": "The DNA template is read 3' to 5', so the RNA is synthesized 5' to 3'. The resulting RNA sequence is complementary and antiparallel to the DNA template.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the template reading order and DNA-to-RNA complement and compare against the frozen reference.",
+      "input": "transkription-187c0c81777b3340",
+      "result": "reference_verified=true. The 35-base input is reversed for 3′→5′ reading, starting at position 35. Template T at input position 32 maps to RNA A at 5′→3′ RNA position 4."
+    }
+  ]
+}
