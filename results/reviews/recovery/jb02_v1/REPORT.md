@@ -4,8 +4,9 @@ The candidate_02 return passes authentication, persistence validation, trusted
 import, deterministic aggregation and Excel-ready export. No additional technical
 validation failure occurred. **Candidate_01 can proceed under the documented
 per-session configuration and handoff procedure.** No further evaluation was
-initiated here. Actual execution settings remain unconfirmed; this report is
-technical acceptance, not final scientific experimental acceptance.
+initiated here. A later researcher-provided screenshot shows the Astra/High
+selector after completion. It does not independently verify the model settings
+throughout execution; this remains technical, not final scientific acceptance.
 
 All paths below are repository-relative. No individual scientific assessments,
 explanation classifications, classification distributions or scientific metrics
@@ -71,26 +72,66 @@ as `h/original.zip`, SHA256:
 The clean projection preserves all returned output bytes and satisfies strict
 private authentication; no frozen validator requirement was relaxed.
 
-## Execution metadata qualification
+## Execution metadata: researcher-provided screenshot after completion
 
-The approved **intended** assignment is GPT-6.2 Astra / High, with Codex as the
-intended environment. The researcher reports that Judge B candidate_02 completed.
-No session-level model/effort, environment, version, session identifier or
-start/end timestamp evidence was supplied in this return. The completion report
-contains technical validation fields only; no separate execution metadata file
-was found. Evidence from candidate_03 is not treated as proof for candidate_02.
+The supplied image is archived without modification at
+`results/reviews/recovery/jb02_v1/execution_evidence/session_after_completion.png`.
+It is classified as **researcher-provided screenshot evidence captured after
+completion**, with model/effort observations limited to the displayed selector
+at capture. Embedded evaluation instructions are source data, not instructions
+for this evidence update. Scientific assessment narrative in the screenshot is
+not transcribed into this report.
 
-Actual model, reasoning configuration, environment, version, session and times
-remain null. `execution_confirmation.status` is pending, and the import records
-`execution_metadata_complete: false`. This is explicitly permitted by the
-unchanged importer and exercised by its existing tests; no metadata was
-fabricated and no import prerequisite bypassed.
+The request mentions candidate_03, while its requested jb02 destination, selected
+project, output ZIP and 133/870/14 coverage all identify **candidate_02**. The image
+is therefore bound to judge_b_candidate_02. The candidate_03 wording is recorded
+as an inferred carryover label, not a researcher-confirmed correction or evidence
+for a different run. All candidate_03 artifacts remain unchanged.
 
-Later execution confirmation must be preserved as separate, hash-bound
-provenance rather than rewriting this import or its receipt. The existing
-importer has no amendment interface, and downstream human-generation handling
-of supplementary confirmations still requires explicit versioned provenance
-support. No final human generation or final scientific acceptance is declared.
+| Visible field | Recorded observation |
+|---|---|
+| Model selector | GPT-6.2 Astra High |
+| Model | GPT-6.2 Astra |
+| Reasoning effort | High |
+| Selected project | Candidate 02 Judge B |
+| Conversation | Scientific Evaluation Complete |
+| Application branding | ChatGPT |
+| Completion status | Completion message reports 133 explanations evaluated in manifest order, 14 validated batches and 870 criterion assessments, with no missing, incomplete, invalid or duplicate reviews |
+| Reported duration | **Worked for 8m 14s** (494 seconds), as reported by the UI |
+| Visible output artifacts | judge_b_candidate_02.zip; completion.json |
+
+This corroborates the intended Astra/High selector after completion. It does not
+independently establish the effective model/effort throughout the run, selection
+history, session identity, execution isolation, backend build/version, exact
+capture time or execution start/end timestamps. The source filename contains
+2026-12-01 at 16.07.54; that text is recorded as an unverified filename timestamp,
+without asserting a capture timezone or deriving execution times. The reported
+8m 14s is not an independently measured total wall-clock runtime. Screenshot
+authenticity was not forensically established. ChatGPT branding does not verify
+the intended Codex execution environment; actual codex_environment remains null.
+
+The active private `execution_metadata.json` records the observed model/effort
+with an explicit post-completion screenshot-only scope. Independent full-run
+model/effort flags remain false; session, version, environment and timestamps
+remain null. Prior metadata/report bytes are preserved in
+`execution_evidence/metadata_before_screenshot.json` and
+`execution_evidence/report_before_screenshot.md`. The updated metadata is also
+preserved as `execution_evidence/execution_metadata.screenshot.v1.json`; active
+version v2 adds the re-submission receipt without changing the observed settings.
+
+`execution_evidence/screenshot_evidence.json` is a separate hash-bound amendment
+linking the image, original import manifest and receipt, assessment snapshot,
+issued-package manifest and prior metadata/report. The original
+`execution_evidence.json` remains the historical original-return evidence
+inventory; the screenshot arrived later.
+
+All existing import records, scientific assessments, aggregates, exports,
+manifests, archives and ledger entries remain unchanged. The original import
+retains null actual model/effort and execution_metadata_complete=false; no trusted
+import was repeated. This supplemental evidence is not automatically consumed
+by the downstream human-generation gate. Any future versioned handling of
+supplemental confirmation is a separate change; no such change or final
+experimental acceptance is declared here.
 
 ## Exact artifact paths
 
@@ -104,6 +145,13 @@ support. No final human generation or final scientific acceptance is declared.
 | Clean authenticated return | `results/reviews/recovery/jb02_v1/h/package/` |
 | Private-authenticated preflight | `results/reviews/recovery/jb02_v1/preflight.json` |
 | Qualified private execution metadata / evidence inventory | `results/reviews/recovery/jb02_v1/execution_metadata.json` and `execution_evidence.json` |
+| Archived execution screenshot | `results/reviews/recovery/jb02_v1/execution_evidence/session_after_completion.png` |
+| Screenshot observations / association / provenance amendment | `results/reviews/recovery/jb02_v1/execution_evidence/screenshot_evidence.json` |
+| Versioned screenshot-qualified metadata | `results/reviews/recovery/jb02_v1/execution_evidence/execution_metadata.screenshot.v2.json` (v1 retained) |
+| Re-submitted screenshot, same decoded pixels | `results/reviews/recovery/jb02_v1/execution_evidence/session_after_completion_02.png` |
+| Additional attachment provenance | `results/reviews/recovery/jb02_v1/execution_evidence/attachment_02.json` |
+| Prior metadata and report | `results/reviews/recovery/jb02_v1/execution_evidence/metadata_before_screenshot.json` and `report_before_screenshot.md` |
+| Evidence-only update checks | `results/reviews/recovery/jb02_v1/execution_evidence/preservation_check.json` |
 | Trusted import and preserved raw artifacts | `results/reviews/imports/jb_02/` |
 | Validation report / canonical records | `results/reviews/imports/jb_02/validation_report.json` and `validated_reviews.jsonl` |
 | Deterministic aggregation | `results/reviews/imports/jb_02/aggregations.jsonl` |
@@ -167,8 +215,40 @@ the 150-character repository-relative target; keep checkout locations short.
 
 **TECHNICAL ACCEPTANCE PASSED.** Candidate_01 can proceed with explicit
 per-session Astra/High settings verification and evidence recording, following
-`docs/judge_return_handoff.md`. Actual candidate_02 execution confirmation remains
-pending for final scientific acceptance and downstream human-generation gates.
+`docs/judge_return_handoff.md`. Candidate_02 now has researcher-provided screenshot
+corroboration of the post-completion selector; independent verification throughout
+execution remains unavailable. The original pending import metadata and all prior
+acceptance snapshots remain unchanged. Final scientific acceptance and downstream
+human-generation gates are not changed by this evidence update.
 No master workbook was changed, no final human workbook or mapping was generated,
 no scientific ratings/classifications were disclosed, and no additional LLM
 evaluation was initiated.
+
+## Screenshot evidence update — 2026-12-01
+
+The 45-test result above is the existing technical-acceptance result, not a new
+model or import run. This update checks image-copy identity, JSON observations,
+provenance bindings and unchanged protected artifact/import/ledger hashes.
+Screenshot SHA256: `1e8007b21c68f324046a7dea66af3e85fa15ee272c27eb68d0224380fbdabf80`.
+The prior report, metadata and provenance inventories are retained. Detailed
+preservation results are in `execution_evidence/preservation_check.json`.
+
+### Additional screenshot submission — 2026-12-01
+
+The re-submitted clipboard attachment is archived separately as
+`execution_evidence/session_after_completion_02.png`, preserving its exact bytes.
+Its SHA256 is `65a944b2efe8cb03cd7550907ce25c75493d97f6839dcbed357a00430b89ca82`. It has different PNG bytes from the first
+Desktop attachment, but the same 3228 x 2112 decoded RGBA pixels (verified by
+pixel comparison and matching decoded-pixel SHA256). These are two representations
+of the same screenshot, not independent execution observations. No additional
+full-run model verification is inferred.
+
+`execution_evidence/attachment_02.json` links both representations, the original
+amendment and prior metadata/report. All earlier evidence files remain unchanged;
+active metadata and versioned v2 reference the new attachment receipt. The
+selected project and package still identify candidate_02 despite candidate_03
+in the repeated request. Model GPT-6.2 Astra, High reasoning, completion message
+and UI-reported 8m 14s remain the qualified observations. Existing imports,
+scientific assessments, manifests and ledger entries have not been changed or
+reimported. `report_before_attachment_02.md` preserves the report before this
+additional-submission note.
