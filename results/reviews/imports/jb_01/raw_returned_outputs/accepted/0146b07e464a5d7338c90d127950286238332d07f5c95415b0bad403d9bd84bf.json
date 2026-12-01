@@ -1,0 +1,92 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "hamming-1021b15e70d8db5d",
+  "task_type": "hamming",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-H1",
+      "dimension": "RE",
+      "description": "Comparison method: Explain that the Hamming distance is determined by comparing nucleotides at corresponding positions in two equal-length sequences and counting the mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation compares corresponding sites in the aligned sequences and defines distance as the count of differences.",
+      "evidence_quote": "By comparing each aligned position, we find no mismatches, so the Hamming distance—the count of differing positions—is 0.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-H2",
+      "dimension": "RE",
+      "description": "Task-specific mismatch assessment: Explain how the comparison applies to the given sequences, providing sufficient information to verify the mismatch count, such as mismatch positions, an explicit comparison, or an equivalent verifiable justification.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Character-for-character identity specifies the comparison outcome at every site, which suffices to verify an empty mismatch set.",
+      "evidence_quote": "The two provided DNA strings are identical at every nucleotide position. By comparing each aligned position, we find no mismatches, so the Hamming distance—the count of differing positions—is 0.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H1",
+      "dimension": "VC",
+      "description": "Position-wise comparison: Any explicitly described or demonstrated comparisons must use corresponding nucleotide positions without introducing sequence shifts, insertions, or deletions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The comparison keeps both sequences in their supplied order and pairs the same index in each.",
+      "evidence_quote": "By comparing each aligned position, we find no mismatches, so the Hamming distance—the count of differing positions—is 0.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H2",
+      "dimension": "VC",
+      "description": "Mismatch identification: Any explicitly identified mismatches or matches must agree with the given sequences; matching nucleotides must not be counted as mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The two input strings are identical across their full lengths, confirming the claim of matching sites.",
+      "evidence_quote": "The two provided DNA strings are identical at every nucleotide position.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H3",
+      "dimension": "VC",
+      "description": "Mismatch counting: Any explicitly demonstrated mismatch count or calculation must be arithmetically correct and consistent with the identified positions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "An empty mismatch set contributes zero to the sum of site differences.",
+      "evidence_quote": "By comparing each aligned position, we find no mismatches, so the Hamming distance—the count of differing positions—is 0.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recomputed the task evidence and applicability features and compared them with the frozen reference.",
+      "input": "{\"dna_1\":\"ACTACTGAGTGAGAGGGGGGCTGTGAGT\",\"dna_2\":\"ACTACTGAGTGAGAGGGGGGCTGTGAGT\"}",
+      "result": "Reference verified. {\"distanz\":0}"
+    }
+  ]
+}

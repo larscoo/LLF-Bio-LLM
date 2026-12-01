@@ -1,0 +1,107 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "phylo_verwandtschaft-525c9430780befff",
+  "task_type": "phylo_verwandtschaft",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-PV1",
+      "dimension": "RE",
+      "description": "Common ancestor identification: Explain how the most recent common ancestors (MRCAs) of the focal taxon with each comparison taxon are identified in the given rooted tree, providing sufficient task-specific information to verify their positions in the topology.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The named clades locate where the lineages of T5 and each of T10 and T9 first join.",
+      "evidence_quote": "In the rooted Newick tree (((T10,T5),(T14,T18)),(T2,T9)); the focal taxon T5 is sister to T10 within the subclade (T10,T5). Their most recent common ancestor (MRCA) is the node directly above T5 and T10. The MRCA of T5 and T9 is the root node, which is one level higher (more distant).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV2",
+      "dimension": "RE",
+      "description": "Topological comparison: Explain how the relative positions of the two MRCAs determine which comparison taxon is more closely related to the focal taxon, or why both are equally related when the MRCAs coincide.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation compares the two ancestral nodes by their nesting and explains the significance of the more recent node.",
+      "evidence_quote": "The MRCA of T5 and T9 is the root node, which is one level higher (more distant). Because the MRCA with T10 is deeper (closer) than the MRCA with T9, T5 is more closely related to T10 than to T9.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV3",
+      "dimension": "RE",
+      "description": "Task-specific relationship justification: Explain how the identified MRCA relationships support the stated relatedness conclusion, using explicit topological evidence from the given tree or an equivalent verifiable justification. Merely reporting the relationship is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation uses the named pairwise ancestors in this tree to support the conclusion that T10 shares more recent ancestry with T5.",
+      "evidence_quote": "Their most recent common ancestor (MRCA) is the node directly above T5 and T10. The MRCA of T5 and T9 is the root node, which is one level higher (more distant). Because the MRCA with T10 is deeper (closer) than the MRCA with T9, T5 is more closely related to T10 than to T9.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV1",
+      "dimension": "VC",
+      "description": "Correct MRCA identification: Any explicitly identified or described common ancestors must be consistent with the rooted tree topology, and the relevant MRCAs must be correctly distinguished from more ancestral nodes.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Incorrect",
+      "justification": "The two MRCAs are named correctly, but their stated separation is wrong. The four-taxon clade containing T14 and T18 lies between the T5/T10 parent and the root, so the root is two edges higher.",
+      "evidence_quote": "The MRCA of T5 and T9 is the root node, which is one level higher (more distant).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV2",
+      "dimension": "VC",
+      "description": "Correct relatedness principle: Any explicitly described or applied relatedness comparison must be based on the relative positions of the MRCAs in the rooted topology, not on branch lengths, visual proximity, or simple edge counts.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The comparison uses ancestry along the focal lineage, which orders the nested MRCAs in this rooted tree.",
+      "evidence_quote": "Because the MRCA with T10 is deeper (closer) than the MRCA with T9, T5 is more closely related to T10 than to T9.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV3",
+      "dimension": "VC",
+      "description": "Correct topological inference: Any explicitly demonstrated inference about phylogenetic relatedness must logically follow from the identified ancestor relationships and the given rooted tree topology. This includes correctly recognizing equal relatedness when the focal taxon shares the same most recent common ancestor with both comparison taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The MRCA shared with T10 is a descendant of the other pair’s MRCA, supporting the stated closer relationship.",
+      "evidence_quote": "Because the MRCA with T10 is deeper (closer) than the MRCA with T9, T5 is more closely related to T10 than to T9.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recomputed the task evidence and applicability features and compared them with the frozen reference.",
+      "input": "{\"a\":\"T5\",\"b\":\"T10\",\"c\":\"T9\",\"newick\":\"(((T10,T5),(T14,T18)),(T2,T9));\"}",
+      "result": "Reference verified. {\"naeher_mit\":\"T10\"}"
+    }
+  ]
+}

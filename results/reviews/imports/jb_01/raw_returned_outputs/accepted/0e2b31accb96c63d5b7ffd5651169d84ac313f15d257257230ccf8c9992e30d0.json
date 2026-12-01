@@ -1,0 +1,107 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "phylo_distanz-d7221d3aa6f80fb1",
+  "task_type": "phylo_distanz",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-PD1",
+      "dimension": "RE",
+      "description": "Connecting path identification: Explain how the unique path connecting the two specified taxa is identified in the given phylogenetic tree, providing sufficient task-specific information to make the selected path verifiable.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation traces the route between T17 and T19 through their shared ancestor and identifies the successive branches.",
+      "evidence_quote": "The path from T17 to the root goes through its parent node Z (edge length 4), then to node B1 (edge length 6), and from B1 to the root (edge length 9). From the root we travel down the opposite clade to reach T19: root to clade A (edge length 11), then from A to the internal node that groups T19 and T9 (edge length 9), and finally from that node to T19 (edge length 4).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PD2",
+      "dimension": "RE",
+      "description": "Branch-length distance principle: Explain that the phylogenetic distance is calculated by summing the lengths of all branches along the connecting path between the two taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It derives the taxon-to-taxon distance by adding the lengths on the connecting route.",
+      "evidence_quote": "Adding all edge lengths on this connecting path: 4 + 6 + 9 + 11 + 9 + 4 = 43.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PD3",
+      "dimension": "RE",
+      "description": "Task-specific distance calculation: Explain how the distance is calculated from the branch lengths along the identified path, providing an explicit sum, the relevant branch lengths, or an equivalent verifiable calculation. Merely reporting the final distance is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The lengths for the selected branches and their sum are explicit, so the calculation can be reproduced.",
+      "evidence_quote": "Adding all edge lengths on this connecting path: 4 + 6 + 9 + 11 + 9 + 4 = 43.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PD1",
+      "dimension": "VC",
+      "description": "Correct path selection: Any explicitly identified or described connecting path must follow the actual tree topology, include all necessary edges, and exclude branches outside the unique path between the queried taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Tracing T17 and T19 to their common ancestor in the Newick tree gives exactly the stated edges.",
+      "evidence_quote": "The path from T17 to the root goes through its parent node Z (edge length 4), then to node B1 (edge length 6), and from B1 to the root (edge length 9). From the root we travel down the opposite clade to reach T19: root to clade A (edge length 11), then from A to the internal node that groups T19 and T9 (edge length 9), and finally from that node to T19 (edge length 4).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PD2",
+      "dimension": "VC",
+      "description": "Correct branch-length calculation: Any explicitly identified branch lengths, intermediate sums, or calculations must be consistent with the given tree and arithmetically correct.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The branch labels on the verified path sum to 43, agreeing with the summands and arithmetic shown.",
+      "evidence_quote": "Adding all edge lengths on this connecting path: 4 + 6 + 9 + 11 + 9 + 4 = 43.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PD3",
+      "dimension": "VC",
+      "description": "Correct distance interpretation: Any explicit interpretation of the calculated distance must respect the meaning and units of the provided branch lengths and must not equate branch-length distance with evolutionary time without additional assumptions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "absent",
+      "status": "Not applicable",
+      "justification": "The explanation reports the numerical addition and its precision without a separate interpretation of the resulting distance.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recomputed the task evidence and applicability features and compared them with the frozen reference.",
+      "input": "{\"newick\":\"(((T19:4,T9:10):9,T1:2):11,((T17:4,(T4:8,T7:6):12):6,T11:7):9);\",\"taxon_1\":\"T17\",\"taxon_2\":\"T19\"}",
+      "result": "Reference verified. {\"distanz\":43}"
+    }
+  ]
+}
