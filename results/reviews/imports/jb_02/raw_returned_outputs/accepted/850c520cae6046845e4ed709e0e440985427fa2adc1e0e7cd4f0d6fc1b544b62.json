@@ -1,0 +1,107 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "phylo_verwandtschaft-493d62cae74a2090",
+  "task_type": "phylo_verwandtschaft",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-PV1",
+      "dimension": "RE",
+      "description": "Common ancestor identification: Explain how the most recent common ancestors (MRCAs) of the focal taxon with each comparison taxon are identified in the given rooted tree, providing sufficient task-specific information to verify their positions in the topology.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation locates both pairwise common ancestors using the clade structure around T9, T12 and T19.",
+      "evidence_quote": "In the rooted tree (((T19,T12),T9),(T2,T17)), T19 and T12 form a sister clade, meaning they share a most recent common ancestor (MRCA) exclusive to them. T9 is the sister taxon to this (T19, T12) clade. Consequently, the MRCA of T9 and T12 is the same node as the MRCA of T9 and T19.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV2",
+      "dimension": "RE",
+      "description": "Topological comparison: Explain how the relative positions of the two MRCAs determine which comparison taxon is more closely related to the focal taxon, or why both are equally related when the MRCAs coincide.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It explains how coincidence of the two ancestors determines relatedness.",
+      "evidence_quote": "Consequently, the MRCA of T9 and T12 is the same node as the MRCA of T9 and T19. Since the evolutionary distance to the common ancestor is identical for both pairs, T9 is equally related to T12 and T19.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV3",
+      "dimension": "RE",
+      "description": "Task-specific relationship justification: Explain how the identified MRCA relationships support the stated relatedness conclusion, using explicit topological evidence from the given tree or an equivalent verifiable justification. Merely reporting the relationship is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It links the observed grouping to equal relatedness of the two comparison taxa.",
+      "evidence_quote": "In the rooted tree (((T19,T12),T9),(T2,T17)), T19 and T12 form a sister clade, meaning they share a most recent common ancestor (MRCA) exclusive to them. T9 is the sister taxon to this (T19, T12) clade. Consequently, the MRCA of T9 and T12 is the same node as the MRCA of T9 and T19. Since the evolutionary distance to the common ancestor is identical for both pairs, T9 is equally related to T12 and T19.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV1",
+      "dimension": "VC",
+      "description": "Correct MRCA identification: Any explicitly identified or described common ancestors must be consistent with the rooted tree topology, and the relevant MRCAs must be correctly distinguished from more ancestral nodes.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The smallest clade containing T9 and T12 has leaves T12, T19, T9. The same clade is the smallest one containing T9 and T19.",
+      "evidence_quote": "In the rooted tree (((T19,T12),T9),(T2,T17)), T19 and T12 form a sister clade, meaning they share a most recent common ancestor (MRCA) exclusive to them. T9 is the sister taxon to this (T19, T12) clade. Consequently, the MRCA of T9 and T12 is the same node as the MRCA of T9 and T19.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV2",
+      "dimension": "VC",
+      "description": "Correct relatedness principle: Any explicitly described or applied relatedness comparison must be based on the relative positions of the MRCAs in the rooted topology, not on branch lengths, visual proximity, or simple edge counts.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Incorrect",
+      "justification": "Sharing one MRCA establishes equal relatedness. The final justification instead invokes equality of evolutionary distances as a criterion, which is not a relatedness principle for this unweighted rooted tree.",
+      "evidence_quote": "Since the evolutionary distance to the common ancestor is identical for both pairs, T9 is equally related to T12 and T19.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV3",
+      "dimension": "VC",
+      "description": "Correct topological inference: Any explicitly demonstrated inference about phylogenetic relatedness must logically follow from the identified ancestor relationships and the given rooted tree topology. This includes correctly recognizing equal relatedness when the focal taxon shares the same most recent common ancestor with both comparison taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Incorrect",
+      "justification": "The common-node argument supports the conclusion, but the additional inference from equal evolutionary distances is unsupported. The input provides no branch lengths for the two pairs.",
+      "evidence_quote": "Since the evolutionary distance to the common ancestor is identical for both pairs, T9 is equally related to T12 and T19.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and compare it with the frozen reference.",
+      "input": "phylo_verwandtschaft-493d62cae74a2090",
+      "result": "Reference verified. {\"naeher_mit\":null}"
+    }
+  ]
+}

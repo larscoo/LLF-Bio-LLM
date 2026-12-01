@@ -1,0 +1,107 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "phylo_verwandtschaft-fb428e3da2e0c0d9",
+  "task_type": "phylo_verwandtschaft",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-PV1",
+      "dimension": "RE",
+      "description": "Common ancestor identification: Explain how the most recent common ancestors (MRCAs) of the focal taxon with each comparison taxon are identified in the given rooted tree, providing sufficient task-specific information to verify their positions in the topology.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation locates both pairwise common ancestors using the clade structure around T8, T14 and T17.",
+      "evidence_quote": "In the given rooted Newick tree ((T14,T9),((T2,(T8,T11)),(T7,(T13,T17)))), the root splits into two primary clades: one containing T14 and T9, and the other containing T2, T8, T11, T7, T13, and T17. T8 and T17 are both located within the second primary clade, whereas T14 is in the first. The Most Recent Common Ancestor (MRCA) of T8 and T17 is the internal node defining that second primary clade. The MRCA of T8 and T14 is the root of the entire tree.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV2",
+      "dimension": "RE",
+      "description": "Topological comparison: Explain how the relative positions of the two MRCAs determine which comparison taxon is more closely related to the focal taxon, or why both are equally related when the MRCAs coincide.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It explains how nesting one ancestor below the other determines relatedness.",
+      "evidence_quote": "Since the MRCA of T8 and T17 is more recent (a descendant of the root) than the MRCA of T8 and T14, T8 is phylogenetically more closely related to T17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV3",
+      "dimension": "RE",
+      "description": "Task-specific relationship justification: Explain how the identified MRCA relationships support the stated relatedness conclusion, using explicit topological evidence from the given tree or an equivalent verifiable justification. Merely reporting the relationship is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It links the observed grouping to the closer relationship with T17.",
+      "evidence_quote": "T8 and T17 are both located within the second primary clade, whereas T14 is in the first. The Most Recent Common Ancestor (MRCA) of T8 and T17 is the internal node defining that second primary clade. The MRCA of T8 and T14 is the root of the entire tree. Since the MRCA of T8 and T17 is more recent (a descendant of the root) than the MRCA of T8 and T14, T8 is phylogenetically more closely related to T17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV1",
+      "dimension": "VC",
+      "description": "Correct MRCA identification: Any explicitly identified or described common ancestors must be consistent with the rooted tree topology, and the relevant MRCAs must be correctly distinguished from more ancestral nodes.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The smallest clade containing T8 and T14 has leaves T11, T13, T14, T17, T2, T7, T8, T9. For T8 and T17 the corresponding leaves are T11, T13, T17, T2, T7, T8.",
+      "evidence_quote": "The Most Recent Common Ancestor (MRCA) of T8 and T17 is the internal node defining that second primary clade. The MRCA of T8 and T14 is the root of the entire tree.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV2",
+      "dimension": "VC",
+      "description": "Correct relatedness principle: Any explicitly described or applied relatedness comparison must be based on the relative positions of the MRCAs in the rooted topology, not on branch lengths, visual proximity, or simple edge counts.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The comparison uses the ancestor–descendant order of the two branching nodes, a valid criterion on a rooted topology.",
+      "evidence_quote": "Since the MRCA of T8 and T17 is more recent (a descendant of the root) than the MRCA of T8 and T14, T8 is phylogenetically more closely related to T17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV3",
+      "dimension": "VC",
+      "description": "Correct topological inference: Any explicitly demonstrated inference about phylogenetic relatedness must logically follow from the identified ancestor relationships and the given rooted tree topology. This includes correctly recognizing equal relatedness when the focal taxon shares the same most recent common ancestor with both comparison taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The tree gives a strictly more recent shared node for T8 with T17, which supports the stated relationship.",
+      "evidence_quote": "The Most Recent Common Ancestor (MRCA) of T8 and T17 is the internal node defining that second primary clade. The MRCA of T8 and T14 is the root of the entire tree. Since the MRCA of T8 and T17 is more recent (a descendant of the root) than the MRCA of T8 and T14, T8 is phylogenetically more closely related to T17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and compare it with the frozen reference.",
+      "input": "phylo_verwandtschaft-fb428e3da2e0c0d9",
+      "result": "Reference verified. {\"naeher_mit\":\"T17\"}"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "motivsuche-384484611e95ee09",
+  "task_type": "motivsuche",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-M1",
+      "dimension": "RE",
+      "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The search compares the full TTATA pattern with same-length substrings of the supplied strand.",
+      "evidence_quote": "The DNA sequence 'TGGTCTTATAACTTATACCAGA' is scanned for the motif 'TTATA' using 1-based indexing. The first occurrence starts at position 6 (bases 6-10: TTATA). The second occurrence starts at position 13 (bases 13-17: TTATA).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M2",
+      "dimension": "RE",
+      "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation links TTATA to identifiable input windows that can be checked directly.",
+      "evidence_quote": "The first occurrence starts at position 6 (bases 6-10: TTATA). The second occurrence starts at position 13 (bases 13-17: TTATA).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M3",
+      "dimension": "RE",
+      "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": null,
+      "status": "Not applicable",
+      "justification": "There is no pair of overlapping exact matches in this input.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M1",
+      "dimension": "VC",
+      "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Scanning every 5-base window for TTATA gives the 1-based starts 6, 13, consistent with the occurrence claim.",
+      "evidence_quote": "The first occurrence starts at position 6 (bases 6-10: TTATA). The second occurrence starts at position 13 (bases 13-17: TTATA). No other occurrences are found, and the reverse complement is not searched.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M2",
+      "dimension": "VC",
+      "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "At the indicated 1-based starts 6, 13, the next 5 nucleotides spell TTATA.",
+      "evidence_quote": "The first occurrence starts at position 6 (bases 6-10: TTATA). The second occurrence starts at position 13 (bases 13-17: TTATA).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M3",
+      "dimension": "VC",
+      "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": "not_task_applicable",
+      "status": "Not applicable",
+      "justification": "There is no pair of overlapping exact matches in this input.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M4",
+      "dimension": "VC",
+      "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The described scan uses the supplied sequence in its displayed orientation.",
+      "evidence_quote": "No other occurrences are found, and the reverse complement is not searched.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and compare it with the frozen reference.",
+      "input": "motivsuche-384484611e95ee09",
+      "result": "Reference verified. {\"positionen\":[6,13]}"
+    }
+  ]
+}

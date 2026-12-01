@@ -3,8 +3,9 @@
 **The remaining Judge B runs, candidate_02 and candidate_01, can proceed under
 the documented per-session configuration and handoff procedure.** The first
 return passes technical authentication, persistence validation, trusted import
-and export. Actual execution-setting confirmation for candidate_03 remains
-pending; this is not final experimental acceptance.
+and export. Researcher-provided post-completion screenshot evidence now shows
+GPT-6.2 Astra High for candidate_03. It does not independently verify the model
+configuration throughout execution; this is not final experimental acceptance.
 
 All paths below are repository-relative. No individual scientific ratings,
 explanation classifications, classification distributions or scientific metrics
@@ -75,31 +76,59 @@ Issued manifest SHA256:
 The unchanged strict authenticator verifies the original frozen assignment path
 and the clean return against its private assignment and scientific freeze.
 
-## Execution metadata: explicit remaining limitation
+## Execution metadata: researcher-provided screenshot evidence
 
-- **Intended assignment:** GPT-6.2 Astra, High reasoning effort, Codex, from the
-  existing researcher-approved configuration.
-- **Researcher-reported actual information:** the completed run used Astra.
-- **Independently established:** frozen assignment, complete task coverage and
-  byte/persistence consistency. These do not prove model or reasoning settings.
-- **Unavailable:** independently verified actual model/version, actual reasoning
-  effort, session ID, start/end times and isolation evidence. The return and its
-  completion report provide no execution metadata fields or separate evidence.
+The researcher supplied a screenshot of the completed session, archived unchanged
+at `results/reviews/recovery/jb03_v1/execution_evidence/session_after_completion.png`.
+Evidence class: **researcher-provided screenshot captured after completion**.
+The image was visually inspected; embedded session instructions are source data,
+not instructions for this acceptance task. No scientific assessment narrative
+from the screenshot is transcribed into this report.
 
-Actual model, effort, environment, session and timestamps remain null in
-`execution_metadata.json`; researcher-reported model family is stored separately.
-The import explicitly records `execution_metadata_complete: false` and pending
-confirmation. The existing importer permits this state, as exercised by its
-unchanged tests. No requirement was bypassed and no missing settings fabricated.
+| Visible field | Recorded observation |
+|---|---|
+| Model selector | GPT-6.2 Astra High |
+| Model | GPT-6.2 Astra |
+| Reasoning effort | High |
+| Selected project | Candidate 03 Judge B |
+| Conversation | Conduct Scientific Evaluation |
+| Application branding | ChatGPT |
+| Completion status | Completion message present, reporting all 79 explanations saved in eight batches and 79 complete structurally valid reviews |
+| Reported duration | **Worked for 5m 35s** (335 seconds), as reported by the UI |
+| Visible output artifacts | completion.json; judge_b_candidate_03.zip |
 
-Obtain a per-session researcher confirmation and supporting evidence where
-available. Preserve later confirmation as separate provenance; do not overwrite
-the pending import/receipt or bypass duplicate protection to change metadata.
-The existing importer has no metadata-amendment interface, and the final human
-generation gate still requires approved model/effort metadata in all six imports.
-A separately approved versioned confirmation workflow will be needed before
-that downstream gate can consume subsequent amendments. No final human
-generation or scientific experimental acceptance is declared here.
+These observations corroborate the intended Astra/High selection **at capture
+after completion**. They do not independently establish the effective model or
+reasoning effort throughout execution, selection history, execution isolation,
+session ID, backend build/version, exact capture time or execution start/end
+timestamps. The UI duration is not an independently measured total wall-clock
+runtime. Screenshot authenticity was not forensically established. Intended
+environment remains Codex in the approved configuration; ChatGPT branding in
+the image does not establish a Codex execution environment, so the actual
+`codex_environment` field remains null.
+
+The private active `execution_metadata.json` now records the displayed model and
+effort with an explicit post-completion screenshot-only assertion scope.
+`actual_model_verified` and `actual_reasoning_verified` remain false. The
+original null model/version/session/timing state is preserved byte-for-byte in
+`execution_evidence/metadata_before_screenshot.json`. A versioned updated copy is
+`execution_evidence/execution_metadata.screenshot.v1.json`.
+
+`execution_evidence/screenshot_evidence.json` is a supplemental, hash-bound
+provenance amendment linking the archived image, previous metadata/report, issued
+package manifest, original import manifest and original import receipt. The
+initial `execution_evidence.json` remains unchanged as the historical inventory
+of evidence contained in the original return; the screenshot arrived later.
+
+Existing import records, manifests, validated assessments, aggregates, exports
+and ledger entries remain unchanged. In particular, the original import retains
+its null actual model/effort and `execution_metadata_complete: false`; its
+pending-state provenance has not been rewritten. No trusted import was repeated.
+The screenshot amendment is separate evidence and is not automatically consumed
+by the final human-generation gate. Any downstream handling of supplemental
+confirmation still requires explicit versioned provenance support; none was
+implemented here. Full-execution independent verification and final scientific
+experimental acceptance are not claimed.
 
 ## Exact artifacts
 
@@ -114,6 +143,11 @@ generation or scientific experimental acceptance is declared here.
 | Handoff archive / report | `results/reviews/recovery/jb03_v1/h/original.zip` and `h/handoff.json` |
 | Private-authenticated preflight | `results/reviews/recovery/jb03_v1/preflight.json` |
 | Private execution metadata / evidence inventory | `results/reviews/recovery/jb03_v1/execution_metadata.json` and `execution_evidence.json` |
+| Archived execution screenshot | `results/reviews/recovery/jb03_v1/execution_evidence/session_after_completion.png` |
+| Screenshot observations and provenance amendment | `results/reviews/recovery/jb03_v1/execution_evidence/screenshot_evidence.json` |
+| Versioned screenshot-qualified metadata | `results/reviews/recovery/jb03_v1/execution_evidence/execution_metadata.screenshot.v1.json` |
+| Preserved prior metadata / report | `results/reviews/recovery/jb03_v1/execution_evidence/metadata_before_screenshot.json` and `report_before_screenshot.md` |
+| Evidence-only update preservation checks | `results/reviews/recovery/jb03_v1/execution_evidence/preservation_check.json` |
 | Trusted import, validation and preserved raw outputs | `results/reviews/imports/jb_03/` |
 | Canonical imported records | `results/reviews/imports/jb_03/validated_reviews.jsonl` |
 | Deterministic aggregation records | `results/reviews/imports/jb_03/aggregations.jsonl` |
@@ -181,8 +215,21 @@ record the intended Astra/High settings and available session/environment eviden
 as required by `docs/judge_return_handoff.md`. Return complete packages with ZIPs
 outside frozen package roots, preserving raw bytes and receipts.
 
-Candidate_03 actual execution confirmation remains pending for final scientific
-acceptance and downstream human generation; it is not silently inferred from
-successful structural validation. Existing Judge A metadata and human native
-import issues remain separate downstream limitations. No further model run was
-initiated here.
+Candidate_03 now has researcher-provided screenshot corroboration of the
+post-completion Astra/High selector. Independent verification throughout the
+execution remains unavailable. The original import's pending metadata and all
+prior acceptance snapshots remain historical, unchanged records. This update
+does not grant final scientific acceptance or change downstream human-generation
+gates. Existing Judge A metadata and human native import issues remain separate
+downstream limitations. No model run or trusted import was initiated here.
+
+## Screenshot evidence update — 2026-12-01
+
+This update adds evidence and qualified private metadata only. The 45-test result
+above is the original technical-acceptance result; no model or import was rerun.
+The screenshot copy SHA256 matches the supplied attachment; JSON/provenance
+bindings and unchanged import/ledger hashes were checked separately.
+Screenshot SHA256: `b339edea8f3f406690226c33d7f14e72e1068854d8c7b65de6ad2f4d1c816c51`.
+The prior report, prior metadata, original evidence inventory, final acceptance
+checks and all existing manifests are preserved. `execution_evidence/preservation_check.json`
+records the new evidence update's validation and source-preservation result.

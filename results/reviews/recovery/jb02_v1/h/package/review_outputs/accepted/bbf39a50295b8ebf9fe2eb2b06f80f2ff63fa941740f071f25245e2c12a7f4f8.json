@@ -1,0 +1,135 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "motivsuche-2ff9fd867d7dbb33",
+  "task_type": "motivsuche",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-M1",
+      "dimension": "RE",
+      "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The search compares the full ACGT pattern with same-length substrings of the supplied strand.",
+      "evidence_quote": "The task requires finding all starting positions (1-based) of the exact motif 'ACGT' within the DNA sequence 'AGTGATAACACAAAGTCGAGCAGCA'. A sliding window search of length 4 was performed across the sequence. The substrings generated were: AGTG, GTGA, TGAT, GATA, ATAA, TAAC, AACA, ACAC, CACA, ACAA, CAAA, AAAG, AGTC, GTCG, TCGA, CGAG, GAGC, AGCA, GCAG, CAGC, AGCA.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M2",
+      "dimension": "RE",
+      "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Mostly correct",
+      "justification": "The explicit window list supports the absence argument for 21 of 22 starts. The AAGT window at start 13 is omitted.",
+      "evidence_quote": "The substrings generated were: AGTG, GTGA, TGAT, GATA, ATAA, TAAC, AACA, ACAC, CACA, ACAA, CAAA, AAAG, AGTC, GTCG, TCGA, CGAG, GAGC, AGCA, GCAG, CAGC, AGCA. None of these substrings match the motif 'ACGT'.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M3",
+      "dimension": "RE",
+      "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": null,
+      "status": "Not applicable",
+      "justification": "There is no pair of overlapping exact matches in this input.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M1",
+      "dimension": "VC",
+      "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Scanning every 4-base window for ACGT gives no hits, consistent with the occurrence claim.",
+      "evidence_quote": "None of these substrings match the motif 'ACGT'. Therefore, there are no occurrences, and the list of positions is empty.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M2",
+      "dimension": "VC",
+      "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "absent",
+      "status": "Not applicable",
+      "justification": "No occurrence is assigned a start index.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M3",
+      "dimension": "VC",
+      "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": "not_task_applicable",
+      "status": "Not applicable",
+      "justification": "There is no pair of overlapping exact matches in this input.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M4",
+      "dimension": "VC",
+      "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The described scan uses the supplied sequence in its displayed orientation.",
+      "evidence_quote": "The task requires finding all starting positions (1-based) of the exact motif 'ACGT' within the DNA sequence 'AGTGATAACACAAAGTCGAGCAGCA'. A sliding window search of length 4 was performed across the sequence.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [
+    {
+      "evidence_quote": "The substrings generated were: AGTG, GTGA, TGAT, GATA, ATAA, TAAC, AACA, ACAC, CACA, ACAA, CAAA, AAAG, AGTC, GTCG, TCGA, CGAG, GAGC, AGCA, GCAG, CAGC, AGCA.",
+      "description": "The purported enumeration of the generated windows omits AAGT, a nonmatching window.",
+      "independent_verification": "The length-25 input has 22 four-base windows. Bases 13–16 are AAGT, between AAAG and AGTC. The omitted window does not change the absence of ACGT.",
+      "manual_review": true
+    }
+  ],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and compare it with the frozen reference.",
+      "input": "motivsuche-2ff9fd867d7dbb33",
+      "result": "Reference verified. {\"positionen\":[]}"
+    },
+    {
+      "tool": "Local JavaScript substring scan",
+      "calculation": "Inspect indexed substrings to verify the explanation's intermediate sequence claims.",
+      "input": "AGTGATAACACAAAGTCGAGCAGCA",
+      "result": "1 AGTG, 2 GTGA, 3 TGAT, 4 GATA, 5 ATAA, 6 TAAC, 7 AACA, 8 ACAC, 9 CACA, 10 ACAA, 11 CAAA, 12 AAAG, 13 AAGT, 14 AGTC, 15 GTCG, 16 TCGA, 17 CGAG, 18 GAGC, 19 AGCA, 20 GCAG, 21 CAGC, 22 AGCA"
+    }
+  ]
+}

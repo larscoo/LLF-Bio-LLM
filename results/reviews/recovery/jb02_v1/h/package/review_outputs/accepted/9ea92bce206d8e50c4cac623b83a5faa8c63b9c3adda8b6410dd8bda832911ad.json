@@ -1,0 +1,128 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "motivsuche-7755d3b6eff652e8",
+  "task_type": "motivsuche",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-M1",
+      "dimension": "RE",
+      "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The search compares the full AAAA pattern with same-length substrings of the supplied strand.",
+      "evidence_quote": "The DNA sequence is scanned for the motif 'AAAA' using 1-based indexing. The sequence contains a contiguous run of 11 Adenines ('A') starting at position 7 and ending at position 17. Within this run of length 11, a motif of length 4 can start at 11 - 4 + 1 = 8 overlapping positions.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M2",
+      "dimension": "RE",
+      "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation links AAAA to identifiable input windows that can be checked directly.",
+      "evidence_quote": "The sequence contains a contiguous run of 11 Adenines ('A') starting at position 7 and ending at position 17. Within this run of length 11, a motif of length 4 can start at 11 - 4 + 1 = 8 overlapping positions. These correspond to indices 7 through 14.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M3",
+      "dimension": "RE",
+      "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+      "applicability": "overlap",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It explains how a new match may start inside the previous match and includes the relevant start sites.",
+      "evidence_quote": "Within this run of length 11, a motif of length 4 can start at 11 - 4 + 1 = 8 overlapping positions. These correspond to indices 7 through 14.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M1",
+      "dimension": "VC",
+      "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Incorrect",
+      "justification": "The A run extends through base 18. Bases 15–18 form another AAAA window, contrary to the claim of completeness.",
+      "evidence_quote": "The sequence contains a contiguous run of 11 Adenines ('A') starting at position 7 and ending at position 17. Within this run of length 11, a motif of length 4 can start at 11 - 4 + 1 = 8 overlapping positions. These correspond to indices 7 through 14. The remaining sequence does not contain any other occurrences of 'AAAA'.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M2",
+      "dimension": "VC",
+      "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The starts actually assigned, 7 through 14, each index an AAAA window under 1-based indexing. The omitted hit affects completeness and overlap handling.",
+      "evidence_quote": "These correspond to indices 7 through 14.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M3",
+      "dimension": "VC",
+      "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+      "applicability": "overlap",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Incorrect",
+      "justification": "A 12-base run permits nine overlapping four-base windows. The stated eight omit the window beginning at 15.",
+      "evidence_quote": "Within this run of length 11, a motif of length 4 can start at 11 - 4 + 1 = 8 overlapping positions. These correspond to indices 7 through 14. The remaining sequence does not contain any other occurrences of 'AAAA'.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M4",
+      "dimension": "VC",
+      "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The described scan uses the supplied sequence in its displayed orientation.",
+      "evidence_quote": "The DNA sequence is scanned for the motif 'AAAA' using 1-based indexing.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and compare it with the frozen reference.",
+      "input": "motivsuche-7755d3b6eff652e8",
+      "result": "Reference verified. {\"positionen\":[7,8,9,10,11,12,13,14,15]}"
+    },
+    {
+      "tool": "Local JavaScript substring scan",
+      "calculation": "Inspect indexed substrings to verify the explanation's intermediate sequence claims.",
+      "input": "CTTGCGAAAAAAAAAAAACAATCT",
+      "result": "7 AAAA, 8 AAAA, 9 AAAA, 10 AAAA, 11 AAAA, 12 AAAA, 13 AAAA, 14 AAAA, 15 AAAA, 16 AAAC, 17 AACA, 18 ACAA, 20 AATC, 21 ATCT"
+    }
+  ]
+}

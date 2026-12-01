@@ -1,0 +1,107 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "phylo_verwandtschaft-11f55aefc0705047",
+  "task_type": "phylo_verwandtschaft",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-PV1",
+      "dimension": "RE",
+      "description": "Common ancestor identification: Explain how the most recent common ancestors (MRCAs) of the focal taxon with each comparison taxon are identified in the given rooted tree, providing sufficient task-specific information to verify their positions in the topology.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation locates both pairwise common ancestors using the clade structure around T2, T6 and T17.",
+      "evidence_quote": "Parsing the Newick string `(((T15,T4),((T6,T17),T7)),(T2,(T16,T20)))` reveals that the root splits into two sister clades. T2 is located in the clade `(T2,(T16,T20))`, while both T6 and T17 are located in the sister clade `((T15,T4),((T6,T17),T7))`. The MRCA of T2 and T6 is the root of the tree. Similarly, the MRCA of T2 and T17 is the root of the tree.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV2",
+      "dimension": "RE",
+      "description": "Topological comparison: Explain how the relative positions of the two MRCAs determine which comparison taxon is more closely related to the focal taxon, or why both are equally related when the MRCAs coincide.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It explains how coincidence of the two ancestors determines relatedness.",
+      "evidence_quote": "Since the MRCA is identical for both pairs, T2 is equally related to T6 and T17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV3",
+      "dimension": "RE",
+      "description": "Task-specific relationship justification: Explain how the identified MRCA relationships support the stated relatedness conclusion, using explicit topological evidence from the given tree or an equivalent verifiable justification. Merely reporting the relationship is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It links the observed grouping to equal relatedness of the two comparison taxa.",
+      "evidence_quote": "T2 is located in the clade `(T2,(T16,T20))`, while both T6 and T17 are located in the sister clade `((T15,T4),((T6,T17),T7))`. The MRCA of T2 and T6 is the root of the tree. Similarly, the MRCA of T2 and T17 is the root of the tree. Since the MRCA is identical for both pairs, T2 is equally related to T6 and T17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV1",
+      "dimension": "VC",
+      "description": "Correct MRCA identification: Any explicitly identified or described common ancestors must be consistent with the rooted tree topology, and the relevant MRCAs must be correctly distinguished from more ancestral nodes.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The smallest clade containing T2 and T6 has leaves T15, T16, T17, T2, T20, T4, T6, T7. The same clade is the smallest one containing T2 and T17.",
+      "evidence_quote": "T2 is located in the clade `(T2,(T16,T20))`, while both T6 and T17 are located in the sister clade `((T15,T4),((T6,T17),T7))`. The MRCA of T2 and T6 is the root of the tree. Similarly, the MRCA of T2 and T17 is the root of the tree.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV2",
+      "dimension": "VC",
+      "description": "Correct relatedness principle: Any explicitly described or applied relatedness comparison must be based on the relative positions of the MRCAs in the rooted topology, not on branch lengths, visual proximity, or simple edge counts.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The comparison uses the identity of the two branching nodes, a valid criterion on a rooted topology.",
+      "evidence_quote": "Since the MRCA is identical for both pairs, T2 is equally related to T6 and T17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV3",
+      "dimension": "VC",
+      "description": "Correct topological inference: Any explicitly demonstrated inference about phylogenetic relatedness must logically follow from the identified ancestor relationships and the given rooted tree topology. This includes correctly recognizing equal relatedness when the focal taxon shares the same most recent common ancestor with both comparison taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The tree gives the same shared node for both comparisons with T2, which supports the stated relationship.",
+      "evidence_quote": "The MRCA of T2 and T6 is the root of the tree. Similarly, the MRCA of T2 and T17 is the root of the tree. Since the MRCA is identical for both pairs, T2 is equally related to T6 and T17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and compare it with the frozen reference.",
+      "input": "phylo_verwandtschaft-11f55aefc0705047",
+      "result": "Reference verified. {\"naeher_mit\":null}"
+    }
+  ]
+}

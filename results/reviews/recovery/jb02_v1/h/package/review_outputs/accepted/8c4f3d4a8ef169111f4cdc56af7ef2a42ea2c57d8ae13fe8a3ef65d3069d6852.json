@@ -1,0 +1,107 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "phylo_verwandtschaft-e387e561cb11375d",
+  "task_type": "phylo_verwandtschaft",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-PV1",
+      "dimension": "RE",
+      "description": "Common ancestor identification: Explain how the most recent common ancestors (MRCAs) of the focal taxon with each comparison taxon are identified in the given rooted tree, providing sufficient task-specific information to verify their positions in the topology.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The explanation locates both pairwise common ancestors using the clade structure around T15, T9 and T16.",
+      "evidence_quote": "The Newick tree (T2,((T15,T16),((T17,T12),T9))); indicates that T15 and T16 form a monophyletic clade (T15,T16), meaning they share a most recent common ancestor (MRCA) that is not shared with T9. T9 belongs to a sister clade ((T17,T12),T9).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV2",
+      "dimension": "RE",
+      "description": "Topological comparison: Explain how the relative positions of the two MRCAs determine which comparison taxon is more closely related to the focal taxon, or why both are equally related when the MRCAs coincide.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It explains how nesting one ancestor below the other determines relatedness.",
+      "evidence_quote": "Since the MRCA of T15 and T16 is more recent (closer to the tips) than the MRCA of T15 and T9, T15 is phylogenetically more closely related to T16.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PV3",
+      "dimension": "RE",
+      "description": "Task-specific relationship justification: Explain how the identified MRCA relationships support the stated relatedness conclusion, using explicit topological evidence from the given tree or an equivalent verifiable justification. Merely reporting the relationship is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "It links the observed grouping to the closer relationship with T16.",
+      "evidence_quote": "The Newick tree (T2,((T15,T16),((T17,T12),T9))); indicates that T15 and T16 form a monophyletic clade (T15,T16), meaning they share a most recent common ancestor (MRCA) that is not shared with T9. T9 belongs to a sister clade ((T17,T12),T9). Since the MRCA of T15 and T16 is more recent (closer to the tips) than the MRCA of T15 and T9, T15 is phylogenetically more closely related to T16.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV1",
+      "dimension": "VC",
+      "description": "Correct MRCA identification: Any explicitly identified or described common ancestors must be consistent with the rooted tree topology, and the relevant MRCAs must be correctly distinguished from more ancestral nodes.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The smallest clade containing T15 and T9 has leaves T12, T15, T16, T17, T9. For T15 and T16 the corresponding leaves are T15, T16.",
+      "evidence_quote": "The Newick tree (T2,((T15,T16),((T17,T12),T9))); indicates that T15 and T16 form a monophyletic clade (T15,T16), meaning they share a most recent common ancestor (MRCA) that is not shared with T9. T9 belongs to a sister clade ((T17,T12),T9).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV2",
+      "dimension": "VC",
+      "description": "Correct relatedness principle: Any explicitly described or applied relatedness comparison must be based on the relative positions of the MRCAs in the rooted topology, not on branch lengths, visual proximity, or simple edge counts.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The comparison uses the ancestor–descendant order of the two branching nodes, a valid criterion on a rooted topology.",
+      "evidence_quote": "Since the MRCA of T15 and T16 is more recent (closer to the tips) than the MRCA of T15 and T9, T15 is phylogenetically more closely related to T16.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PV3",
+      "dimension": "VC",
+      "description": "Correct topological inference: Any explicitly demonstrated inference about phylogenetic relatedness must logically follow from the identified ancestor relationships and the given rooted tree topology. This includes correctly recognizing equal relatedness when the focal taxon shares the same most recent common ancestor with both comparison taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The tree gives a strictly more recent shared node for T15 with T16, which supports the stated relationship.",
+      "evidence_quote": "Since the MRCA of T15 and T16 is more recent (closer to the tips) than the MRCA of T15 and T9, T15 is phylogenetically more closely related to T16.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and compare it with the frozen reference.",
+      "input": "phylo_verwandtschaft-e387e561cb11375d",
+      "result": "Reference verified. {\"naeher_mit\":\"T16\"}"
+    }
+  ]
+}
