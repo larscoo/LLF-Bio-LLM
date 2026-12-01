@@ -1,0 +1,122 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "motivsuche-531ec8573deeebac",
+  "task_type": "motivsuche",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-M1",
+      "dimension": "RE",
+      "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Describes an exact substring scan and uses the necessary first base to organize candidates.",
+      "evidence_quote": "Scanning the sequence for the substring 'CCT' reveals no matches.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M2",
+      "dimension": "RE",
+      "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Lists the potential first bases and tests for the required suffix.",
+      "evidence_quote": "The occurrences of 'C' in the sequence are at positions 7, 10, 20, 24, 27, and 32, but none are followed by 'CT'",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M3",
+      "dimension": "RE",
+      "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": null,
+      "status": "Not applicable",
+      "justification": "No exact occurrences overlap in this input.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M1",
+      "dimension": "VC",
+      "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The candidate windows are CGG, CGT, CGA, CTT and CTA, with a terminal C too short to start a full window.",
+      "evidence_quote": "none are followed by 'CT'",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M2",
+      "dimension": "VC",
+      "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "absent",
+      "status": "Not applicable",
+      "justification": "No exact match position is asserted.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M3",
+      "dimension": "VC",
+      "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": "not_task_applicable",
+      "status": "Not applicable",
+      "justification": "No exact occurrences overlap in this input.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M4",
+      "dimension": "VC",
+      "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Uses the supplied strand as written.",
+      "evidence_quote": "on the supplied strand",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "Python",
+      "calculation": "Enumerate all DNA windows of motif length and compare each window with the motif.",
+      "input": "Original task fields input.dna and input.motiv.",
+      "result": "No exact hits. Eligible C windows: 7 CGG, 10 CGT, 20 CGA, 24 CTT and 27 CTA."
+    }
+  ]
+}
