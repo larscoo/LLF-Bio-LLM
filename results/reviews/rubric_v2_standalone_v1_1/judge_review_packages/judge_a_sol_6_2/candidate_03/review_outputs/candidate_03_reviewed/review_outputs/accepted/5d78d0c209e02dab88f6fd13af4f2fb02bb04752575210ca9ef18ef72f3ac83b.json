@@ -1,0 +1,122 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "motivsuche-38daa98d7cc3d015",
+  "task_type": "motivsuche",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-M1",
+      "dimension": "RE",
+      "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Explains exhaustive comparison of the 22 four-base windows with AGGT.",
+      "evidence_quote": "we check every substring of length 4",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M2",
+      "dimension": "RE",
+      "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Enumerates the full ordered collection of four-base windows for verifying absence.",
+      "evidence_quote": "The substrings found are 'TTCA'",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M3",
+      "dimension": "RE",
+      "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": null,
+      "status": "Not applicable",
+      "justification": "The actual exact matches contain no overlapping pair.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M1",
+      "dimension": "VC",
+      "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The full enumerated list agrees with the supplied strand and lacks AGGT.",
+      "evidence_quote": "None of these substrings match the motif 'AGGT'.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M2",
+      "dimension": "VC",
+      "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "absent",
+      "status": "Not applicable",
+      "justification": "No exact match start is demonstrated in this absence analysis.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M3",
+      "dimension": "VC",
+      "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+      "applicability": "overlap",
+      "task_level_applicable": false,
+      "vc_claim_applicability": "not_task_applicable",
+      "status": "Not applicable",
+      "justification": "The actual exact matches contain no overlapping pair.",
+      "evidence_quote": "",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M4",
+      "dimension": "VC",
+      "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The 22 windows are on the given strand, with no separate search on another strand.",
+      "evidence_quote": "The search is performed on the provided strand (forward direction)",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "Python",
+      "calculation": "Slice every four-base window and check exact motif matches.",
+      "input": "DNA TTCAAAGCGAGACCGTTTTGAATTA, motif AGGT.",
+      "result": "22 windows in the stated order and zero exact matches."
+    }
+  ]
+}
