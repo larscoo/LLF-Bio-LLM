@@ -1,0 +1,122 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "motivsuche-937befe76f7dfc02",
+  "task_type": "motivsuche",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-M1",
+      "dimension": "RE",
+      "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Explains how the full three-base motif fits in the G run.",
+      "evidence_quote": "Since the motif length is 3, overlapping occurrences start at every position within this run where a full triplet fits",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M2",
+      "dimension": "RE",
+      "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Gives the run endpoints and derives the allowed window starts from length three.",
+      "evidence_quote": "A continuous run of 11 'G' nucleotides exists from position 7 to 17.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-M3",
+      "dimension": "RE",
+      "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+      "applicability": "overlap",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Explicitly includes the overlapping consecutive windows.",
+      "evidence_quote": "overlapping occurrences start at every position within this run where a full triplet fits",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M1",
+      "dimension": "VC",
+      "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "GGG occurs at 7 through 15 only.",
+      "evidence_quote": "No other matches occur outside this region.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M2",
+      "dimension": "VC",
+      "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "These endpoints are the first and last 1-based valid starts.",
+      "evidence_quote": "from index 7 to 15 (17 - 3 + 1)",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M3",
+      "dimension": "VC",
+      "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+      "applicability": "overlap",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "All nine overlapping exact windows are included.",
+      "evidence_quote": "overlapping occurrences start at every position within this run where a full triplet fits, specifically from index 7 to 15",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-M4",
+      "dimension": "VC",
+      "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The run search uses the DNA as given.",
+      "evidence_quote": "The DNA sequence 'CATCAAGGGGGGGGGGGAGTTA' is scanned",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "Python",
+      "calculation": "Enumerate all DNA windows of motif length and compare each window with the motif.",
+      "input": "Original task fields input.dna and input.motiv.",
+      "result": "Exact starts: 7–15 inclusive."
+    }
+  ]
+}

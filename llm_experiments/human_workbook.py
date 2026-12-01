@@ -7,6 +7,7 @@ A is the primary human destination; B remains empty. No Excel/VBA is executed.
 from collections import defaultdict
 from copy import deepcopy
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -21,13 +22,11 @@ NS = native.NS
 tag = native.tag
 SHEETS = ("Übersicht", "Kriterienbewertung A", "Kriterienbewertung B",
           "Aufgaben & Antworten", "Methodik", "_Kriterien_Vorlage")
-MAIN_HEADERS = ["Aufgabentyp", "Review-ID", "Original Task-ID", "Aufgabenstellung",
-                "Erklärung (Original)", "Aufgabeneingabe (JSON)", "Bewertung Erklärung (Human)",
-                "Review-Status", "Human Reviewer", "Wissenschaftliche Referenz (JSON)",
-                "Aufgaben-Anwendbarkeit (JSON)", "Konventionen (JSON)", "Fortschritt",
-                "Zusätzliche Fehler und Prüfungen (JSON)", "Kriterien"]
-CRITERION_EXTRA = ["Anwendbarkeit Aufgabe", "VC-Aussage", "Manuelle Prüfung",
-                   "Prüfgründe", "Human Reviewer"]
+LAYOUT_VERSION = '2.0'
+MAIN_HEADERS = ["Aufgabentyp", "Review-ID", "Schwierigkeit", "Aufgabenstellung",
+                "Erklärung (Original)", "Bewertung Erklärung (A)", "Review-Status (A)",
+                "Human Reviewer", "Reviewer-Notiz"]
+MAIN_SOURCE_COLUMNS = ('A','B','C','D','E','G','H','I','N')
 REFERENCE_FIELDS = ("task_id", "task_type", "input", "conventions", "reference_answer",
                     "reference_evidence", "verification_details", "task_applicability")
 
@@ -37,7 +36,8 @@ def reference_projection(reference):
 
 
 def _row(values, number, prototype=None):
-    row = ET.Element(tag("row"), {"r": str(number), "ht": "68" if number > 1 else "30", "customHeight": "1"})
+    row = ET.Element(tag("row"), {**({} if prototype is None else prototype.attrib), "r": str(number)})
+    row.attrib.pop('spans',None)
     styles = {} if prototype is None else {re.sub(r"\d", "", c.get("r")): c.get("s", "2") for c in prototype}
     for i, value in enumerate(values, 1):
         col = ""; n = i
@@ -113,18 +113,15 @@ def _formats_and_validation(raw, dimensions, catalog):
     last = len(dimensions) + 1
     if dimensions:
         validations.append(_validation([f"J2:J{last}"], ["ja", "in progress", "nein"]))
-        validations.append(_validation([f"L2:L{last}"], ["ja", "nein", "unresolved"]))
-        vc_areas = [f'M{n}' for n, dimension in dimensions if dimension == 'VC']
-        if vc_areas: validations.append(_validation(vc_areas, ["present", "absent", "not_task_applicable", "unresolved"]))
-        validations.append(_validation([f"N2:N{last}"], ["ja", "nein"]))
     validations.set("count", str(len(validations)))
     return _insert_before_layout(text.encode(), "".join(nodes) + native.xml(validations)) if dimensions else text.encode()
 
 
-def _navigation(raw, lastcol, lastrow, widths=()):
+def _navigation(raw, lastcol, lastrow, widths=(), pane=None):
     text = re.sub(r'<autoFilter\b[^>]*/>', '', raw.decode())
-    text = re.sub(r'<pane\b[^>]*/>', '', text)
-    text = re.sub(r'(<sheetView\b[^>]*>)', r'\1<pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/>', text, count=1)
+    if pane:
+        text = re.sub(r'<pane\b[^>]*/>', '', text)
+        text = re.sub(r'(<sheetView\b[^>]*>)', lambda m:m[0]+pane, text, count=1)
     if widths:
         # Split the template's broad column intervals before applying new roles.
         root = ET.fromstring(text); cols = root.find(tag('cols'))

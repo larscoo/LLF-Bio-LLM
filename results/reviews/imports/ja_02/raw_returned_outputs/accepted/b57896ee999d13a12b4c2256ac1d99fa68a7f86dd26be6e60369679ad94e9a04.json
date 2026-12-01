@@ -1,0 +1,92 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "hamming-6e2c105a99413a25",
+  "task_type": "hamming",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-H1",
+      "dimension": "RE",
+      "description": "Comparison method: Explain that the Hamming distance is determined by comparing nucleotides at corresponding positions in two equal-length sequences and counting the mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Explains comparison of corresponding nucleotide positions and counts the differences.",
+      "evidence_quote": "counting the number of positions at which the corresponding symbols differ between two strings of equal length",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-H2",
+      "dimension": "RE",
+      "description": "Task-specific mismatch assessment: Explain how the comparison applies to the given sequences, providing sufficient information to verify the mismatch count, such as mismatch positions, an explicit comparison, or an equivalent verifiable justification.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "The claim that every site differs, with examples and the length, specifies the mismatch set.",
+      "evidence_quote": "every single nucleotide differs between Sequence 1 and Sequence 2 (e.g., position 1 is A vs C, position 2 is T vs C, etc.)",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H1",
+      "dimension": "VC",
+      "description": "Position-wise comparison: Any explicitly described or demonstrated comparisons must use corresponding nucleotide positions without introducing sequence shifts, insertions, or deletions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The comparison fixes the indices in the two equal-length strings and uses no shifts or gaps.",
+      "evidence_quote": "counting the number of positions at which the corresponding symbols differ between two strings of equal length",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H2",
+      "dimension": "VC",
+      "description": "Mismatch identification: Any explicitly identified mismatches or matches must agree with the given sequences; matching nucleotides must not be counted as mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Positions 1 and 2 are A/C and T/C, respectively. The other sixteen pairs also differ.",
+      "evidence_quote": "every single nucleotide differs between Sequence 1 and Sequence 2 (e.g., position 1 is A vs C, position 2 is T vs C, etc.)",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H3",
+      "dimension": "VC",
+      "description": "Mismatch counting: Any explicitly demonstrated mismatch count or calculation must be arithmetically correct and consistent with the identified positions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "With no matches, the eighteen positions all contribute to the count.",
+      "evidence_quote": "Since there are no matching bases at any aligned position, the total count of differences equals the sequence length",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "Python",
+      "calculation": "Zip the input strings and collect 1-based indices with unequal bases.",
+      "input": "Original task fields input.dna_1 and input.dna_2.",
+      "result": "Length 18. All positions mismatch."
+    }
+  ]
+}
