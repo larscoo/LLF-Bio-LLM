@@ -1,6 +1,6 @@
 # Blinded independent human review
 
-Infrastructure version 1.0 extends the eligible Rubric v2.0 standalone judge
+Private schema version 1.0 and workbook layout version 2.0 extend the eligible Rubric v2.0 standalone judge
 workflow. It does not run models, generate ratings, redraw samples, adjudicate,
 write master workbooks, or calculate study metrics automatically.
 
@@ -17,18 +17,28 @@ write master workbooks, or calculate study metrics automatically.
 4. Finalization authorizes a blinded trusted import. Unblinding requires a
    separate explicit authorization. It never implies scientific adjudication.
 
-Before final generation researchers must explicitly choose 10% or 15%, approve
-the disagreement scope, and name the primary reviewer for every selected task
-category. No defaults choose these methodological decisions. The existing
+Researcher decisions recorded on 2026-12-01:
+
+- Initial validation uses the **predefined 10% stratified sample: 38 eligible
+  responses across 14 original tasks**.
+- A conditional extension to the **predefined nested 15% sample: 57 responses
+  across 21 tasks** may be approved depending on available time and the workload
+  from judge disagreements. This is permission to consider extension, not an
+  instruction to generate it now.
+- Optional overlapping human evaluation remains **disabled by default**.
+- The final disagreement selection policy remains **pending**. Do not replace
+  that missing decision with `none` or select a scope automatically.
+
+Before final generation researchers must approve the disagreement scope and
+name the primary reviewer for every selected task category. The existing
 approved judge assignments are Sol/High and Astra/High; generation requires the
 corresponding per-session metadata in the trusted imports. Researcher-reported
 configuration remains distinct from independently observed execution evidence.
 
-Current operational blockers, separate from this implementation: the main Judge
-A issued packages were removed from their manifest paths, and the last audit
-found no main imports. Repairing original packaging and importing all six runs
-is a separately authorized prerequisite. This implementation does not repair
-those paths or change any judge output.
+Judge A technical recovery/import is documented separately in
+`results/reviews/recovery/ja_v1/README.md`; its actual execution confirmation is
+pending. The six-import and approved-configuration gates still apply. This
+usability refinement does not create real review mappings or alter judge results.
 
 ## Selection and analysis populations
 
@@ -69,7 +79,10 @@ reproducible from that private key and fixed scientific inputs. IDs do not encod
 the model, source run, order or selection reasons. Console summaries contain only
 aggregate counts; they never print the individual response mapping or key.
 
-Share **only** `Human_Review.xlsm`, never its parent repository/review directory.
+Share **only** `Human_Review.xlsm` and its matching `Human_Review_References.html`,
+never their parent repository/review directory. Check the reference file hash
+against the issued manifest before distribution. It contains non-identifying
+scientific evidence keyed by Review-ID, not the private association mapping.
 Keep `results/reviews/private/human/` with an independent custodian or access
 controls. Its contents include:
 
@@ -78,7 +91,7 @@ controls. Its contents include:
 - `human_review_manifest.json`: decisions, private randomization key, sample and
   dataset versions/hashes, judge import provenance, source code hashes, workbook
   hashes and assignments.
-- `scientific_inputs.json`, `judge_assessments.json`, immutable issued workbook
+- `scientific_inputs.json`, `judge_assessments.json`, immutable issued workbook/reference
   copies, and an append-only human import ledger.
 
 The implementation provides organizational self-blinding. It cannot prevent a
@@ -115,10 +128,11 @@ the proposed five-sheet rename is not safe without changing VBA. A is the sole
 primary human assessment sheet. B is an empty compatibility sheet, not a second
 human/judge assignment.
 
-The old criteria-sync drawing button is disarmed in the generated copy, while
-VBA bytes stay intact. Its macro cannot preserve the new L:P fields after row
-reordering. Do not invoke it manually. Criteria are prepared and validated by the
-generator. Navigation uses filters, frozen ID/header rows and criterion links.
+The old criteria-sync drawing button remains disarmed in the generated copy,
+while VBA bytes stay intact. Even with A:K restored, regeneration can reorder
+the fixed response assignments or populate B. Do not invoke it manually.
+Criteria are prepared and validated by the generator. Navigation uses filters,
+frozen ID/header rows and bidirectional Review-ID links without extra columns.
 Filter instead of sorting or moving rows: immutable row structure and scientific
 inputs are checked on import. This preserves the frozen randomized order.
 
@@ -127,49 +141,91 @@ inputs are checked on import. This preserves the frozen randomized order.
 | Columns | Content |
 |---|---|
 | A:B | Task category and opaque review ID |
-| C:E | Original task ID, original question and original public explanation |
-| F | Full task input as lossless JSON |
-| G | Human explanation aggregation using the existing template formula |
-| H:I | Review workflow status and configured responsible reviewer |
-| J:L | Scientific reference evidence, task applicability and conventions |
-| M | Checked-criterion progress |
-| N | Optional task-level additional errors/calculations as JSON |
-| O | Navigation to this response's criteria |
+| C | Original difficulty when supplied; otherwise blank |
+| D:E | Original question and public explanation, verbatim |
+| F | Existing template explanation aggregation formula (moved from G) |
+| G:H | Existing review workflow status and fixed responsible Human Reviewer |
+| I | Optional plain-text task-level Reviewer-Notiz |
 
-Neither F nor J represents a separate candidate final-answer field. J contains
-deterministic scientific reference evidence, explicitly allowed for verification.
-Overview shows assignment/progress counts, not metrics needing answer correctness
-or a second reviewer. Confirmed/adjudicated labels are not created.
+No candidate answer, answer correctness, model, original task ID, second-reviewer
+fields or confirmed/adjudicated labels are written to the main sheet. Original
+A:E roles remain; forbidden and unused fields are removed, not hidden. Source
+widths and styles follow their original column roles. I is the only new semantic
+field relative to the template, justified for task-level error/check notes.
+Human Reviewer reuses the original Reviewer (A) role. The A:B overview retains
+the original classification counts and row styles, replacing unavailable answer
+metrics with checked/open criteria and reviewed-response counts. The B-reviewer
+comparison/kappa area is omitted because B is intentionally empty.
+
+The readable HTML reference preserves the complete projected scientific input,
+conventions, reference answer/evidence, verification details and task applicability
+without JSON syntax. Search the full Review-ID. Its task identifier is the opaque
+Review-ID; candidate identities, source paths, selection reasons and judge scores
+are absent. The private manifest hashes the issued resource and a private copy.
+The source scientific snapshot remains separate from the private identity mapping;
+scientific access does not require unblinding. Share overlap references only with
+their isolated secondary workbook.
 
 ### Criterion assessment columns
 
 A:F retain category, review ID and authoritative criterion metadata. G:K retain
 status, justification, literal evidence, checked indicator and reviewer note.
-L starts with deterministic task applicability and permits an explicit `unresolved`
-human assessment with the existing required null/flag/reason semantics. Assigned
-Boolean applicability must agree with the unchanged reference evidence. M records VC claim applicability (`present`,
-`absent`, `not_task_applicable`, `unresolved`; blank for RE). N is manual review
-`ja`/`nein`; O is comma-separated existing reason codes; P is the assigned human.
+There are **no additional criterion columns**. Deterministic task applicability
+comes from the hash-bound reference snapshot and is shown in the blinded reference
+resource. The external import adapter supplies the unchanged validator fields.
+For a task-applicable VC, explicit Correct/Incorrect represents `present`, while
+Not applicable represents `absent`. A task-inapplicable VC represents
+`not_task_applicable`; an unresolved VC represents `unresolved`. These are logical
+representations of explicit ratings, not inferred scientific judgments.
 
 RE dropdowns: Correct, Mostly correct, Mostly incorrect, Incorrect, Missing,
 Not applicable. VC dropdowns: Correct, Incorrect, Not applicable. Blank is an
 unassigned value, never an invented scientific status. For explicit unresolved
-assessments supply justification, `in progress` or `nein`, manual `ja`, and
-`unresolved_assessment`. Applicable RE cannot be dismissed as Not applicable.
-RE Incorrect additionally requires `re_incorrect`; the shared validator enforces
+assessments supply justification and `in progress` or `nein`; the adapter preserves
+the null status and adds the required unresolved flag. In criterion K, an optional
+line `Applicability: unresolved` records null applicability and a manual flag;
+Boolean overrides of frozen applicability are refused. Additional manual flags
+use a readable line, for example `Manual review: rubric conflict; reference conflict`.
+Other labels are inappropriate RE reasoning, unresolved assessment, unresolved
+applicability, and additional scientific error. Unknown declared labels fail;
+ordinary notes remain verbatim and are not classified automatically.
+Applicable RE cannot be dismissed as Not applicable. RE Incorrect automatically
+receives the mandatory `re_incorrect` manual flag; the shared validator enforces
 verbatim evidence and the other scientific contract fields.
 
-The authoritative Methodik text and Scientific Evaluation Prompt are copied
-verbatim. Operational human instructions are appended separately. Formatting
+The authoritative Methodik rows are copied verbatim and concise human instructions
+are appended. The unchanged Scientific Evaluation Prompt remains a hash-bound
+external source; machine-oriented instructions are no longer appended as hundreds
+of worksheet rows. Formatting
 uses current exact status equality, with no obsolete statuses or conflicting
 priorities, and extends to every populated row. Not applicable reuses the
 template's neutral unresolved color style. Template scientific criteria and
 aggregation semantics are not changed.
 
-For task-level checks, N accepts an object with `additional_scientific_errors`
-and `verification_calculations` arrays using the existing review schema 2.1.
-This is optional; an empty cell means no additional recorded check/error. Enter
-ordinary reviewer notes in criterion column K.
+For task-level checks, I accepts ordinary notes and optional labelled plain-text
+blocks. Use line breaks, with a blank line between blocks:
+
+```text
+Additional error: description of an explicit error
+Evidence: exact quotation from the explanation
+Independent verification: your independent check
+
+Calculation: description of the check
+Tool: manual method or tool
+Input: exact input
+Result: result
+```
+
+Indent continuation lines. Multiple blocks are allowed. Incomplete or unknown
+fields inside a declared block are rejected, not silently discarded. The adapter
+creates the existing review schema 2.1 arrays and preserves the entire original
+task note. Non-block prose stays a note and never becomes a scientific error
+automatically. Criterion notes stay in K. No reviewer enters JSON.
+
+The manifest records workbook layout 2.0. Existing layout-1 artifacts remain
+untouched and require their pinned original implementation for import. Never
+reinterpret or automatically migrate old assessments after changing layout/code
+hashes. Only fresh, independently completed layout-2 workbooks use this adapter.
 
 ## Commands after approval and six trusted imports
 
@@ -195,13 +251,14 @@ python3 -B -m llm_experiments.human_review selection-report \
 Fill a private category-to-reviewer JSON object with the seven keys
 `transkription`, `hamming`, `translation`, `motivsuche`, `alignment`,
 `phylo_distanz`, `phylo_verwandtschaft` and nonempty reviewer names. Explicitly
-set `human_sample` to the approved 10 or 15, and `human_scopes` to a nonempty shell
-array containing the approved scopes (or `none` alone). Neither is defaulted:
+set `human_sample=10` for the approved initial sample, and `human_scopes` to a
+nonempty shell array containing the subsequently approved scopes (or `none`
+alone only if explicitly approved). The disagreement scope is not defaulted:
 
 ```bash
 python3 -B -m llm_experiments.human_review generate \
   --experiment "$human_exp" --imported "${human_imports[@]}" \
-  --sample-percent "${human_sample:?Set approved 10 or 15}" \
+  --sample-percent "${human_sample:?Set 10 for initial generation}" \
   --disagreement-scope "${human_scopes[@]}" \
   --assignments /PRIVATE/PATH/human_assignments.json \
   --decisions-approved \
@@ -249,6 +306,9 @@ save/reopen. Preserve manual/error sidecars and human versus adjudicated results
 
 ## Optional overlapping human assessments
 
+The current researcher decision keeps this disabled. A sample extension does
+not activate overlapping reviewers.
+
 Disabled unless `--overlap /PRIVATE/PATH/overlap.json` is explicitly supplied.
 The private configuration must contain `enabled: true`, `approved: true`,
 `independent_distribution_confirmed: true`, and an explicit `responses` list of
@@ -263,6 +323,124 @@ The configuration assertion is an organizational distribution requirement, not a
 OS access-control mechanism. Do not activate overlap if researchers cannot keep
 the files isolated. The default non-overlapping category assignment does **not**
 support human-human inter-rater reliability estimates.
+
+## Incremental extension without reassessment
+
+`llm_experiments.human_extension` adds separate blinded supplements while
+preserving the existing layout-2 manifests, importer and code pins. It never
+rewrites an issued or completed workbook. It excludes **every previously issued
+primary response**, whether complete, partial or not yet started; unfinished
+initial work continues in its original workbook. Deduplication uses the private
+candidate-response association, not original task ID alone. Different candidate
+responses to the same task remain separate reviews.
+
+The extension reuses the initial private randomization key, so Review-IDs remain
+stable; it never moves old rows or resets ratings/notes. Category reviewer
+assignments, predefined nested sample, source provenance, scientific inputs and
+selection policy must agree with the initial frozen package. The supplement
+contains only new response IDs, mixed within categories, and the same readable
+reference resource. No public fields expose candidate identity, 10%/15%
+membership, disagreement reasons or judge scores. Use neutral batch filenames
+and share only each workbook/reference pair, never the private directory.
+Timing and receipt of another batch can reveal that work was extended; this
+organizational recognition limit is not eliminated by pseudonyms.
+
+With sample-only synthetic controls there are 19 new responses (127 criterion
+rows) after the initial 38 (251 criterion rows). The actual supplement can be
+smaller if targeted review already included some nested-sample responses. It can
+be empty. Never resend an already assigned response merely to label it a 15%
+sample member; membership is private analysis metadata.
+
+Future commands, **after** the six-import gate, the pending disagreement decision
+and a separate extension decision/rationale are satisfied:
+
+```sh
+python3 -B -m llm_experiments.human_extension extend \
+  --experiment results/reviews/rubric_v2_standalone_v1_1 \
+  --imported /PRIVATE/SIX/TRUSTED/IMPORT/DIRECTORIES \
+  --root-private /PRIVATE/INITIAL/HUMAN \
+  --workbook /NEW/BLINDED/Review_Batch_02.xlsm \
+  --private /NEW/PRIVATE/EXTENSION \
+  --extension-approved \
+  --extension-reason 'Record the actual time/workload decision and rationale'
+```
+
+The imported argument must enumerate all six actual trusted directories; the
+placeholder above is not executable study configuration. Add
+`--previous-private /PRIVATE/PRIOR/EXTENSION` to include already issued registered
+supplements in a subsequent check. An append-only root `incremental_history/`
+receipt prevents duplicate issuance. A request including all prior packages
+returns zero new responses rather than issuing a redundant workbook. An
+interrupted reserved receipt requires investigation, not deletion or bypass.
+No extension enables new overlap or changes disagreement policy implicitly.
+
+Complete and import each workbook separately using the existing importer and
+its own private directory. Only after independent finalization and explicit
+unblinding authorization combine the primary imports:
+
+```sh
+python3 -B -m llm_experiments.human_extension unblind-chain \
+  --root-private /PRIVATE/INITIAL/HUMAN \
+  --root-import /PRIVATE/INITIAL/TRUSTED_IMPORT \
+  --supplement /PRIVATE/EXTENSION /PRIVATE/EXTENSION/TRUSTED_IMPORT \
+  --output /NEW/PRIVATE/COMBINED --authorized
+```
+
+The existing trusted import/unblinding checks authenticate every package before
+combination. Duplicate human associations stop the merge. Output keeps
+`validation_10_percent.jsonl`, `validation_15_percent.jsonl` and
+`targeted_population.jsonl` separate, with both predefined membership flags on
+matched records. Original 10% observations retain their exact criterion
+assessments and notes. The initial 38-response validation population remains
+identifiable regardless of extension or targeted overlap. Isolated overlapping
+reviewer imports remain in their existing separate workflow; they are not
+silently folded into primary extension populations. No metrics are calculated.
+
+The conditional extension should record the decision, timing, available time,
+disagreement workload and rationale **before examining extension human outcomes**.
+The nested 15% population is not an independent replication. Workload/time-based
+extension may create operational selection/completion effects; report the
+conditional decision, incomplete coverage and population-specific denominators.
+Do not pool disagreement-targeted cases into representative validation estimates,
+replace the initial 10% analysis silently, or imply that extension removes
+uncertainty. This implementation records rationale but does not verify when a
+researcher made the decision or enforce outcome blindness outside the files.
+
+## Read-only staging and native import acceptance
+
+The trusted importer remains pinned and unchanged. A request without
+`--finalized` is rejected. With that flag, the importer still verifies the issued
+workbook and scientific fields. It can archive invalid/unassessed records in a
+validation artifact; `finalization_confirmed` records the researcher's assertion,
+not proof that every assignment is scientifically complete. Invalid records
+block authorized unblinding. Valid scientifically unresolved assessments remain
+incomplete, with `no status`; no ratings are invented to complete coverage.
+
+When native integrity or incomplete fields prevent trusted processing, inspect
+without weakening the importer:
+
+```sh
+python3 -B -m llm_experiments.human_acceptance \
+  --private results/tests/human_native_v2/synthetic_private \
+  --workbook results/tests/human_native_v2/Human_Review_Synthetic_Completed.xlsm \
+  --output /NEW/SYNTHETIC/STAGING
+```
+
+This utility authenticates the original private metadata, retains raw G:K and
+task notes, reports scientific validation errors, and compares cached Excel
+labels with **provisional rating-only** aggregation. It never produces trusted
+reviews, a finalization receipt, an import ledger or unblinded records. Native
+OOXML rule grouping/revision identifiers are inspected separately from effective
+conditions; those diagnostic comparisons do not relax the pinned VBA/hash check.
+
+The 2026-12-01 submitted synthetic native file is **not accepted for trusted
+import**: its VBA hash differs and VC dropdowns G5:G7 differ from issuance.
+It has 33 ratings but no justifications or checked indicators. See
+`results/tests/human_accept_v1/REPORT.md` for exact counts, preserved evidence and
+separately labelled programmatic controls. The researcher-reported native visual
+and functional acceptance is retained, while trusted-import acceptance remains
+blocked. Do not patch source hashes, replace the submitted VBA, fill missing
+manual fields or relabel that file as successfully imported.
 
 ## Analysis preparation and technical acceptance
 

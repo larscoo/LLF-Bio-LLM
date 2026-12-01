@@ -1,0 +1,107 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "phylo_distanz-66bde672b72ece4c",
+  "task_type": "phylo_distanz",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-PD1",
+      "dimension": "RE",
+      "description": "Connecting path identification: Explain how the unique path connecting the two specified taxa is identified in the given phylogenetic tree, providing sufficient task-specific information to make the selected path verifiable.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Identifies the T10 subclade, both root branches and the T4 terminal edge.",
+      "evidence_quote": "The path from T10 to T4 goes from T10 up to its parent (length 2), then to the internal node of the left clade (length 12), then to the root of the left clade (length 2), across the root to the right clade (length 5), and finally down to T4 (length 1).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PD2",
+      "dimension": "RE",
+      "description": "Branch-length distance principle: Explain that the phylogenetic distance is calculated by summing the lengths of all branches along the connecting path between the two taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Defines the total as the sum of the lengths traversed.",
+      "evidence_quote": "The total distance is the sum of these edge lengths: 2 + 12 + 2 + 5 + 1 = 22.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-PD3",
+      "dimension": "RE",
+      "description": "Task-specific distance calculation: Explain how the distance is calculated from the branch lengths along the identified path, providing an explicit sum, the relevant branch lengths, or an equivalent verifiable calculation. Merely reporting the final distance is insufficient.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Gives all five lengths in route order and their sum.",
+      "evidence_quote": "The total distance is the sum of these edge lengths: 2 + 12 + 2 + 5 + 1 = 22.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PD1",
+      "dimension": "VC",
+      "description": "Correct path selection: Any explicitly identified or described connecting path must follow the actual tree topology, include all necessary edges, and exclude branches outside the unique path between the queried taxa.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The specified edges ascend from T10 via the T2/T10 clade to the common root and descend to T4. The earlier root-split description identifies the two internal edges unambiguously.",
+      "evidence_quote": "The path from T10 to T4 goes from T10 up to its parent (length 2), then to the internal node of the left clade (length 12), then to the root of the left clade (length 2), across the root to the right clade (length 5), and finally down to T4 (length 1).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PD2",
+      "dimension": "VC",
+      "description": "Correct branch-length calculation: Any explicitly identified branch lengths, intermediate sums, or calculations must be consistent with the given tree and arithmetically correct.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The two terminal lengths 2 and 1 and internal lengths 12, 2 and 5 total 22.",
+      "evidence_quote": "The total distance is the sum of these edge lengths: 2 + 12 + 2 + 5 + 1 = 22.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-PD3",
+      "dimension": "VC",
+      "description": "Correct distance interpretation: Any explicit interpretation of the calculated distance must respect the meaning and units of the provided branch lengths and must not equate branch-length distance with evolutionary time without additional assumptions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The total is interpreted as the sum of tree edge lengths in the supplied distance scale.",
+      "evidence_quote": "The total distance is the sum of these edge lengths: 2 + 12 + 2 + 5 + 1 = 22.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and applicability features and compare them with the frozen reference.",
+      "input": "phylo_distanz-66bde672b72ece4c",
+      "result": "Reference reproduced. {\"distanz\":22}"
+    }
+  ]
+}

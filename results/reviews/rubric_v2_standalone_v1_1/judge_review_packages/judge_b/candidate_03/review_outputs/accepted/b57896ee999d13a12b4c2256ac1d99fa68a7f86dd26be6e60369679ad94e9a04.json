@@ -1,0 +1,92 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "hamming-6e2c105a99413a25",
+  "task_type": "hamming",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-H1",
+      "dimension": "RE",
+      "description": "Comparison method: Explain that the Hamming distance is determined by comparing nucleotides at corresponding positions in two equal-length sequences and counting the mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Defines the distance by counting unequal pairs at corresponding indices in equal-length strings.",
+      "evidence_quote": "The Hamming distance between two strings of equal length is the number of positions at which the corresponding symbols are different.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-H2",
+      "dimension": "RE",
+      "description": "Task-specific mismatch assessment: Explain how the comparison applies to the given sequences, providing sufficient information to verify the mismatch count, such as mismatch positions, an explicit comparison, or an equivalent verifiable justification.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Specifies the whole interval and illustrates two indexed nucleotide comparisons.",
+      "evidence_quote": "For example, at index 0, 'A' in Sequence 1 differs from 'C' in Sequence 2; at index 8, 'A' differs from 'G'; and so on for all positions.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H1",
+      "dimension": "VC",
+      "description": "Position-wise comparison: Any explicitly described or demonstrated comparisons must use corresponding nucleotide positions without introducing sequence shifts, insertions, or deletions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The zero-based range covers exactly the given 18 paired bases.",
+      "evidence_quote": "By comparing each position from index 0 to 17, we find that every corresponding nucleotide differs between the two sequences.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H2",
+      "dimension": "VC",
+      "description": "Mismatch identification: Any explicitly identified mismatches or matches must agree with the given sequences; matching nucleotides must not be counted as mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The examples A/C at index 0 and A/G at index 8 agree with the input, as does the full mismatch interval.",
+      "evidence_quote": "For example, at index 0, 'A' in Sequence 1 differs from 'C' in Sequence 2; at index 8, 'A' differs from 'G'; and so on for all positions.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H3",
+      "dimension": "VC",
+      "description": "Mismatch counting: Any explicitly demonstrated mismatch count or calculation must be arithmetically correct and consistent with the identified positions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Every index 0 through 17 differs, yielding 18.",
+      "evidence_quote": "Since there are no matching positions, the number of differing positions is equal to the total length of the sequences, which is 18.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and applicability features and compare them with the frozen reference.",
+      "input": "hamming-6e2c105a99413a25",
+      "result": "Reference reproduced. {\"distanz\":18}"
+    }
+  ]
+}

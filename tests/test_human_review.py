@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from dataset_pipeline import rubric_v20 as rubric
 from llm_experiments import human_review as human, human_workbook as workbook, human_metrics as metrics
 from llm_experiments import judge_review_runtime as runtime
+from llm_experiments import human_notes
 from llm_experiments.judge_standalone import standalone_catalog
 
 
@@ -74,10 +75,10 @@ def complete_submission(private, destination, *, assignment='primary', unresolve
         for row, c in zip(range(loc['criterion_first'], loc['criterion_last']+1), criteria):
             app = p['reference']['task_applicability'][c['id']]
             for col, value in {'G': 'Correct' if app else 'Not applicable', 'H': 'Synthetic human assessment.',
-                               'I': 'Synthetic explicit claim', 'J': 'ja', 'M': '' if c['dimension']=='RE' else 'present' if app else 'not_task_applicable', 'N': 'nein', 'O': ''}.items(): cells[col+str(row)] = value
+                               'I': 'Synthetic explicit claim', 'J': 'ja', 'K': ''}.items(): cells[col+str(row)] = value
     if unresolved:
         row = min(m['criterion_first'] for m in meta['locations'].values())
-        cells.update({f'G{row}': '', f'J{row}': 'in progress', f'N{row}': 'ja', f'O{row}': 'unresolved_assessment,rubric_conflict'})
+        cells.update({f'G{row}': '', f'J{row}': 'in progress', f'K{row}': 'Manual review: unresolved assessment; rubric conflict'})
     edit_cells(private/meta['issued_file'], destination, {'xl/worksheets/sheet2.xml': cells})
 
 
@@ -181,15 +182,15 @@ class WorkbookImportTests(unittest.TestCase):
             self.assertNotIn('xl/calcChain.xml',a.namelist());self.assertNotIn(b'macro="KriterienAktualisieren"',a.read('xl/drawings/drawing1.xml'))
             for name in a.namelist():
                 if name.endswith('.xml') or name.endswith('.rels'):ET.fromstring(a.read(name))
-        self.assertEqual(len(sheets['Aufgaben & Antworten']['formulas']),38*3)
-        self.assertEqual(len(sheets['Kriterienbewertung B']['cells']),16)
+        self.assertEqual(len(sheets['Aufgaben & Antworten']['formulas']),38)
+        self.assertEqual(len(sheets['Kriterienbewertung B']['cells']),11)
 
     def test_all_inputs_original_and_distinct_response_ids(self):
         m=runtime.read_json(self.private/'human_review_mapping.json')['entries'];s=workbook.worksheet_cells(self.path)['Aufgaben & Antworten']['cells']
         self.assertEqual(len(m),38)
         for rid,entry in m.items():
             n=str(entry['assessment_location']['task_row']);source=self.context['responses'][entry['response_key']]['candidate']
-            self.assertEqual(s['B'+n],rid);self.assertEqual(s['C'+n],source['task_id']);self.assertEqual(s['D'+n],source['question']);self.assertEqual(s['E'+n],source['explanation'])
+            self.assertEqual(s['B'+n],rid);self.assertEqual(s['C'+n],'');self.assertEqual(s['D'+n],source['question']);self.assertEqual(s['E'+n],source['explanation'])
 
     def test_private_json_schemas_match_generated_artifacts(self):
         for filename in ('mapping','manifest'):
@@ -216,6 +217,51 @@ class WorkbookImportTests(unittest.TestCase):
                 self.assertFalse(any('Insufficient' in f or 'Not assessable' in f for f in rule['formulas']))
         self.assertEqual(len(priorities),len(set(priorities)))
         self.assertIn('"Not applicable"',[f for cf in s['conditional_formats'] for r in cf['rules'] for f in r['formulas']])
+
+    def test_template_fidelity_columns_styles_widths_and_navigation(self):
+        def expanded_columns(root):
+            return {n:{k:v for k,v in col.attrib.items() if k not in ('min','max')}
+                    for col in (root.find(workbook.tag('cols')) or [])
+                    for n in range(int(col.get('min')),int(col.get('max'))+1)}
+        with ZipFile(self.path) as actual, ZipFile(rubric.TEMPLATE) as original:
+            for i in (2,3,5,6):
+                a,b=(ET.fromstring(z.read(f'xl/worksheets/sheet{i}.xml')) for z in (actual,original))
+                self.assertEqual(expanded_columns(a),expanded_columns(b))
+                self.assertEqual(ET.tostring(a.find(workbook.tag('sheetViews'))),ET.tostring(b.find(workbook.tag('sheetViews'))))
+            for i in (2,3):
+                root=ET.fromstring(actual.read(f'xl/worksheets/sheet{i}.xml'))
+                self.assertTrue(all(len(row)==11 for row in root.find(workbook.tag('sheetData'))))
+            a,b=(ET.fromstring(z.read('xl/worksheets/sheet4.xml')) for z in (actual,original))
+            widths_a,widths_b=expanded_columns(a),expanded_columns(b)
+            for n,old in enumerate((1,2,3,4,5,7,8,9,14),1):self.assertEqual(widths_a[n],widths_b[old])
+            self.assertEqual(len(a.find(workbook.tag('sheetData'))[0]),9)
+            for sheet in (a,ET.fromstring(actual.read('xl/worksheets/sheet2.xml'))):
+                self.assertIsNotNone(sheet.find(workbook.tag('hyperlinks')))
+            self.assertEqual(ET.tostring(ET.fromstring(actual.read('xl/workbook.xml')).find(workbook.tag('definedNames'))),
+                             ET.tostring(ET.fromstring(original.read('xl/workbook.xml')).find(workbook.tag('definedNames'))))
+        source=rubric.workbook_source()['Aufgaben & Antworten']['formulas']['G2']['text']
+        for addr,value in workbook.worksheet_cells(self.path)['Aufgaben & Antworten']['formulas'].items():
+            self.assertEqual(value['text'],workbook.native.translate(source,int(addr[1:])-2))
+
+    def test_reference_resource_is_blinded_complete_and_hash_bound(self):
+        from html import unescape
+        manifest=runtime.read_json(self.private/'human_review_manifest.json')
+        reference=self.path.with_name(self.path.stem+'_References.html')
+        text=unescape(reference.read_text())
+        snapshots=runtime.read_json(self.private/'scientific_inputs.json')['primary']
+        self.assertEqual(runtime.digest(reference),manifest['assignments']['primary']['scientific_reference']['sha256'])
+        self.assertEqual(reference.read_bytes(),(self.private/'primary_references.html').read_bytes())
+        for rid,p in snapshots.items():
+            self.assertIn(rid,text);self.assertNotIn(p['candidate']['task_id'],text)
+            self.assertIn(p['reference']['reference_evidence']['synthetic'],text)
+            for cid in p['reference']['task_applicability']:self.assertIn(cid,text)
+        for forbidden in ('SECRET_MODEL','SECRET_RUN','PRIVATE_MASTER','PRIVATE_SENTINEL','candidate_01','stratified_validation'):
+            self.assertNotIn(forbidden,text)
+
+    def test_fixed_reviewer_assignment_and_invented_technical_columns_refused(self):
+        root,private=self._fresh_private();bad=root/'bad.xlsm'
+        edit_cells(self.path,bad,{'xl/worksheets/sheet4.xml':{'H2':'Reassigned'}})
+        with self.assertRaisesRegex(ValueError,'Immutable'):human.import_workbook(private,bad,root/'import',finalized=True)
 
     def _fresh_private(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);root=Path(t.name)
@@ -252,7 +298,7 @@ class WorkbookImportTests(unittest.TestCase):
     def test_unresolved_applicability_uses_existing_null_reason_contract(self):
         root,private=self._fresh_private();good=root/'good.xlsm';complete_submission(private,good)
         bad=root/'unresolved.xlsm'
-        edit_cells(good,bad,{'xl/worksheets/sheet2.xml':{'L2':'unresolved','G2':'','J2':'in progress','N2':'ja','O2':'unresolved_assessment,unresolved_applicability'}})
+        edit_cells(good,bad,{'xl/worksheets/sheet2.xml':{'G2':'','J2':'in progress','K2':'Applicability: unresolved'}})
         report=human.import_workbook(private,bad,root/'import',finalized=True)
         self.assertEqual(report['incomplete_reviews'],1);self.assertEqual(report['invalid_reviews'],0)
         item=next(r for r in runtime.jsonl(root/'import/human_reviews.jsonl') if not r['complete'])['review']['criterion_evaluations'][0]
@@ -262,11 +308,14 @@ class WorkbookImportTests(unittest.TestCase):
         root,private=self._fresh_private();good=root/'good.xlsm';complete_submission(private,good)
         content={'additional_scientific_errors':[{'evidence_quote':'Synthetic explicit claim','description':'Synthetic independently noted error','independent_verification':'Synthetic verification fixture','manual_review':True}],
                  'verification_calculations':[{'tool':'synthetic Python fixture','calculation':'synthetic arithmetic','input':'1+1','result':'2'}]}
-        submitted=root/'with_checks.xlsm';edit_cells(good,submitted,{'xl/worksheets/sheet4.xml':{'N2':runtime.canonical(content)}})
+        note=('Additional error: Synthetic independently noted error\nEvidence: Synthetic explicit claim\nIndependent verification: Synthetic verification fixture\n\n'
+              'Calculation: synthetic arithmetic\nTool: synthetic Python fixture\nInput: 1+1\nResult: 2')
+        submitted=root/'with_checks.xlsm';edit_cells(good,submitted,{'xl/worksheets/sheet4.xml':{'I2':note}})
         report=human.import_workbook(private,submitted,root/'import',finalized=True);self.assertEqual(report['invalid_reviews'],0)
         r=next(r for r in runtime.jsonl(root/'import/human_reviews.jsonl') if r['manual_review_flags'])
         self.assertEqual(r['review']['additional_scientific_errors'],content['additional_scientific_errors'])
         self.assertEqual(r['review']['verification_calculations'],content['verification_calculations'])
+        self.assertEqual(r['task_reviewer_note'],note)
         self.assertEqual(r['label'],'correct') # Shared rubric: preserve the flag; do not invent an aggregation override.
 
     def test_missing_assessments_reported_without_invention(self):
@@ -333,10 +382,34 @@ class WorkbookImportTests(unittest.TestCase):
         with self.assertRaises(ValueError):human.import_workbook(private,self.path,root/'import',finalized=True)
 
     def test_invalid_status_and_manual_indicator_retained_as_errors(self):
-        for col,value in [('G','Insufficient'),('G','Bogus'),('N','yes')]:
+        for col,value in [('G','Insufficient'),('G','Bogus'),('K','Manual review: unknown label')]:
             root,private=self._fresh_private();good=root/'good.xlsm';complete_submission(private,good);bad=root/'bad.xlsm'
             edit_cells(good,bad,{'xl/worksheets/sheet2.xml':{col+'2':value}})
             report=human.import_workbook(private,bad,root/'import',finalized=True);self.assertEqual(report['invalid_reviews'],1)
+
+
+class HumanNotesTests(unittest.TestCase):
+    def test_explicit_status_representation_and_no_ordinary_prose_inference(self):
+        for status,app,claim in [('Correct',True,'present'),('Incorrect',True,'present'),('Not applicable',True,'absent'),('Not applicable',False,'not_task_applicable'),(None,True,'unresolved')]:
+            f=human_notes.criterion_fields(status,'in progress' if status is None else 'ja','ordinary comment','VC',app)
+            self.assertEqual(f['vc_claim_applicability'],claim)
+            self.assertEqual(f['manual_review'],status is None)
+        f=human_notes.criterion_fields('Incorrect','ja','verbatim note','RE',True)
+        self.assertEqual(f['manual_review_reasons'],['re_incorrect'])
+        self.assertEqual(human_notes.task_fields('A concern without a formal error claim.'),{'additional_scientific_errors':[],'verification_calculations':[]})
+
+    def test_no_silent_applicability_overrides_or_malformed_error_blocks(self):
+        with self.assertRaises(ValueError):human_notes.criterion_fields('Correct','ja','Applicability: no','RE',True)
+        for note in ('Additional error: incomplete','Calculation: missing fields','Additional error: bad\nEvidence: x\nUnknown: y'):
+            with self.subTest(note=note),self.assertRaises(ValueError):human_notes.task_fields(note)
+
+    def test_multiple_errors_checks_unicode_continuations_and_explicit_flags(self):
+        note='Additional error: α\nEvidence: β\nIndependent verification: γ\n  δ\n\nAdditional error: ε\nEvidence: ζ\nIndependent verification: η'
+        fields=human_notes.task_fields(note)
+        self.assertEqual(len(fields['additional_scientific_errors']),2)
+        self.assertEqual(fields['additional_scientific_errors'][0]['independent_verification'],'γ\nδ')
+        f=human_notes.criterion_fields(None,'in progress','Manual review: rubric conflict; reference conflict\nApplicability: unresolved','VC',True)
+        self.assertIsNone(f['task_level_applicable']);self.assertEqual(set(f['manual_review_reasons']),{'rubric_conflict','reference_conflict','unresolved_applicability','unresolved_assessment'})
 
 
 class AnalysisTests(unittest.TestCase):

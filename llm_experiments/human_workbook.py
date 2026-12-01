@@ -152,135 +152,187 @@ def template_audit(template=rubric.TEMPLATE):
             "native_excel_verified": False}
 
 
-def build_workbook(path, public_rows, catalog, scientific_prompt, *, template=rubric.TEMPLATE):
-    """Only a new workbook. public_rows is an explicit public-field projection."""
+def _project_main_layout(raw):
+    """Project original styles/widths with removed columns, rather than restyle."""
+    root = ET.fromstring(raw); cols = root.find(tag('cols')); definitions = {}
+    for c in cols:
+        for n in range(int(c.get('min')), min(int(c.get('max')),16)+1): definitions[n] = dict(c.attrib)
+    for c in list(cols): cols.remove(c)
+    source_numbers = (1,2,3,4,5,7,8,9,14)
+    for n, old in enumerate(source_numbers,1):
+        ET.SubElement(cols,tag('col'),{**definitions[old],'min':str(n),'max':str(n)})
+    return re.sub(r'<cols\b.*?</cols>',lambda m:native.xml(cols),raw.decode(),flags=re.S).encode()
+
+
+def _links(raw, destinations):
+    text = re.sub(r'<hyperlinks\b.*?</hyperlinks>', '', raw.decode(),flags=re.S)
+    links = ET.Element(tag('hyperlinks'))
+    for addr, location in destinations:
+        ET.SubElement(links,tag('hyperlink'),{'ref':addr,'location':location})
+    anchor = re.search(r'<(?:printOptions|pageMargins|pageSetup|drawing)\b',text)
+    if not anchor: raise ValueError('No safe hyperlink insertion point')
+    return (text[:anchor.start()]+native.xml(links)+text[anchor.start():]).encode()
+
+
+def build_references(path, public_rows):
+    """Readable, blinded scientific resource; identifying mapping stays private."""
     path = Path(path)
-    if path.exists(): raise FileExistsError("Human workbook is immutable; use a fresh path")
-    if not public_rows: raise ValueError("No human assignments")
-    with ZipFile(template) as z: parts = {n: z.read(n) for n in z.namelist()}
-    shared = ["".join(t.text or "" for t in s.findall(".//{*}t")) for s in ET.fromstring(parts["xl/sharedStrings.xml"])]
-    # Convert every old shared string to an inline value, then prune the original
-    # pool. Deleted examples and headers must not survive as hidden ZIP content.
-    for i in range(1, 7):
-        key = f"xl/worksheets/sheet{i}.xml"
+    if path.exists(): raise FileExistsError('Reference resource exists')
+    def render(v):
+        if isinstance(v,dict):
+            return '<dl>'+''.join('<dt>'+escape(str(k).replace('_',' '))+'</dt><dd>'+render(x)+'</dd>' for k,x in v.items())+'</dl>'
+        if isinstance(v,list): return '<ol>'+''.join('<li>'+render(x)+'</li>' for x in v)+'</ol>'
+        if v is None: return '<span>Not recorded</span>'
+        if type(v) is bool: return 'Yes' if v else 'No'
+        return '<pre>'+escape(str(v))+'</pre>'
+    sections = []
+    for p in public_rows:
+        ref = reference_projection(p['reference']); ref['task_id'] = p['review_id']
+        sections.append('<section id="'+p['review_id']+'"><h2>'+p['review_id']+'</h2><p>'+escape(p['candidate']['task_type'])+'</p>'+render(ref)+'</section>')
+    html = ('<!doctype html><html lang="en"><meta charset="utf-8"><title>Blinded scientific references</title>'
+            '<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:1rem}dt{font-weight:600;margin-top:.7rem}'
+            'dd{margin-left:1.5rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}section{border-top:1px solid #ccd;padding:1rem 0}</style>'
+            '<h1>Scientific references</h1><p>Find the full Review-ID with your browser search. Reference evidence supports independent verification; equivalent valid reasoning is accepted.</p>'
+            + ''.join(sections)+'</html>')
+    with path.open('x',encoding='utf-8',newline='') as stream: stream.write(html)
+    return {'file':path.name,'sha256':runtime.digest(path),'review_ids':[p['review_id'] for p in public_rows]}
+
+
+def build_workbook(path, public_rows, catalog, scientific_prompt, *, template=rubric.TEMPLATE):
+    """Fresh template-faithful projection with A:K assessment fields only."""
+    path = Path(path)
+    if path.exists(): raise FileExistsError('Human workbook is immutable; use a fresh path')
+    if not public_rows: raise ValueError('No human assignments')
+    with ZipFile(template) as z: parts = {n:z.read(n) for n in z.namelist()}
+    shared = [''.join(t.text or '' for t in s.findall('.//{*}t')) for s in ET.fromstring(parts['xl/sharedStrings.xml'])]
+    for i in range(1,7):
+        key = f'xl/worksheets/sheet{i}.xml'
         def inline(match):
-            cell = ET.fromstring('<wrapper xmlns="' + NS + '">' + match[0] + '</wrapper>')[0]
-            native.set_text(cell, shared[int(cell.findtext(tag("v")))])
+            cell = ET.fromstring('<wrapper xmlns="'+NS+'">'+match[0]+'</wrapper>')[0]
+            native.set_text(cell,shared[int(cell.findtext(tag('v')))])
             return native.xml(cell)
-        parts[key] = re.sub(r'<c\b[^>]*\bt="s"[^>]*>.*?</c>', inline, parts[key].decode(), flags=re.S).encode()
-    parts["xl/sharedStrings.xml"] = f'<sst xmlns="{NS}" count="0" uniqueCount="0"/>'.encode()
-    main_key = "xl/worksheets/sheet4.xml"; crit_key = "xl/worksheets/sheet2.xml"
-    main_root = ET.fromstring(parts[main_key]); crit_root = ET.fromstring(parts[crit_key])
-    main_proto = main_root.find(tag("sheetData"))[1]; crit_proto = crit_root.find(tag("sheetData"))[1]
-    main_rows = [_row(MAIN_HEADERS, 1, main_root.find(tag("sheetData"))[0])]
-    crit_headers = [native.cell_value(c, []) for c in crit_root.find(tag("sheetData"))[0]]
-    crit_headers[1] = "Review-ID"
-    crit_rows = [_row(crit_headers + CRITERION_EXTRA, 1, crit_root.find(tag("sheetData"))[0])]
-    locations = {}; dimensions = []
-    source_formula = rubric.workbook_source(template)["Aufgaben & Antworten"]["formulas"]["G2"]["text"]
-    for n, p in enumerate(public_rows, 2):
-        rid = p["review_id"]; c = p["candidate"]; ref = p["reference"]; reviewer = p["reviewer"]
-        if rid in locations: raise ValueError("Duplicate public review ID")
-        start = len(crit_rows) + 1
-        for criterion in catalog["catalogs"][c["task_type"]]["criteria"]:
-            rownum = len(crit_rows) + 1
-            crit_rows.append(_row([c["task_type"], rid, criterion["id"], criterion["dimension"], criterion["description"],
-                                   criterion["applicability"], None, None, None, None, None,
-                                   "ja" if ref["task_applicability"][criterion["id"]] else "nein", None, "nein", None, reviewer], rownum, crit_proto))
-            dimensions.append((rownum, criterion["dimension"]))
-        locations[rid] = {"task_row": n, "criterion_first": start, "criterion_last": len(crit_rows)}
-        scientific = {k: ref[k] for k in ("reference_answer", "reference_evidence", "verification_details") if k in ref}
-        row = _row([c["task_type"], rid, c["task_id"], c["question"], c["explanation"], runtime.canonical(c["input"]),
-                    None, "open", reviewer, runtime.canonical(scientific), runtime.canonical(ref["task_applicability"]),
-                    runtime.canonical(ref.get("conventions", {})), None, None, None], n, main_proto)
-        visible_lines = max(sum(max(1, (len(line)+width-1)//width) for line in value.split('\n')) for value, width in ((c['question'], 64), (c['explanation'], 90)))
-        row.set('ht', str(min(409.5, max(68, visible_lines*15+12))))
-        _formula(row, "G", native.translate(source_formula, n - 2))
-        _formula(row, "M", f'COUNTIF(\'Kriterienbewertung A\'!J{start}:J{len(crit_rows)},"ja")/ROWS(\'Kriterienbewertung A\'!J{start}:J{len(crit_rows)})')
-        _formula(row, "O", f'HYPERLINK("#\'Kriterienbewertung A\'!B{start}","Kriterien")')
-        main_rows.append(row)
-    parts[main_key] = _replace_rows(parts[main_key], main_rows, "O")
-    # Remove final-answer, model, second-reviewer and confirmed-label dropdowns.
-    text = re.sub(r'<dataValidations\b.*?</dataValidations>', '', parts[main_key].decode(), flags=re.S)
-    text = re.sub(r'<conditionalFormatting\b.*?</conditionalFormatting>', '', text, flags=re.S)
-    dv = ET.Element(tag("dataValidations"), {"count": "1"})
-    dv.append(_validation([f"H2:H{len(main_rows)}"], ["open", "in progress", "reviewed"]))
-    parts[main_key] = _insert_before_layout(text.encode(), native.xml(dv))
-    # Existing aggregate colors, extended to every new human response row.
-    primary_cf = ET.fromstring(parts[crit_key]); aggregate_styles = {}
-    for rule in primary_cf.findall('.//'+tag('cfRule')):
+        parts[key] = re.sub(r'<c\b[^>]*\bt="s"[^>]*>.*?</c>',inline,parts[key].decode(),flags=re.S).encode()
+    parts['xl/sharedStrings.xml'] = f'<sst xmlns="{NS}" count="0" uniqueCount="0"/>'.encode()
+    main_key,crit_key = 'xl/worksheets/sheet4.xml','xl/worksheets/sheet2.xml'
+    main_root,crit_root = ET.fromstring(parts[main_key]),ET.fromstring(parts[crit_key])
+    main_data,crit_data = main_root.find(tag('sheetData')),crit_root.find(tag('sheetData'))
+    # Remap each projected style to its original role, including header styles.
+    def main_proto(source):
+        proto = deepcopy(source); old={re.sub(r'\d','',c.get('r')):c for c in source}
+        for c in list(proto): proto.remove(c)
+        for n,col in enumerate(MAIN_SOURCE_COLUMNS,1):
+            c=deepcopy(old[col]) if col in old else ET.Element(tag('c'),{'s':'2'})
+            c.set('r',chr(64+n)+'1');proto.append(c)
+        return proto
+    main_rows = [_row(MAIN_HEADERS,1,main_proto(main_data[0]))]
+    headers = [native.cell_value(c,[]) for c in crit_data[0]];headers[1]='Review-ID'
+    crit_rows = [_row(headers,1,crit_data[0])]
+    prototypes = {native.cell_value(next(c for c in row if c.get('r').startswith('C')),[]):row for row in list(crit_data)[1:]}
+    locations,dimensions,main_links,criterion_links = {},[],[],[]
+    source_formula = rubric.workbook_source(template)['Aufgaben & Antworten']['formulas']['G2']['text']
+    for n,p in enumerate(public_rows,2):
+        rid,c,ref = p['review_id'],p['candidate'],p['reference']
+        if rid in locations: raise ValueError('Duplicate public review ID')
+        start=len(crit_rows)+1
+        for criterion in catalog['catalogs'][c['task_type']]['criteria']:
+            rownum=len(crit_rows)+1
+            crit_rows.append(_row([c['task_type'],rid,criterion['id'],criterion['dimension'],criterion['description'],criterion['applicability'],None,None,None,None,None],rownum,prototypes[criterion['id']]))
+            dimensions.append((rownum,criterion['dimension']))
+            criterion_links.append(('B'+str(rownum),"'Aufgaben & Antworten'!B"+str(n)))
+        locations[rid]={'task_row':n,'criterion_first':start,'criterion_last':len(crit_rows)}
+        row=_row([c['task_type'],rid,c.get('difficulty',''),c['question'],c['explanation'],None,'open',p['reviewer'],None],n,main_proto(main_data[1]))
+        visible_lines=max(sum(max(1,(len(line)+width-1)//width) for line in value.split('\n')) for value,width in ((c['question'],64),(c['explanation'],66)))
+        row.set('ht',str(min(409.5,max(78,visible_lines*15+12))));row.set('customHeight','1')
+        _formula(row,'F',native.translate(source_formula,n-2))
+        main_rows.append(row);main_links.append(('B'+str(n),"'Kriterienbewertung A'!B"+str(start)))
+    parts[main_key]=_project_main_layout(_replace_rows(parts[main_key],main_rows,'I'))
+    text=re.sub(r'<dataValidations\b.*?</dataValidations>','',parts[main_key].decode(),flags=re.S)
+    text=re.sub(r'<conditionalFormatting\b.*?</conditionalFormatting>','',text,flags=re.S)
+    dv=ET.Element(tag('dataValidations'),{'count':'1'})
+    dv.append(_validation([f'G2:G{len(main_rows)}'],['open','in progress','reviewed']))
+    parts[main_key]=_insert_before_layout(text.encode(),native.xml(dv))
+    aggregate_styles={}
+    for rule in ET.fromstring(parts[crit_key]).findall('.//'+tag('cfRule')):
         for f in rule.findall(tag('formula')):
-            match = re.search(r'"([^"]+)"', f.text or '')
-            if match and rule.get('dxfId'): aggregate_styles[match[1].casefold()] = rule.get('dxfId')
-    labels = [label for values in catalog['annotation_contract']['binary_groups'].values() for label in values]
-    cfs = []
-    for priority, label in enumerate(labels, 1):
+            match=re.search(r'"([^"]+)"',f.text or '')
+            if match and rule.get('dxfId'): aggregate_styles[match[1].casefold()]=rule.get('dxfId')
+    labels=[label for values in catalog['annotation_contract']['binary_groups'].values() for label in values]
+    cfs=[]
+    for priority,label in enumerate(labels,1):
         if label not in aggregate_styles: raise ValueError('Template has no aggregate style for '+label)
-        cf = ET.Element(tag('conditionalFormatting'), {'sqref': f'G2:G{len(main_rows)}'})
-        rule = ET.SubElement(cf, tag('cfRule'), {'type': 'cellIs', 'operator': 'equal', 'priority': str(priority), 'stopIfTrue': '1', 'dxfId': aggregate_styles[label]})
-        ET.SubElement(rule, tag('formula')).text = '"'+label+'"'; cfs.append(native.xml(cf))
-    parts[main_key] = _insert_before_layout(parts[main_key], ''.join(cfs))
-    parts[main_key] = _navigation(parts[main_key], 'O', len(main_rows), [(3, 36), (6, 64), (10, 80), (11, 42), (12, 50), (13, 18), (14, 70), (15, 18)])
-    parts[crit_key] = _formats_and_validation(_replace_rows(parts[crit_key], crit_rows, "P"), dimensions, catalog)
-    parts[crit_key] = _navigation(parts[crit_key], 'P', len(crit_rows), [(12, 20), (13, 26), (14, 20), (15, 44), (16, 24)])
-    # Preserve VBA sheet dependencies. B is a blank compatibility sheet, never a
-    # second primary assignment and never a carrier of judge/human assessments.
-    parts["xl/worksheets/sheet3.xml"] = _formats_and_validation(_replace_rows(parts["xl/worksheets/sheet3.xml"], [crit_rows[0]], "P"), [], catalog)
-    hidden_key = 'xl/worksheets/sheet6.xml'
-    hidden = ET.fromstring(parts[hidden_key]); hidden_rows = list(hidden.find(tag('sheetData')))
-    hidden_dimensions = []
+        cf=ET.Element(tag('conditionalFormatting'),{'sqref':f'F2:F{len(main_rows)}'})
+        rule=ET.SubElement(cf,tag('cfRule'),{'type':'cellIs','operator':'equal','priority':str(priority),'stopIfTrue':'1','dxfId':aggregate_styles[label]})
+        ET.SubElement(rule,tag('formula')).text='"'+label+'"';cfs.append(native.xml(cf))
+    parts[main_key]=_insert_before_layout(parts[main_key],''.join(cfs))
+    parts[main_key]=_navigation(parts[main_key],'I',len(main_rows),pane='<pane xSplit="4" ySplit="1" topLeftCell="E2" activePane="bottomRight" state="frozen"/>')
+    parts[main_key]=_links(parts[main_key],main_links)
+    parts[crit_key]=_formats_and_validation(_replace_rows(parts[crit_key],crit_rows,'K'),dimensions,catalog)
+    parts[crit_key]=_links(_navigation(parts[crit_key],'K',len(crit_rows)),criterion_links)
+    parts['xl/worksheets/sheet3.xml']=_formats_and_validation(_replace_rows(parts['xl/worksheets/sheet3.xml'],[crit_rows[0]],'K'),[],catalog)
+    hidden_key='xl/worksheets/sheet6.xml'; hidden=ET.fromstring(parts[hidden_key]);hidden_rows=list(hidden.find(tag('sheetData')))
+    hidden_dimensions=[]
     for row in hidden_rows[1:]:
-        number = int(row.get('r')); cells = {re.sub(r'\d', '', c.get('r')): c for c in row}
-        if 'B' in cells: native.set_text(cells['B'], '')
-        hidden_dimensions.append((number, native.cell_value(cells['D'], [])))
-    parts[hidden_key] = _formats_and_validation(_replace_rows(parts[hidden_key], hidden_rows, 'K'), hidden_dimensions, catalog)
-    # Replace the two-reviewer/answer-correctness metric dashboard with human
-    # progress. Scientific metric computation is a separate authorized analysis.
-    overview = ET.fromstring(parts["xl/worksheets/sheet1.xml"])
-    ovrows = [_row(["Human Review", "Wert"], 1, overview.find(tag('sheetData'))[0]), _row(["Zugewiesene Antworten", None], 2),
-              _row(["Abgeschlossene Kriterien", None], 3), _row(["Offene Klassifikationen", None], 4)]
-    for row in ovrows[1:]: row.set('ht', '22')
-    _formula(ovrows[1], "B", f"COUNTA('Aufgaben & Antworten'!B2:B{len(main_rows)})")
-    _formula(ovrows[2], "B", f'COUNTIF(\'Kriterienbewertung A\'!J2:J{len(crit_rows)},"ja")')
-    _formula(ovrows[3], "B", f'COUNTIF(\'Aufgaben & Antworten\'!G2:G{len(main_rows)},"no status")')
-    parts["xl/worksheets/sheet1.xml"] = _replace_rows(parts["xl/worksheets/sheet1.xml"], ovrows, "B")
-    # Methodology is copied verbatim. Append operational instructions separately.
-    method_key = "xl/worksheets/sheet5.xml"; method = ET.fromstring(parts[method_key]); method_rows = list(method.find(tag("sheetData")))
-    end = max(int(r.get("r")) for r in method_rows)
-    for line in ["Human review: use Kriterienbewertung A only. B is retained for native macro compatibility.",
-                 "Enter statuses, justification, literal evidence, checked indicator, VC claim applicability and manual reason codes. Separate multiple reason codes with commas.",
-                 "Blank ratings are unassigned. Scientifically unresolved ratings need a justification, checked=in progress or nein, manual review=ja and unresolved_assessment.",
-                 "Allowed manual reason codes: " + ', '.join(runtime.MANUAL_REASONS),
-                 "Additional errors/calculations: enter a JSON object with additional_scientific_errors and verification_calculations arrays in Aufgaben & Antworten column N, using the existing scientific review schema.",
-                 "Do not run criteria regeneration macros after starting assessments. Preserve original inputs and assigned reviewer. Do not unblind before finalization.",
-                 "Reference evidence is factual guidance, not a mandatory explanation trace. Original explanations can disclose their author naturally; their wording is preserved.",
-                 "Scientific Evaluation Prompt (verbatim):", *scientific_prompt.splitlines()]:
-        end += 1; method_rows.append(_row(["", line], end))
-    parts[method_key] = _replace_rows(parts[method_key], method_rows, "B")
-    # Clear formula caches everywhere, including inherited hidden/template cells.
-    for i in range(1, 7):
-        key = f"xl/worksheets/sheet{i}.xml"
-        parts[key] = re.sub(rb'(<c\b[^>]*>\s*<f\b.*?</f>)\s*<v>.*?</v>', rb'\1', parts[key], flags=re.S)
-    parts["docProps/core.xml"] = b'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"/>'
-    parts["docProps/app.xml"] = b'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"/>'
-    # The inherited synchronization macro only snapshots A:K and would not
-    # preserve the additional human applicability/flag columns L:P after a sort.
-    # Retain its VBA byte-identically but disarm its drawing button in this copy.
-    parts['xl/drawings/drawing1.xml'] = parts['xl/drawings/drawing1.xml'].replace(b'macro="KriterienAktualisieren"', b'macro=""').replace(b'Kriterien aktualisieren', b'Kriterien vorbereitet')
-    wb = parts["xl/workbook.xml"].decode()
-    wb = re.sub(r'<mc:AlternateContent\b.*?</mc:AlternateContent>', '', wb, flags=re.S)
-    wb = re.sub(r'<(?:xr:revisionPtr)\b[^>]*/>', '', wb)
-    wb = re.sub(r'<calcPr\b[^>]*/>', '<calcPr calcMode="auto" fullCalcOnLoad="1" forceFullCalc="1"/>', wb)
-    parts["xl/workbook.xml"] = wb.encode()
-    # Calculation chain is invalid after row extension. Excel reconstructs it.
-    parts.pop("xl/calcChain.xml", None)
-    parts["xl/_rels/workbook.xml.rels"] = re.sub(rb'<Relationship\b[^>]*Type="[^"]*/calcChain"[^>]*/>', b'', parts["xl/_rels/workbook.xml.rels"])
-    parts["[Content_Types].xml"] = re.sub(rb'<Override\b[^>]*PartName="/xl/calcChain.xml"[^>]*/>', b'', parts["[Content_Types].xml"])
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("xb") as stream, ZipFile(stream, "w", ZIP_DEFLATED) as z:
-        for name, data in parts.items(): z.writestr(name, data)
-    return {"locations": locations, "criterion_rows": len(crit_rows) - 1,
-            "vba_sha256": hashlib.sha256(parts["xl/vbaProject.bin"]).hexdigest(), "native_excel_verified": False}
+        number=int(row.get('r'));cells={re.sub(r'\d','',c.get('r')):c for c in row}
+        if 'B' in cells: native.set_text(cells['B'],'')
+        hidden_dimensions.append((number,native.cell_value(cells['D'],[])))
+    parts[hidden_key]=_formats_and_validation(_replace_rows(parts[hidden_key],hidden_rows,'K'),hidden_dimensions,catalog)
+    # Keep the original A:B overview layout/styles and useful classification
+    # counts; remove metrics requiring identities, answer correctness or B.
+    overview=ET.fromstring(parts['xl/worksheets/sheet1.xml']); originals=list(overview.find(tag('sheetData')))
+    labels=['Erklärungsevaluation','Aufgaben','Correct (inkl. mostly correct)','Incorrect (inkl. mostly incorrect)',
+            'Strictly correct','Strictly incorrect','Mostly correct','Mostly incorrect','Geprüfte Kriterien','Offene Kriterien','Review abgeschlossen','Pending']
+    ovrows=[_row([label,None],n,originals[n-1]) for n,label in enumerate(labels,1)]
+    native.set_text(ovrows[0][1],'Wert')
+    formulas={2:f"COUNTA('Aufgaben & Antworten'!B2:B{len(main_rows)})",
+              3:f'COUNTIF(\'Aufgaben & Antworten\'!F2:F{len(main_rows)},"correct")+COUNTIF(\'Aufgaben & Antworten\'!F2:F{len(main_rows)},"mostly correct")',
+              4:f'COUNTIF(\'Aufgaben & Antworten\'!F2:F{len(main_rows)},"incorrect")+COUNTIF(\'Aufgaben & Antworten\'!F2:F{len(main_rows)},"mostly incorrect")',
+              9:f'COUNTIF(\'Kriterienbewertung A\'!J2:J{len(crit_rows)},"ja")',
+              10:f'ROWS(\'Kriterienbewertung A\'!J2:J{len(crit_rows)})-COUNTIF(\'Kriterienbewertung A\'!J2:J{len(crit_rows)},"ja")',
+              11:f'COUNTIF(\'Aufgaben & Antworten\'!G2:G{len(main_rows)},"reviewed")',
+              12:f'COUNTIF(\'Aufgaben & Antworten\'!F2:F{len(main_rows)},"no status")'}
+    for n,label in ((5,'correct'),(6,'incorrect'),(7,'mostly correct'),(8,'mostly incorrect')):
+        formulas[n]=f'COUNTIF(\'Aufgaben & Antworten\'!F2:F{len(main_rows)},"{label}")'
+    for n,formula in formulas.items(): _formula(ovrows[n-1],'B',formula)
+    parts['xl/worksheets/sheet1.xml']=_replace_rows(parts['xl/worksheets/sheet1.xml'],ovrows,'B')
+    method_key='xl/worksheets/sheet5.xml';method=ET.fromstring(parts[method_key]);method_rows=list(method.find(tag('sheetData')))
+    end=max(int(r.get('r')) for r in method_rows)
+    instructions=[
+        'Assess only in Kriterienbewertung A, columns G:K. B remains empty for VBA compatibility. Filter by category; do not sort, regenerate or reassign rows.',
+        'Click a Review-ID to navigate between the response and its criteria. Scientific references: open the matching *_References.html beside this workbook and search the full Review-ID. All scientific input, conventions, deterministic evidence and applicability are available there.',
+        'Keep questions and explanations verbatim. Do not use a separately recorded candidate answer or answer correctness. The reference is evidence, not a required reasoning trace.',
+        'Use the original status dropdown, justification, literal evidence, Geprüft? and Reviewer-Notiz. For unresolved assessments leave status blank, explain why and select in progress or nein. This remains incomplete on import.',
+        'Task applicability comes from the reference resource. To flag uncertainty, add Applicability: unresolved on its own line in the criterion Reviewer-Notiz. Never override a frozen applicability decision with a different Boolean value.',
+        'For an applicable VC, Not applicable means no relevant explicit claim; a resolved Correct/Incorrect means a claim was assessed. Task-inapplicable VC means not_task_applicable. This is a representation of your explicit rating, not an automatic scientific judgment.',
+        'Optional criterion note: Manual review: rubric conflict; reference conflict. Other supported labels: inappropriate RE reasoning; unresolved assessment; unresolved applicability; additional scientific error. Ordinary notes need no label. RE Incorrect is always flagged for manual review.',
+        'Optional task Reviewer-Notiz error block, one field per line: Additional error: description / Evidence: exact quotation / Independent verification: your check. Use actual line breaks instead of slashes. A blank line ends the block.',
+        'Optional task Reviewer-Notiz calculation block, one field per line: Calculation: description / Tool: method / Input: input / Result: result. Use line breaks instead of slashes. Indent continuation lines. Other prose is retained as a task note.',
+        'Human Reviewer is the fixed category assignment. Review-Status remains the existing workflow dropdown; the overview and Geprüft? fields track progress. Blank ratings never imply Correct. Shared editing and native save/reopen require acceptance testing.'
+    ]
+    for line in instructions:
+        end+=1;method_rows.append(_row(['Human Review',line],end,method_rows[1]))
+    parts[method_key]=_replace_rows(parts[method_key],method_rows,'B')
+    for i in range(1,7):
+        key=f'xl/worksheets/sheet{i}.xml'
+        parts[key]=re.sub(rb'(<c\b[^>]*>\s*<f\b.*?</f>)\s*<v>.*?</v>',rb'\1',parts[key],flags=re.S)
+    parts['docProps/core.xml']=b'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"/>'
+    parts['docProps/app.xml']=b'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"/>'
+    # Retain VBA, but regeneration can reorder responses and populate B. Keep
+    # the existing guard even though assessment columns now exactly match A:K.
+    parts['xl/drawings/drawing1.xml']=parts['xl/drawings/drawing1.xml'].replace(b'macro="KriterienAktualisieren"',b'macro=""').replace(b'Kriterien aktualisieren',b'Kriterien vorbereitet')
+    wb=parts['xl/workbook.xml'].decode()
+    wb=re.sub(r'<mc:AlternateContent\b.*?</mc:AlternateContent>','',wb,flags=re.S)
+    wb=re.sub(r'<(?:xr:revisionPtr)\b[^>]*/>','',wb)
+    wb=re.sub(r'<calcPr\b[^>]*/>','<calcPr calcMode="auto" fullCalcOnLoad="1" forceFullCalc="1"/>',wb)
+    wb=re.sub(r'(activeTab=")\d+"',r'\g<1>3"',wb)
+    parts['xl/workbook.xml']=wb.encode()
+    parts.pop('xl/calcChain.xml',None)
+    parts['xl/_rels/workbook.xml.rels']=re.sub(rb'<Relationship\b[^>]*Type="[^"]*/calcChain"[^>]*/>',b'',parts['xl/_rels/workbook.xml.rels'])
+    parts['[Content_Types].xml']=re.sub(rb'<Override\b[^>]*PartName="/xl/calcChain.xml"[^>]*/>',b'',parts['[Content_Types].xml'])
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('xb') as stream,ZipFile(stream,'w',ZIP_DEFLATED) as z:
+        for name,data in parts.items():z.writestr(name,data)
+    return {'locations':locations,'criterion_rows':len(crit_rows)-1,'layout_version':LAYOUT_VERSION,
+            'vba_sha256':hashlib.sha256(parts['xl/vbaProject.bin']).hexdigest(),'native_excel_verified':False}
 
 
 def worksheet_cells(path):
@@ -293,9 +345,9 @@ def verify_submission(path, issued, locations):
     if tuple(actual) != SHEETS or tuple(original) != SHEETS: raise ValueError("Worksheet structure changed")
     editable = defaultdict(set)
     for rid, loc in locations.items():
-        editable["Aufgaben & Antworten"].update(("H" + str(loc["task_row"]), "N" + str(loc["task_row"])))
+        editable["Aufgaben & Antworten"].update(("G" + str(loc["task_row"]), "I" + str(loc["task_row"])))
         for n in range(loc["criterion_first"], loc["criterion_last"] + 1):
-            editable["Kriterienbewertung A"].update(col + str(n) for col in ("G", "H", "I", "J", "K", "L", "M", "N", "O"))
+            editable["Kriterienbewertung A"].update(col + str(n) for col in ("G", "H", "I", "J", "K"))
     for name in SHEETS:
         a, b = actual[name], original[name]
         if a["state"] != b["state"] or a["formulas"] != b["formulas"]: raise ValueError("Worksheet state or formulas changed")

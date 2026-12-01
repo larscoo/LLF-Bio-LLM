@@ -1,0 +1,92 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "hamming-253365c33c0721e0",
+  "task_type": "hamming",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-H1",
+      "dimension": "RE",
+      "description": "Comparison method: Explain that the Hamming distance is determined by comparing nucleotides at corresponding positions in two equal-length sequences and counting the mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Defines the distance by counting unequal pairs at corresponding indices in equal-length strings.",
+      "evidence_quote": "The Hamming distance between two strings of equal length is defined as the number of positions at which the corresponding symbols differ.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-H2",
+      "dimension": "RE",
+      "description": "Task-specific mismatch assessment: Explain how the comparison applies to the given sequences, providing sufficient information to verify the mismatch count, such as mismatch positions, an explicit comparison, or an equivalent verifiable justification.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Displays both strings and identifies the full matching interval.",
+      "evidence_quote": "By comparing Sequence 1 (TAGCGACTCCGTA) and Sequence 2 (TAGCGACTCCGTA) position by position, it is observed that every nucleotide matches exactly at each index from 1 to 13.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H1",
+      "dimension": "VC",
+      "description": "Position-wise comparison: Any explicitly described or demonstrated comparisons must use corresponding nucleotide positions without introducing sequence shifts, insertions, or deletions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Indices 1 through 13 span both strings without shifts.",
+      "evidence_quote": "By comparing Sequence 1 (TAGCGACTCCGTA) and Sequence 2 (TAGCGACTCCGTA) position by position, it is observed that every nucleotide matches exactly at each index from 1 to 13.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H2",
+      "dimension": "VC",
+      "description": "Mismatch identification: Any explicitly identified mismatches or matches must agree with the given sequences; matching nucleotides must not be counted as mismatches.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The two 13-base inputs are identical, including their terminal GTA.",
+      "evidence_quote": "By comparing Sequence 1 (TAGCGACTCCGTA) and Sequence 2 (TAGCGACTCCGTA) position by position, it is observed that every nucleotide matches exactly at each index from 1 to 13.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-H3",
+      "dimension": "VC",
+      "description": "Mismatch counting: Any explicitly demonstrated mismatch count or calculation must be arithmetically correct and consistent with the identified positions.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "With all 13 pairs matching, the mismatch set is empty.",
+      "evidence_quote": "Since there are no mismatches between the aligned sequences, the calculated Hamming distance is 0.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and applicability features and compare them with the frozen reference.",
+      "input": "hamming-253365c33c0721e0",
+      "result": "Reference reproduced. {\"distanz\":0}"
+    }
+  ]
+}

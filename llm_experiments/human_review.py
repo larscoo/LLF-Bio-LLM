@@ -20,13 +20,15 @@ from dataset_pipeline import rubric_v20 as rubric
 from . import judge_import as judge
 from . import judge_review_runtime as runtime
 from . import human_workbook as workbook
+from . import human_notes
 
 VERSION = "1.0"
 SAMPLE_SIZES = {10: (14, 38), 15: (21, 57)}
 DISAGREEMENTS = ("binary", "ordinal", "criterion")
 ROOT = Path(__file__).resolve().parents[1]
 IMPLEMENTATION = ('llm_experiments/human_review.py', 'llm_experiments/human_workbook.py',
-                  'llm_experiments/human_metrics.py', 'llm_experiments/judge_review_runtime.py', 'dataset_pipeline/rubric_v20.py')
+                  'llm_experiments/human_notes.py', 'llm_experiments/human_metrics.py',
+                  'llm_experiments/judge_review_runtime.py', 'dataset_pipeline/rubric_v20.py')
 
 
 def _key(alias, task_id):
@@ -300,20 +302,27 @@ def _generate(context, path, private, percent, scopes, assignments, *, key=None,
     key = secrets.token_bytes(32) if key is None else key
     public, secondary, mapping = pseudonymize(context, selected, reasons, assignments, key, overlap)
     if secondary and path.with_name("Human_Review_Overlap.xlsm").exists(): raise FileExistsError("Overlap output exists")
+    reference_paths = [path.with_name(path.stem+'_References.html')]
+    if secondary: reference_paths.append(path.with_name('Human_Review_Overlap_References.html'))
+    if any(p.exists() for p in reference_paths): raise FileExistsError('Blinded scientific reference output exists')
     catalog = rubric.load_catalog()
     prompt = (ROOT / "llm_experiments/prompts/Scientific Evaluation Prompt — Rubric v2.txt").read_text()
     private.mkdir(parents=True)
     results = {}; snapshots = {}
     for assignment, rows, output in [("primary", public, path), *([("overlap", secondary, path.with_name("Human_Review_Overlap.xlsm"))] if secondary else [])]:
         info = workbook.build_workbook(output, rows, catalog, prompt)
+        reference = workbook.build_references(output.with_name(output.stem+'_References.html'), rows)
+        reference_copy = assignment+'_references.html'
+        shutil.copyfile(output.with_name(reference['file']), private/reference_copy)
         for rid, loc in info["locations"].items(): mapping[rid]["assessment_location"] = {"sheet": "Kriterienbewertung A", **loc}
         issued = private / (assignment + ".xlsm"); shutil.copyfile(output, issued)
         snapshots[assignment] = {r["review_id"]: r for r in rows}
-        results[assignment] = {"workbook_sha256": runtime.digest(output), "issued_file": issued.name, "locations": info["locations"], "criterion_rows": info["criterion_rows"]}
+        results[assignment] = {"workbook_sha256": runtime.digest(output), "issued_file": issued.name, "locations": info["locations"], "criterion_rows": info["criterion_rows"],
+                               'scientific_reference':reference,'issued_reference_file':reference_copy}
     runtime.write_json(private / "human_review_mapping.json", {"schema_version": VERSION, "entries": mapping})
     runtime.write_json(private / "scientific_inputs.json", snapshots)
     runtime.write_json(private / "judge_assessments.json", {k: {slot: {"review": review, **_aggregate(review)} for slot, review in v["judges"].items()} for k, v in context["responses"].items() if k in selected})
-    manifest = {"schema_version": VERSION, "sample_percent": percent, "disagreement_scope": sorted(scopes),
+    manifest = {"schema_version": VERSION, 'workbook_layout_version':workbook.LAYOUT_VERSION, "sample_percent": percent, "disagreement_scope": sorted(scopes),
                 "researcher_decisions_approved": True, "selection_summary": report, "reviewer_assignments": assignments,
                 "randomization": {"algorithm": "HMAC-SHA256 IDs and per-category Python Random shuffle", "private_key_hex": key.hex(), "python_version": sys.version},
                 "dataset": context["manifest"]["dataset"], "rubric_version": catalog["version"], "template_sha256": runtime.digest(rubric.TEMPLATE),
@@ -322,7 +331,8 @@ def _generate(context, path, private, percent, scopes, assignments, *, key=None,
                 "source_provenance": context["source_provenance"], "experiment_manifest_sha256": context["experiment_manifest_sha256"],
                 "judge_configuration": context.get('judge_configuration', {'synthetic_fixture': True}),
                 "implementation_sha256": {p: runtime.digest(ROOT / p) for p in IMPLEMENTATION},
-                "files_sha256": {"human_review_mapping.json": runtime.digest(private / "human_review_mapping.json"), "scientific_inputs.json": runtime.digest(private / "scientific_inputs.json"), "judge_assessments.json": runtime.digest(private / "judge_assessments.json"), **{v["issued_file"]: runtime.digest(private / v["issued_file"]) for v in results.values()}},
+                "files_sha256": {"human_review_mapping.json": runtime.digest(private / "human_review_mapping.json"), "scientific_inputs.json": runtime.digest(private / "scientific_inputs.json"), "judge_assessments.json": runtime.digest(private / "judge_assessments.json"),
+                                 **{name:runtime.digest(private/name) for v in results.values() for name in (v['issued_file'],v['issued_reference_file'])}},
                 "assignments": results, "organizational_self_blinding_only": True, "native_excel_verified": False,
                 "human_assessments_are_adjudicated_ground_truth": False}
     validate_private_schema('mapping', runtime.read_json(private / 'human_review_mapping.json'))
@@ -335,6 +345,8 @@ def _private(private):
     private = Path(private); manifest = runtime.read_json(private / "human_review_manifest.json")
     validate_private_schema('manifest', manifest)
     if manifest["schema_version"] != VERSION: raise ValueError("Unsupported human review manifest")
+    if manifest.get('workbook_layout_version') != workbook.LAYOUT_VERSION:
+        raise ValueError('Legacy human workbook layout requires its pinned original implementation; never silently migrate assessments')
     for name, digest in manifest["files_sha256"].items():
         p = private / name
         if not p.resolve().is_relative_to(private.resolve()) or runtime.digest(p) != digest: raise ValueError("Private human provenance changed")
@@ -373,23 +385,23 @@ def import_workbook(private, submitted, output, *, assignment="primary", finaliz
         for n in range(loc["criterion_first"], loc["criterion_last"] + 1):
             get = lambda col: cells.get(col + str(n), "")
             items.append({"criterion_id": get("C"), "dimension": get("D"), "description": get("E"), "applicability": get("F"),
-                          "task_level_applicable": None if get('L') == 'unresolved' else get("L") == "ja", "vc_claim_applicability": get("M") or None,
                           "status": get("G") or None, "justification": get("H"), "evidence_quote": get("I"),
-                          "checked": get("J"), "reviewer_note": get("K"), "manual_review": get("N") == "ja",
-                          "manual_review_reasons": [s.strip() for s in get("O").split(",") if s.strip()]})
+                          "checked": get("J"), "reviewer_note": get("K")})
         try:
-            if any(cells.get('N'+str(n), '') not in ('ja', 'nein') for n in range(loc['criterion_first'], loc['criterion_last']+1)):
-                raise ValueError('Manual-review indicator must be ja or nein')
-            if any(cells.get('L'+str(n), '') not in ('ja', 'nein', 'unresolved') for n in range(loc['criterion_first'], loc['criterion_last']+1)):
-                raise ValueError('Task applicability must be ja, nein or explicitly unresolved')
-            extra = runtime.strict_json(main_cells.get("N" + str(loc["task_row"]), "") or '{"additional_scientific_errors":[],"verification_calculations":[]}')
-            runtime.exact_fields(extra, ("additional_scientific_errors", "verification_calculations"), "human task-level checks")
+            for item in items:
+                item.update(human_notes.criterion_fields(item['status'],item['checked'],item['reviewer_note'],
+                            item['dimension'],reference['task_applicability'][item['criterion_id']]))
+            task_note = main_cells.get('I'+str(loc['task_row']),'')
+            extra = human_notes.task_fields(task_note)
+            workflow_status = main_cells.get('G'+str(loc['task_row']),'')
+            if workflow_status not in ('open','in progress','reviewed'): raise ValueError('Invalid human review workflow status')
             review = {"review_schema_version": runtime.SCHEMA_VERSION, "rubric_version": "2.0", "task_id": rid,
                       "task_type": candidate["task_type"], "criterion_evaluations": items, **extra}
             checked = runtime.validate_review(review, candidate, reference, catalog)
             records.append({"human_schema_version": VERSION, "review_id": rid, "assignment": assignment, "reviewer": mapping[rid]["reviewer"],
                             "review": checked["review"], "complete": checked["complete"], "manual_review_flags": checked["manual_review_flags"],
                             **_aggregate(review), "independent_assessment": True,
+                            'task_reviewer_note':task_note,'review_workflow_status':workflow_status,
                             "independence_basis": "researcher finalization assertion", "reviewer_identity_basis": "configured assignment, not independently authenticated", "adjudicated": False})
         except (ValueError, TypeError, KeyError) as e:
             errors.append({"review_id": rid, "error": str(e), "unmodified_criterion_records": items})

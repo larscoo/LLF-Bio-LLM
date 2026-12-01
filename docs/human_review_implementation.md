@@ -1,5 +1,21 @@
 # Human review infrastructure implementation report
 
+## 2026-12-01 template fidelity refinement
+
+The initial implementation report below is retained as historical context.
+Current workbook layout 2.0 restores criterion A:K and the original role-based
+main layout, removes technical JSON/flag columns, publishes a readable blinded
+scientific reference companion, and adapts trusted import through explicit
+plain-text notes. The revised disposable test is
+`results/tests/human_native_v2/Human_Review_Synthetic.xlsm` (57 synthetic responses,
+378 unscored criteria). Its `REFINEMENT_REPORT.md` contains the six-sheet audit,
+field migration, native acceptance requirements and current test results.
+The original template, previous synthetic package and actual scientific artifacts
+remain unchanged. Existing pinned layout-1 assessments are not silently migrated.
+No final human distribution or actual mapping was generated.
+
+## Original implementation record
+
 Stage 1 is implemented. No final human workbook, actual response mapping,
 overlapping sample, scientific adjudication or final study metric was generated.
 All generated human workbooks/mappings used wholly synthetic candidate responses

@@ -1,0 +1,122 @@
+{
+  "review_schema_version": "2.1",
+  "rubric_version": "2.0",
+  "task_id": "translation-a2feeb7eb4e51ce3",
+  "task_type": "translation",
+  "criterion_evaluations": [
+    {
+      "criterion_id": "RE-TR1",
+      "dimension": "RE",
+      "description": "Reading frame and codon segmentation: Explain how the specified reading frame or starting position determines the division of the given RNA sequence into consecutive, non-overlapping codons.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Specifies the offset and gives the nucleotide span of each codon.",
+      "evidence_quote": "The codons are: 1) AAG (positions 3-5), 2) CGG (6-8), 3) UUA (9-11), 4) UCU (12-14), 5) CCA (15-17), 6) UCA (18-20), and 7) UAG (21-23).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-TR2",
+      "dimension": "RE",
+      "description": "Codon-to-amino-acid translation: Explain how the resulting codons are translated into amino acids using the standard genetic code, providing sufficient task-specific information to verify the translation, such as representative codon mappings or an equivalent verifiable justification.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Maps each sense codon before UAG to its standard-code letter.",
+      "evidence_quote": "Using the standard genetic code, AAG codes for Lysine (K), CGG for Arginine (R), UUA for Leucine (L), UCU for Serine (S), CCA for Proline (P), and UCA for Serine (S).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "RE-TR3",
+      "dimension": "RE",
+      "description": "Translation termination: Explain how translation terminates at the first in-frame stop codon or how an incomplete terminal codon is handled, whichever is relevant to the given sequence.",
+      "applicability": "stop_or_incomplete",
+      "task_level_applicable": true,
+      "vc_claim_applicability": null,
+      "status": "Correct",
+      "justification": "Identifies UAG and explains why the stop and subsequent bases supply no residues.",
+      "evidence_quote": "Translation stops at the first in-frame stop codon, so the sequence after UAG is ignored.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-TR1",
+      "dimension": "VC",
+      "description": "Correct codon segmentation: Any explicitly described or demonstrated codon segmentation must follow the specified reading frame, use consecutive groups of three nucleotides, and preserve their original order.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Positions 3–23 partition into the seven listed triplets after skipping UA.",
+      "evidence_quote": "The codons are: 1) AAG (positions 3-5), 2) CGG (6-8), 3) UUA (9-11), 4) UCU (12-14), 5) CCA (15-17), 6) UCA (18-20), and 7) UAG (21-23).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-TR2",
+      "dimension": "VC",
+      "description": "Correct genetic code application: Any explicitly stated or demonstrated codon-to-amino-acid mappings must agree with the standard genetic code.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "The six sense codons decode to K, R, L, S, P and S in the standard code.",
+      "evidence_quote": "Using the standard genetic code, AAG codes for Lysine (K), CGG for Arginine (R), UUA for Leucine (L), UCU for Serine (S), CCA for Proline (P), and UCA for Serine (S).",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-TR3",
+      "dimension": "VC",
+      "description": "Correct termination handling: Any explicitly described or demonstrated translation termination must respect the first in-frame stop codon and the task-specific handling of incomplete terminal codons.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "UAG at 21–23 is the first in-frame stop, leaving the downstream eight bases untranslated.",
+      "evidence_quote": "Translation stops at the first in-frame stop codon, so the sequence after UAG is ignored.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    },
+    {
+      "criterion_id": "VC-TR4",
+      "dimension": "VC",
+      "description": "No unintended initiation search: The explanation must not introduce an additional search for an AUG start codon when the task specifies a fixed reading frame without such a requirement.",
+      "applicability": "always",
+      "task_level_applicable": true,
+      "vc_claim_applicability": "present",
+      "status": "Correct",
+      "justification": "Starting at position 3 translates AAG directly, consistent with the fixed frame.",
+      "evidence_quote": "Translation starts at nucleotide position 3.",
+      "checked": "ja",
+      "reviewer_note": "",
+      "manual_review": false,
+      "manual_review_reasons": []
+    }
+  ],
+  "additional_scientific_errors": [],
+  "verification_calculations": [
+    {
+      "tool": "tools/scientific_verification/verify.py",
+      "calculation": "Recompute the task evidence and applicability features and compare them with the frozen reference.",
+      "input": "translation-a2feeb7eb4e51ce3",
+      "result": "Reference reproduced. {\"protein\":\"KRLSPS\"}"
+    }
+  ]
+}
