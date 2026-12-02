@@ -1,5 +1,113 @@
 # Human review infrastructure implementation report
 
+## Immediate human evaluation release authorized — 2026-12-02
+
+The researcher explicitly authorized release of the existing production package
+and waived the separate synthetic OneDrive test as an optional operational
+safeguard. Current states: generation complete; integrity/blinding passed; native
+Excel infrastructure accepted; OneDrive not independently tested, with its
+operational risk accepted by the researcher; human evaluation release authorized.
+The three reviewers will check synchronization during the initial production
+editing session.
+
+The new readiness supplement is `results/reports/human_release_v1/readiness.json`,
+with additive private `results/reviews/private/human/release_status.v2.json`.
+Original issuance and checksum records, assignments, approved configuration and
+all three public files remain byte-identical. The unchanged reviewer guide's old
+test prerequisite is superseded by this later explicit authorization. No artifacts
+were regenerated, functionality added, scientific analysis performed or data
+uploaded. Earlier hold records below remain historical evidence.
+
+## Final production generated; concurrent release held — 2026-12-02
+
+The researcher authorized final generation and delegated allocation to the named
+reviewers. The active `human_study.v1_1.json` preserves v1 and records the explicit
+authority, exhaustive optimum and fixed assignments. Luisa: transcription,
+translation, phylogenetic relatedness (25/156 responses/criteria); Fabian: Hamming,
+motif, phylogenetic distance (23/143); Lars: global alignment (27/243).
+The extension remains inactive; future approved totals would be 31/194, 31/190,
+29/261 under these same assignments.
+
+One final workbook, matching blinded reference HTML and standalone guide were
+issued under `results/reviews/Human_Review*`; private material is confined to
+`results/reviews/private/human/`. The existing versioned loader and scientific
+generator were reused with the validated safe XML writer and native checks.
+Only obsolete pilot provenance/metric context in the unpublished draft was
+removed; all scientific wording, original public explanations/questions, six
+sheets, formulas, VBA safeguards and assignments are preserved. Scientific human
+assessment fields are blank. Production import/unblinding was not performed.
+
+The separate synthetic collaboration fixture at `results/tests/human_collab_v1/`
+has 14 fictional responses, 92 criteria and three named manual targets. Its
+programmatic controls do not constitute cloud acceptance. Production release for
+simultaneous editing remains held pending the documented three-environment
+OneDrive trial and trusted synthetic download/import validation. Reports and
+checksums are under `results/reports/human_final_v1/`. Earlier sections below are
+historical stages and do not override the current issuance/release status.
+
+## Native Excel v6 accepted — 2026-12-02
+
+The current acceptance report is `results/reports/human_accept_v6/REPORT.md`, with
+the hash-bound record `acceptance.v1.json` and consolidated `readiness.json`.
+The researcher confirms native opening/editing/saving/closing/reopening. The exact
+received XLSM passed finalized trusted import: 14 valid complete responses and
+92 criteria, including seven checklist manual entries and 85 unchanged baseline
+controls. All 14 cached classifications match independent aggregation. Native VBA
+serialization preserved all 17 non-PROJECT logical streams and security semantics.
+Immutable inputs, formulas, typed dropdowns, notes and the additional-error control
+are preserved. Semantic duplicate rejection leaves existing ledger receipts
+unchanged; explicitly authorized synthetic-only unblinding reassociated all 14/92
+records correctly. Sixty targeted regression tests passed.
+
+This native evidence is distinct from prior programmatic controls. Native UI
+observations are researcher-attested; Excel build and separate coauthoring evidence
+remain unspecified. Old issuance flags and historical reports are unchanged.
+The infrastructure is ready for final blinded human generation pending explicit
+named reviewer/category assignment approval. No production workbook, actual human
+mapping, actual-study unblinding or scientific metric was generated. All sections
+below are historical records of earlier stages, not the current acceptance state.
+
+## Recovery-warning investigation — 2026-12-02
+
+Native acceptance remains pending. Use the new v6 synthetic package and checklist
+at `results/tests/human_native_v6/`, with the detailed diagnosis, preservation
+hashes and verification limits in `results/reports/human_recovery_v6/REPORT.md`.
+The synthetic prefill helper used whole-sheet ElementTree serialization, losing
+prefix bindings referenced by `mc:Ignorable` in worksheet parts 2 and 4. This is
+present in issued v3–v5 but absent in the template, v2 and each unedited base.
+The corrected writer edits only requested cells and retains surrounding XML.
+The importer additionally rejects unresolved compatibility prefixes; all prior
+VBA, immutable-input, status, finalization and duplicate safeguards remain.
+V6 preserves all v5 synthetic content. The supplied v5 Completed file is exactly
+identical to issuance, so it contains no saved manual additions to migrate.
+All original files and older reports remain unchanged. The earlier readiness
+record below is historical and does not establish native compatibility.
+
+## Current readiness update — 2026-12-02
+
+The approved study configuration is `llm_experiments/human_study.v1.json`:
+predefined 10%, ordinal disagreements and all mandatory cases; optional nested
+15% under the same policy; no secondary overlap. Production totals are 75/542
+initially and 91/645 after extension, with 16/103 new responses/criterion rows.
+Reviewer allocation remains provisional. No real human mapping or final review
+workbook has been generated.
+
+The current technical report is `results/reports/human_ready_v1/REPORT.md` and
+blinded workload comparison is `WORKLOAD.md` in that directory. Native VBA
+compatibility is implemented by the new `vba_integrity.py` and `human_native.py`
+modules, preserving all original pinned code and past submissions. Source and
+compiled cache bytes remain exact; only demonstrably equivalent PROJECT
+obfuscation/GUID and CFB serialization changes are permitted. Strict typed
+validation, formatting, immutable data, notes, aggregation and receipt checks
+remain in force. The old native file still fails its changed VC dropdowns.
+
+The fresh native test is `results/tests/human_native_v5/Human_Review_Synthetic.xlsm`
+with a matching HTML companion and exact `MANUAL_ACCEPTANCE.md`. It uses 14
+fictional responses and 92 rows, with seven small manual-entry targets and
+explicitly distinguished programmatic baseline/control ratings. Native Excel
+acceptance has not been declared. Current test results and all remaining gates
+are in the technical report; the historical records below remain unchanged.
+
 ## 2026-12-01 template fidelity refinement
 
 The initial implementation report below is retained as historical context.

@@ -1,0 +1,13 @@
+# Production generation executed once, after explicit delegation and all gates.
+# Existing public/private output destinations are immutable and refused on rerun.
+python3 -B -m llm_experiments.human_issue --experiment results/reviews/rubric_v2_standalone_v1_1 --imported results/reviews/imports/ja_01 results/reviews/imports/ja_02 results/reviews/imports/ja_03 results/reviews/imports/jb_01 results/reviews/imports/jb_02 results/reviews/imports/jb_03 --execution-index results/reports/main_exec_v2/execution.v2.json --report results/reports/human_final_v1/generation.json
+
+# Seven new synthetic issue/allocation/blinding/collaboration tests passed.
+python3 -B -m unittest tests.test_human_issue -v
+
+# Full regression: 364 passed, no failures/errors/skips.
+python3 -B -m unittest discover -s tests -v
+
+# The actual three-client collaboration test remains manual and pending:
+# results/tests/human_collab_v1/COLLABORATION_TEST.md
+# No production import or unblinding command was run.

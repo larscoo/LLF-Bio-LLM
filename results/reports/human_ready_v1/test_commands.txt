@@ -1,0 +1,11 @@
+# Broader targeted checks (75 tests, initial implementation verification)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_human_native tests.test_human_review tests.test_human_extension tests.test_smoke_final_acceptance tests.test_judge_standalone.GeneratedPackageTests tests.test_execution_confirmations tests.test_execution_evidence -v
+
+# Final native/security/workload checks (12 tests)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_human_native -v
+
+# Full final suite (352 tests)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+
+# Fresh, synthetic-only package reproduction (existing destination refused)
+python3 -B -m llm_experiments.human_synthetic --output /NEW/SYNTHETIC/TEST/DIRECTORY

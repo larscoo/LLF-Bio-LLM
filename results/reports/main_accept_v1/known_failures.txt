@@ -1,0 +1,43 @@
+test_actual_persisted_results_and_all_criterion_records_retained (tests.test_smoke_final_acceptance.FinalSmokeAcceptanceTests.test_actual_persisted_results_and_all_criterion_records_retained) ... ERROR
+test_exact_projection_and_transport_extras_are_explicit_not_silently_repaired (tests.test_smoke_final_acceptance.FinalSmokeAcceptanceTests.test_exact_projection_and_transport_extras_are_explicit_not_silently_repaired) ... FAIL
+test_preserved_sources_unchanged_and_no_reviews_generated (tests.test_judge_standalone.GeneratedPackageTests.test_preserved_sources_unchanged_and_no_reviews_generated) ... FAIL
+
+======================================================================
+ERROR: test_actual_persisted_results_and_all_criterion_records_retained (tests.test_smoke_final_acceptance.FinalSmokeAcceptanceTests.test_actual_persisted_results_and_all_criterion_records_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/luisaplasczymonka/Documents/Studium/HS26/04_NLP-Projekt/LLF-Bio-LLM/tests/test_smoke_final_acceptance.py", line 26, in test_actual_persisted_results_and_all_criterion_records_retained
+    audit = acceptance.review_audit(source, package)
+  File "/Users/luisaplasczymonka/Documents/Studium/HS26/04_NLP-Projekt/LLF-Bio-LLM/llm_experiments/judge_smoke_acceptance.py", line 94, in review_audit
+    raise ValueError("Missing or inconsistent raw batch/receipt")
+ValueError: Missing or inconsistent raw batch/receipt
+
+======================================================================
+FAIL: test_exact_projection_and_transport_extras_are_explicit_not_silently_repaired (tests.test_smoke_final_acceptance.FinalSmokeAcceptanceTests.test_exact_projection_and_transport_extras_are_explicit_not_silently_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/luisaplasczymonka/Documents/Studium/HS26/04_NLP-Projekt/LLF-Bio-LLM/tests/test_smoke_final_acceptance.py", line 98, in test_exact_projection_and_transport_extras_are_explicit_not_silently_repaired
+    self.assertEqual({k[len(prefix):]:v for k,v in snapshot.items() if k.startswith(prefix)},acceptance.inventory(archived))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'README.md': '4cdcf15f0515b0761b2826e5d52a[6749 chars]054'} != {'.DS_Store': '173995dbc46d33d74fd0c166b308[6198 chars]054'}
+Diff is 10088 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_preserved_sources_unchanged_and_no_reviews_generated (tests.test_judge_standalone.GeneratedPackageTests.test_preserved_sources_unchanged_and_no_reviews_generated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/luisaplasczymonka/Documents/Studium/HS26/04_NLP-Projekt/LLF-Bio-LLM/tests/test_judge_standalone.py", line 370, in test_preserved_sources_unchanged_and_no_reviews_generated
+    self.assertEqual(list((GENERATED/p["path"]/"review_outputs").iterdir()),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/Users/luisaplasczymonka/Docum[10055 chars]on')] != []
+
+First list contains 45 additional elements.
+First extra element 0:
+PosixPath('/Users/luisaplasczymonka/Documents/Studium/HS26/04_NLP-Projekt/LLF-Bio-LLM/results/reviews/rubric_v2_standalone_v1_1/judge_review_packages/judge_b/candidate_01/review_outputs/check_010.json')
+
+Diff is 10242 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.157s
+
+FAILED (failures=2, errors=1)

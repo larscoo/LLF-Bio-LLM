@@ -1,0 +1,17 @@
+# Targeted OOXML/native tests (17 pass)
+python3 -B -m unittest tests.test_human_ooxml tests.test_human_native -v
+
+# Full regression (357 pass)
+python3 -B -m unittest discover -s tests -v
+
+# Synthetic-only reproduction; destination must not exist
+python3 -B -m llm_experiments.human_synthetic --output /FRESH/SYNTHETIC/DIRECTORY
+
+# Core-XSD investigation reproduction
+# Download the immutable official source URL in package_audit.json and extract
+# its inner OfficeOpenXML-XMLSchema-Transitional.zip into a fresh temporary folder.
+# Use bundled Python with lxml/openpyxl, never save workbooks with those readers:
+# python3 -B results/reports/human_recovery_v6/audit_ooxml.py . /SCHEMA/FOLDER
+
+# Native manual stage/import and recovery-log instructions:
+# results/tests/human_native_v6/NATIVE_RETEST.md

@@ -1,0 +1,308 @@
+# Final Blinded Human Review Generation and Three-Reviewer Allocation
+
+Native Excel v6 acceptance has passed, including finalized trusted import, deterministic aggregation, VBA compatibility, duplicate-import protection and authorized synthetic-only unblinding.
+
+The researcher now explicitly authorizes the final blinded human review generation and delegates the allocation of task categories to the three named human reviewers.
+
+## 1. Confirmed study configuration
+
+Use the previously approved methodology without modification:
+
+- Primary validation sample: predefined stratified 10% sample.
+- Disagreement selection: ordinal.
+- Mandatory manual review cases: include all.
+- Secondary overlapping human assessments: disabled.
+- Optional extension: predefined nested 15% sample.
+- Blinding: maintained until explicit finalization and unblinding.
+- Reviewer assignment: exclusively by task category.
+
+Expected initial population:
+
+- 38 responses in the primary validation sample.
+- 75 unique responses after deduplication.
+- 542 criterion assessment rows.
+
+Expected optional extended population:
+
+- 57 responses in the nested validation sample.
+- 91 unique responses overall.
+- 645 criterion assessment rows.
+- 16 additional responses and 103 additional criterion rows.
+
+Do not activate the 15% extension at this stage.
+
+## 2. Named human reviewers
+
+The three confirmed human reviewers are:
+
+- Luisa
+- Fabian
+- Lars
+
+The researcher explicitly delegates the allocation of task categories to Codex. No additional approval of the individual category assignments is required if the following constraints are satisfied.
+
+Assign each of the seven task categories entirely and exclusively to one reviewer:
+
+- Transcription
+- Hamming distance
+- Translation
+- Motif search
+- Global alignment
+- Phylogenetic distance
+- Phylogenetic relatedness
+
+Every response belonging to a task category must be assigned to the same reviewer.
+
+Do not split categories between reviewers or introduce overlapping primary assessments.
+
+Each reviewer must receive at least one task category.
+
+## 3. Workload optimization
+
+Use the authenticated aggregate workload data in:
+
+`results/reports/main_accept_v1/verified/workload.json`
+
+Evaluate all feasible category-to-reviewer allocations, or use an equivalent deterministic optimization procedure.
+
+Optimize the allocation according to the following priorities:
+
+1. Balance the initial criterion-row workload across the three reviewers.
+2. Balance the initial response counts where possible.
+3. Consider the workload balance under the optional nested 15% extension.
+4. Consider known differences in task complexity without inventing unsupported time estimates.
+
+The approximate initial targets are:
+
+- 25 responses per reviewer.
+- 180.7 criterion rows per reviewer.
+
+The approximate extended targets are:
+
+- 30.3 responses per reviewer.
+- 215 criterion rows per reviewer.
+
+Allow unequal numbers of task categories per reviewer. In particular, evaluate whether assigning Global alignment as a standalone category produces a more balanced allocation.
+
+Preserve the same category-to-reviewer assignment if the optional 15% extension is subsequently activated.
+
+Use deterministic tie-breaking when multiple allocations have equivalent objective values.
+
+Do not infer reviewer expertise or preferences from their names.
+
+Document the optimization method, selected allocation, aggregate workload and relevant trade-offs.
+
+Report the following for each reviewer:
+
+- Assigned task categories.
+- Initial response count.
+- Initial criterion-row count.
+- Percentage of the initial total workload.
+- Additional workload under the optional extension.
+- Extended response and criterion-row counts.
+
+Do not expose individual response identities, candidate-specific results or scientific judge assessments.
+
+## 4. Final readiness verification
+
+Before production generation, verify:
+
+- All six trusted judge imports.
+- All 704 reviews and 4,580 criterion assessments.
+- Approved execution metadata supplements.
+- Successful native Excel v6 acceptance.
+- Approved ordinal disagreement policy.
+- Approved initial 10% sample.
+- Correct mandatory manual review inclusion.
+- The newly authorized three-reviewer allocation.
+- All existing production generation gates.
+
+Do not bypass any acceptance requirement.
+
+## 5. Generate the final blinded human review package
+
+Use the existing validated production generation infrastructure.
+
+Generate the final shared workbook at:
+
+`results/reviews/Human_Review.xlsm`
+
+Generate the matching blinded HTML reference companion at:
+
+`results/reviews/Human_Review_References.html`
+
+Use the approved native workbook layout and the compatibility repairs validated through the v6 acceptance procedure.
+
+The workbook must contain:
+
+- Exactly 75 unique eligible candidate responses.
+- Exactly 542 criterion assessment rows.
+- All seven task categories.
+- Original public candidate explanations.
+- Original task questions.
+- Opaque response-level Review-IDs.
+- Correct criterion descriptions and applicability information.
+- Correct RE and VC dropdowns.
+- Existing aggregation formulas and conditional formatting.
+- Review-ID navigation.
+- Progress indicators.
+- Reviewer notes.
+- Fixed named reviewer assignments.
+
+Populate the existing Human Reviewer field directly with Luisa, Fabian or Lars according to the optimized category allocation.
+
+Ensure that the reviewer assignment is included in the immutable input validation and private assignment manifest.
+
+Preserve the existing six-sheet workbook structure and VBA safeguards.
+
+Do not introduce unnecessary columns or additional reviewer worksheets.
+
+## 6. Blinding requirements
+
+The public workbook and reference companion must not disclose:
+
+- Candidate model identities.
+- Candidate aliases that allow persistent model identification.
+- Judge identities or individual judge assessments.
+- Judge disagreement directions.
+- Selection reasons.
+- Validation sample membership.
+- Mandatory manual review flags originating from the judges.
+- Separate candidate final-answer fields.
+- Deterministic final-answer correctness.
+- Private response mappings.
+- Scientific performance metrics.
+
+Preserve original public explanations verbatim, including naturally occurring answer statements.
+
+All scientific human assessment fields must initially be blank.
+
+Do not copy synthetic control assessments, LLM judge assessments, justifications, quotations, verification records or reviewer notes into the production workbook.
+
+Workflow fields may contain only the intended initial unassessed state.
+
+Store all private mappings, manifests, selection provenance and unblinding information separately in the existing protected private infrastructure.
+
+Do not include private files in the reviewer-facing distribution.
+
+## 7. Shared OneDrive collaboration
+
+The three human reviewers will collaboratively edit one shared macro-enabled workbook stored on OneDrive.
+
+Do not generate separate production workbooks for the individual reviewers.
+
+Preserve one authoritative production issuance locally, including its checksum and private integrity metadata.
+
+Prepare a separate disposable synthetic collaboration test workbook using the validated v6 generation infrastructure.
+
+Provide a concise test procedure for all three reviewers to:
+
+1. Copy the synthetic collaboration workbook to OneDrive.
+2. Open the same shared workbook using their intended Microsoft Excel environment.
+3. Simultaneously edit distinct assigned criterion cells.
+4. Enter distinct reviewer notes.
+5. Save and synchronize their changes.
+6. Close and reopen the shared workbook.
+7. Verify that all three reviewers' changes were retained.
+8. Verify that no synchronization conflicts or recovery warnings occurred.
+9. Verify that dropdowns, formulas, formatting, links and VBA remain intact.
+10. Download the synchronized workbook and validate it using the existing synthetic staging/import infrastructure.
+
+Use synthetic data and synthetic private mappings for this test.
+
+Do not upload actual study mappings, judge outputs or private provenance to OneDrive.
+
+Do not claim OneDrive coauthoring compatibility based solely on the successful single-user native Excel acceptance.
+
+If shared editing fails, report the blocker and propose a sequential editing procedure using the same shared workbook.
+
+Production generation is authorized, but the production workbook must not be released for simultaneous editing until the synthetic collaboration test has passed.
+
+## 8. Reviewer-facing instructions
+
+Prepare a concise standalone Human Review guide covering:
+
+- Scientific evaluation methodology.
+- Rubric v2.0 assessment rules.
+- Assigned task categories for each reviewer.
+- RE and VC status definitions.
+- Required justifications and quotations.
+- Checked indicators.
+- Workflow status handling.
+- Missing and unresolved assessments.
+- Additional scientific errors.
+- Independent scientific verification.
+- Use of the blinded HTML reference companion.
+- Shared OneDrive editing procedure.
+- Blinding restrictions.
+- Completion requirements.
+
+Explain that reviewers must:
+
+- Assess only their assigned task categories.
+- Work independently without consulting other reviewers about individual scientific assessments.
+- Use filters and Review-ID navigation rather than sorting or moving immutable rows.
+- Avoid pasting entire rows, formatting or validation rules.
+- Never invoke criteria regeneration.
+- Never overwrite aggregation formulas or reviewer assignments.
+- Preserve the XLSM format.
+- Avoid modifying the private mapping or reference infrastructure.
+- Never access judge outputs or candidate identity information before authorized unblinding.
+
+For shared editing, recommend reviewer-specific Sheet Views if supported by the actual Excel environment, so filtering does not unnecessarily interfere with other reviewers.
+
+Document any platform-specific limitations discovered during testing.
+
+## 9. Production integrity and blinding audit
+
+After generation, independently verify:
+
+- Exact response and criterion counts.
+- Complete and exclusive reviewer assignments.
+- Consistency with the approved ordinal selection policy.
+- Correct deduplication.
+- Preservation of the predefined validation population.
+- Empty initial scientific assessment fields.
+- Correct dropdown assignments.
+- Formula integrity.
+- VBA integrity.
+- OOXML namespace and compatibility-prefix validity.
+- Reference companion consistency.
+- Absence of prohibited information in visible cells, hidden content, comments, metadata and package components.
+- Preservation of all existing scientific artifacts.
+
+Run relevant automated regression tests.
+
+Record checksums for the issued production workbook, reference companion and private provenance artifacts.
+
+Do not perform a production human import or unblinding.
+
+## 10. Deliverables
+
+Provide:
+
+1. Final named reviewer allocation and aggregate workload comparison.
+2. Documented optimization method and allocation rationale.
+3. Final blinded Human_Review.xlsm.
+4. Matching blinded HTML reference companion.
+5. Reviewer-facing Human Review guide.
+6. Separate private mapping and manifest artifacts.
+7. Disposable synthetic OneDrive collaboration test package.
+8. Concise manual collaboration acceptance checklist.
+9. Production integrity and blinding audit report.
+10. Regression test results.
+11. Exact artifact paths and remaining limitations.
+
+Do not calculate scientific performance metrics, perform adjudication, modify original judge assessments or populate master evaluation workbooks.
+
+Do not activate the optional 15% extension.
+
+Conclude with separate readiness states for:
+
+- Production package generation.
+- Production integrity and blinding.
+- Native Excel compatibility.
+- OneDrive collaboration compatibility.
+- Release for human evaluation.
+
+Distinguish verified technical results from researcher-confirmed native UI behavior and pending collaboration tests.

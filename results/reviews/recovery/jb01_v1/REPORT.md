@@ -7,9 +7,10 @@ pre-existing import receipts remain unchanged. No individual ratings,
 explanation classifications, classification distributions or scientific metrics
 are disclosed or interpreted in this report.
 
-Actual execution-setting confirmation remains pending. This is a technical
-acceptance result, not final scientific experimental acceptance or authorization
-to generate final human review data.
+A researcher-provided post-completion screenshot now documents the displayed
+model selector and completed-session UI. Full-execution configuration is not
+independently verified. This remains technical acceptance, not final scientific
+experimental acceptance or authorization to generate final human review data.
 
 All paths below are repository-relative.
 
@@ -92,23 +93,47 @@ private assignment and freeze.
 
 ## Execution metadata qualification
 
-The approved intended assignment is **GPT-6.2 Astra / High**, with Codex as the
-intended environment. The researcher reports that candidate_01 has completed.
-The returned package/completion report supplies no session-level model/effort,
-version, environment, session identifier or start/end timestamp evidence.
-Screenshot evidence from candidate_02 or candidate_03 is not transferred to this
-session as proof.
+The approved intended assignment remains **GPT-6.2 Astra / High**, with Codex as
+the intended environment. The researcher supplied a post-completion screenshot
+and explicitly corrected the initial candidate_03/jb03_v1 reference to
+**candidate_01/jb01_v1**. Candidate_02 and candidate_03 evidence is not reused.
 
-Actual model, effort, version, environment, session and timestamps remain null in
-`execution_metadata.json`. Its confirmation status is pending, and the import
-records `execution_metadata_complete: false`. The unchanged importer explicitly
-permits this qualified state; no metadata was fabricated or validation bypassed.
+| Screenshot observation | Recorded value |
+|---|---|
+| Evidence class | Researcher-provided screenshot captured after completion |
+| Visible model selector | GPT-6.2 Astra High |
+| Visible model / reasoning effort | GPT-6.2 Astra / High |
+| Visible project | Candidate 01 Judge B |
+| Visible conversation title | Evaluate Candidate Explanations |
+| Visible application branding | ChatGPT |
+| Completion status | Completion message present: 140 reviews, 14 ordered batches of 10 |
+| Visible output names | candidate_01_review.zip; completion.json |
+| Reported duration | Worked for 6m 35s (395 seconds) |
 
-Later confirmation must be preserved as separate hash-bound provenance. Do not
-overwrite the pending import or receipt or bypass duplicate protection to change
-metadata. The existing importer has no amendment interface; downstream use of
-supplementary confirmations needs explicit versioned provenance handling.
-No final human generation or final scientific acceptance is declared here.
+The duration is UI-reported worked time, not independently measured total
+wall-clock runtime. The filename contains a capture-time label; no authenticated
+capture timestamp, execution start/end time or session identifier is inferred.
+The screenshot does not independently verify model or reasoning settings
+throughout execution, session isolation, or forensic image authenticity.
+Model version, actual execution environment, session and start/end times remain
+null. Visible ChatGPT branding is recorded separately from intended Codex use;
+it does not establish the underlying execution environment.
+
+`execution_metadata.json` now qualifies its model and reasoning fields explicitly
+as screenshot observations. Its evidence status is
+`researcher_provided_post_completion_screenshot`; independent actual-model and
+reasoning verification remain false. The original metadata and technical report
+are retained byte-for-byte in `execution_evidence/`. The archived PNG is identical
+to the supplied attachment; its SHA256 is
+`98dc33e99e1fa1537707489a70d71c7b9284a79df3f944cec8514a5d12c86656`.
+
+The amendment is hash-bound to the unchanged import manifest, import receipt and
+issued manifest in `execution_evidence/screenshot_evidence.json`. Original import
+records still contain their historical pending metadata and
+`execution_metadata_complete: false`. No trusted import was repeated, no ledger
+entry was modified, and no downstream amendment-consumption implementation was
+changed. Explicit versioned provenance handling remains necessary for downstream
+use. No final human generation or final scientific acceptance is declared here.
 
 ## Exact artifacts
 
@@ -124,6 +149,11 @@ No final human generation or final scientific acceptance is declared here.
 | Clean authenticated return | `results/reviews/recovery/jb01_v1/h/package/` |
 | Private-authenticated preflight | `results/reviews/recovery/jb01_v1/preflight.json` |
 | Private execution metadata / evidence inventory | `results/reviews/recovery/jb01_v1/execution_metadata.json` and `execution_evidence.json` |
+| Archived post-completion screenshot | `results/reviews/recovery/jb01_v1/execution_evidence/session_after_completion.png` |
+| Hash-bound screenshot amendment | `results/reviews/recovery/jb01_v1/execution_evidence/screenshot_evidence.json` |
+| Preserved pre-amendment metadata / report | `execution_evidence/metadata_before_screenshot.json` and `report_before_screenshot.md` |
+| Versioned supplemental metadata | `results/reviews/recovery/jb01_v1/execution_evidence/execution_metadata.screenshot.v1.json` |
+| Screenshot-update preservation check | `results/reviews/recovery/jb01_v1/execution_evidence/preservation_check.json` |
 | Trusted import and preserved raw outputs | `results/reviews/imports/jb_01/` |
 | Validation report / imported records | `results/reviews/imports/jb_01/validation_report.json` and `validated_reviews.jsonl` |
 | Deterministic aggregation | `results/reviews/imports/jb_01/aggregations.jsonl` |
@@ -188,8 +218,9 @@ New artifact paths use Windows-compatible names and remain within the
 
 **TECHNICAL ACCEPTANCE PASSED.** The confirmed full assignment has been imported,
 aggregated and exported without changing scientific records or prior receipts.
-No unexpected validation failure remains from this processing. Actual execution
-configuration confirmation remains pending for final experimental acceptance
-and downstream human-generation gates. No master workbook, final human workbook
+No unexpected validation failure remains from this processing. Researcher-provided
+post-completion evidence is now archived; independent full-execution configuration
+verification remains unavailable, and final experimental acceptance and downstream
+human-generation gates are not granted by this amendment. No master workbook, final human workbook
 or actual human mapping was generated, and no additional LLM evaluation was
 initiated.

@@ -363,11 +363,23 @@ class GeneratedPackageTests(unittest.TestCase):
                 result=subprocess.run([sys.executable,str(p/"tools/scientific_verification/verify.py"),ident],cwd=tmp,capture_output=True,text=True,check=True)
                 self.assertTrue(json.loads(result.stdout)["reference_verified"])
 
-    def test_preserved_sources_unchanged_and_no_reviews_generated(self):
+    def test_preserved_sources_and_existing_outputs_unchanged_by_validation(self):
         for relative,sha in runtime.read_json(GENERATED/"private/source_preservation.json").items():
             self.assertEqual(runtime.digest(ROOT/relative),sha,relative)
+        # Issuance was empty; completed main evaluations now legitimately have
+        # outputs. Validation must preserve the current stage, not erase it.
+        inventory=lambda path:{str(p.relative_to(path)):runtime.digest(p) for p in path.rglob('*') if p.is_file()}
+        before={p['package_id']:inventory(GENERATED/p['path']/'review_outputs') for p in self.manifest['packages']}
+        with self.assertRaises(FileExistsError):builder.build(GENERATED)
         for p in self.manifest["packages"]:
-            self.assertEqual(list((GENERATED/p["path"]/"review_outputs").iterdir()),[])
+            runtime.package_data(GENERATED/p['path'])
+            self.assertEqual(inventory(GENERATED/p['path']/'review_outputs'),before[p['package_id']])
+        with tempfile.TemporaryDirectory() as tmp:
+            fake,_,_,_=fixture_experiment(Path(tmp))
+            output=fake/'review_outputs'
+            self.assertFalse(any(p.is_file() for p in output.rglob('*')))
+            runtime.package_data(output.parent)
+            self.assertFalse(any(p.is_file() for p in output.rglob('*')))
 
 
 if __name__=="__main__":unittest.main()

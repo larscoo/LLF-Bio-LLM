@@ -4,6 +4,44 @@ Private schema version 1.0 and workbook layout version 2.0 extend the eligible R
 workflow. It does not run models, generate ratings, redraw samples, adjudicate,
 write master workbooks, or calculate study metrics automatically.
 
+## Current production issuance — 2026-12-02
+
+**Immediate release for human evaluation is authorized.** The researcher has
+explicitly waived the separate synthetic OneDrive collaboration acceptance test
+as an optional operational safeguard. OneDrive collaboration has not been
+independently tested; the researcher accepts that operational risk. Luisa, Fabian
+and Lars will verify synchronization during their initial production editing
+session. Current readiness and authorization are recorded in
+`results/reports/human_release_v1/` and the additive private
+`results/reviews/private/human/release_status.v2.json`.
+
+The researcher authorized production generation and delegated the whole-category
+allocation to Luisa, Fabian and Lars. The active production specification is
+`llm_experiments/human_study.v1_1.json`; v1 remains an immutable historical record.
+All 1,806 feasible assignments were evaluated using authenticated counts only.
+Luisa has transcription/translation/phylogenetic relatedness (25 responses, 156
+criteria); Fabian has Hamming/motif/phylogenetic distance (23/143); Lars has global
+alignment (27/243). These assignments remain fixed for any later approved extension.
+
+The single production issuance is `results/reviews/Human_Review.xlsm`, with
+`Human_Review_References.html` and `Human_Review_Guide.html` beside it. Private
+mapping/key, manifests, source snapshots, private references and the authoritative
+issued workbook copy are under `results/reviews/private/human/`; never upload that
+folder or judge outputs. The initial package contains 75 unique responses and
+542 entirely blank criterion assessment rows, with 38 predefined validation
+responses. The optional 15% extension is **not activated**.
+
+The separate three-person fixture at `results/tests/human_collab_v1/` remains
+available as an optional operational safeguard, not a release requirement.
+Native v6 infrastructure is accepted; this does not independently certify
+OneDrive collaboration. The researcher's explicit waiver supersedes the original
+collaboration-test hold. The issued workbook, reference companion and reviewer
+guide are unchanged, including their original checksums. In particular, the
+guide's earlier hold/test prerequisite is superseded by the new authorization;
+its scientific assessment and editing instructions remain applicable.
+Full allocation, integrity, release status and preservation reports are under
+`results/reports/human_final_v1/`. No production human import or unblinding occurred.
+
 ## Stages and researcher decisions
 
 1. Preparation and tests use synthetic observations and temporary directories.
@@ -17,28 +55,76 @@ write master workbooks, or calculate study metrics automatically.
 4. Finalization authorizes a blinded trusted import. Unblinding requires a
    separate explicit authorization. It never implies scientific adjudication.
 
-Researcher decisions recorded on 2026-12-01:
+Researcher-approved study decisions (2026-12-01, reaffirmed 2026-12-02) are
+recorded in `llm_experiments/human_study.v1_1.json` (with immutable v1 history):
 
-- Initial validation uses the **predefined 10% stratified sample: 38 eligible
-  responses across 14 original tasks**.
-- A conditional extension to the **predefined nested 15% sample: 57 responses
-  across 21 tasks** may be approved depending on available time and the workload
-  from judge disagreements. This is permission to consider extension, not an
-  instruction to generate it now.
-- Optional overlapping human evaluation remains **disabled by default**.
-- The final disagreement selection policy remains **pending**. Do not replace
-  that missing decision with `none` or select a scope automatically.
+- Initial validation: predefined stratified **10% sample, 38 eligible responses**.
+- Targeted selection: **ordinal disagreements**, including binary disagreements,
+  plus **all mandatory manual cases**. Deduplicate by eligible response.
+- Initial total: **75 responses / 542 criterion rows**.
+- Optional predefined nested 15% extension: **57 validation responses**, **91
+  unique responses / 645 rows overall**; issue only **16 new responses / 103 rows**.
+- Extension depends on available time and manual-review workload, **not observed
+  agreement, CAEER, accuracy or other scientific results**. Keep the original 10%
+  population separately identifiable and preserve validation, disagreement and
+  mandatory populations privately, including their overlaps.
+- Secondary overlapping human assessments remain **disabled**. Primary assignment
+  is by whole task category. The three named reviewer assignments were authorized
+  through explicitly delegated allocation and are fixed in the v1.1 specification.
+- Maintain blinding until explicit finalization and separately authorized
+  unblinding. No sample redraw, eligibility change or excluded-response replacement.
 
-Before final generation researchers must approve the disagreement scope and
-name the primary reviewer for every selected task category. The existing
-approved judge assignments are Sol/High and Astra/High; generation requires the
-corresponding per-session metadata in the trusted imports. Researcher-reported
-configuration remains distinct from independently observed execution evidence.
+The final allocation and deterministic optimization are documented in
+`results/reports/human_final_v1/WORKLOAD.md`. Earlier two-reviewer comparisons remain
+historical only. The production wrapper calls
+`human_study.require_final_assignments(config=human_study.v1_1.json)` explicitly;
+the old default v1 configuration still correctly represents its unapproved state.
 
-Judge A technical recovery/import is documented separately in
-`results/reviews/recovery/ja_v1/README.md`; its actual execution confirmation is
-pending. The six-import and approved-configuration gates still apply. This
-usability refinement does not create real review mappings or alter judge results.
+All six trusted imports are technically valid. Execution configuration recognition
+has already passed using `results/reports/main_exec_v2/execution.v2.json` and the
+explicitly versioned `human_review_v2` loader. Judge A settings are provided run
+records; Judge B model/High and unchanged settings are explicitly researcher-
+confirmed. Independent full-run proof is not claimed. Preserve original pending
+metadata and receipts; see `docs/execution_confirmations.md`.
+
+**Native Excel v6 acceptance passed on 2026-12-02.** The researcher confirms the
+native open/edit/save/close/reopen procedure; the received native-saved workbook
+independently passes the pinned integrity checks and finalized trusted import:
+14 valid complete responses, 92 criterion assessments, seven exact manual targets
+and 85 unchanged programmatic assessments. All 14 cached Excel classifications
+match deterministic aggregation. Semantic duplicate rejection preserves existing
+receipts, and separately authorized synthetic-only unblinding passed. The current
+hash-bound acceptance record and report are in `results/reports/human_accept_v6/`.
+Native UI behavior is researcher-attested, not independently observed by the
+agent. No Excel build or two-client coauthoring result was supplied.
+
+Named reviewer approval has now been delegated and satisfied; production generation
+and its private mapping are complete. Scientific metrics and actual-study
+unblinding remain unperformed. Retain all historical acceptance records and
+issuance flags unchanged; separate current production and release records bind
+the original issuance. The later release supplement authorizes immediate human
+evaluation without changing the scientific study configuration or acceptance
+evidence.
+
+The v5 recovery warning
+exposed a synthetic prefill helper that serialized whole sheets and lost namespace
+declarations used by `mc:Ignorable` in sheets 2 and 4. ZIP integrity, ordinary XML
+parsing and semantic cell equality did not detect it. See the read-only package
+audit and preservation report in `results/reports/human_recovery_v6/REPORT.md`.
+
+The corrected synthetic cell writer preserves all surrounding XML bytes. A new
+ZIP/XML/compatibility-prefix gate rejects unresolved MC prefixes before import;
+it does not repair submissions, waive VBA checks or claim full Office-extension
+schema validation. The
+`human_native` adapter implements narrowly bounded VBA equivalence and strict
+per-cell dropdown/format/input checks for fresh hash-bound issuances. The revised
+synthetic package and exact seven-entry checklist are under
+`results/tests/human_native_v6/`. Previous workbooks and manual ratings remain
+unchanged. The new authorized production mapping remains in the protected local
+private folder, outside the reviewer-facing distribution.
+Old v3–v5 workbooks and pinned compatibility contracts remain historical evidence;
+do not patch their hashes or import them through the updated code. The v6 fixture
+retains all 14 fictional responses, 92 criterion rows and seven manual targets.
 
 ## Selection and analysis populations
 
@@ -227,82 +313,50 @@ untouched and require their pinned original implementation for import. Never
 reinterpret or automatically migrate old assessments after changing layout/code
 hashes. Only fresh, independently completed layout-2 workbooks use this adapter.
 
-## Commands after approval and six trusted imports
+## Current commands and final-generation boundary
 
-Run from the repository root. Set the six paths to the *trusted import
-directories*, not raw return/package folders. This block does not select a policy:
+The approved policy is 10% + ordinal + mandatory, with optional nested 15% under
+the same policy. The six-import/configuration gate can be checked read-only:
 
-```bash
-human_exp=results/reviews/rubric_v2_standalone_v1_1
-human_imports=(
-  /PRIVATE/IMPORTS/judge_a_candidate_01
-  /PRIVATE/IMPORTS/judge_a_candidate_02
-  /PRIVATE/IMPORTS/judge_a_candidate_03
-  /PRIVATE/IMPORTS/judge_b_candidate_01
-  /PRIVATE/IMPORTS/judge_b_candidate_02
-  /PRIVATE/IMPORTS/judge_b_candidate_03
-)
-
-python3 -B -m llm_experiments.human_review selection-report \
-  --experiment "$human_exp" --imported "${human_imports[@]}" \
-  --output /NEW/PRIVATE/PATH/human_selection_counts.json
+```sh
+python3 -B -m llm_experiments.human_review_v2 \
+  --experiment results/reviews/rubric_v2_standalone_v1_1 \
+  --imported results/reviews/imports/ja_01 results/reviews/imports/ja_02 \
+    results/reviews/imports/ja_03 results/reviews/imports/jb_01 \
+    results/reviews/imports/jb_02 results/reviews/imports/jb_03 \
+  --execution-index results/reports/main_exec_v2/execution.v2.json
 ```
 
-Fill a private category-to-reviewer JSON object with the seven keys
-`transkription`, `hamming`, `translation`, `motivsuche`, `alignment`,
-`phylo_distanz`, `phylo_verwandtschaft` and nonempty reviewer names. Explicitly
-set `human_sample=10` for the approved initial sample, and `human_scopes` to a
-nonempty shell array containing the subsequently approved scopes (or `none`
-alone only if explicitly approved). The disagreement scope is not defaulted:
+Production generation has been executed once through `llm_experiments.human_issue`,
+using the versioned six-import loader, native acceptance gate, v1.1 authorization,
+approved assignment optimizer and unchanged scientific generator. The wrapper
+finalizes a private temporary draft, removes only obsolete pilot provenance and
+outcome-metric context from its public Methodik sheet, checks blinding, then
+publishes exclusively. It never edits the authoritative template or old issuances.
+Do not rerun over the issued destinations. The scientific adapter, validation,
+native policy and authoritative criterion wording remain unchanged and pinned.
+The private `native_contract.v1.json` and `production_issuance.v1.json` bind the
+current issuance. Its historical release hold is superseded by the separately
+authorized operational waiver in `results/reports/human_release_v1/readiness.json`.
+Do not regenerate the package or modify the approved study configuration to
+implement this waiver. Production human import and study unblinding still require
+their separate later authorizations.
 
-```bash
-python3 -B -m llm_experiments.human_review generate \
-  --experiment "$human_exp" --imported "${human_imports[@]}" \
-  --sample-percent "${human_sample:?Set 10 for initial generation}" \
-  --disagreement-scope "${human_scopes[@]}" \
-  --assignments /PRIVATE/PATH/human_assignments.json \
-  --decisions-approved \
-  --workbook results/reviews/Human_Review.xlsm \
-  --private results/reviews/private/human
-```
+For the disposable synthetic native test, follow
+`results/tests/human_native_v6/MANUAL_ACCEPTANCE.md`. Its stage/import commands use
+`python3 -B -m llm_experiments.human_native`; imports retain exact submission bytes,
+validate all scientific fields with the unchanged validator, and use the same
+semantic duplicate snapshot and append-only ledger as the original importer.
+Explicit `--finalized` is required before a trusted import. Staging creates no
+receipt and does not assert independent finalization. Blank/unassessed fields are
+not converted into valid unresolved assessments. Supported unresolved assessments
+remain valid incomplete records with no status; invalid records block unblinding.
 
-Optional `--key-file` reads a private hex-encoded key of at least 32 bytes for
-reproducibility; otherwise generate securely and preserve it only in the private
-manifest. Existing destinations are refused. Do not publish the key.
-
-After independent assessments have been finalized:
-
-```bash
-python3 -B -m llm_experiments.human_review import \
-  --private results/reviews/private/human \
-  --workbook /SUBMITTED/Human_Review.xlsm \
-  --finalized --output /NEW/PRIVATE/PATH/human_import_01
-
-python3 -B -m llm_experiments.human_review unblind \
-  --private results/reviews/private/human \
-  --imported /PRIVATE/PATH/human_import_01 \
-  --authorized --output /NEW/PRIVATE/PATH/human_unblinded_01
-```
-
-Import archives the exact submission, validates immutable inputs/formulas/VBA and
-all shared scientific review fields, writes valid and invalid records separately,
-and preserves valid scientifically incomplete records with `no status`. A blank
-unreviewed record is reported as a technical missing/invalid assessment, never
-filled with invented justifications. Duplicate protection fingerprints semantic
-assessments, not just ZIP bytes. Exclusive immutable receipts prevent repeated or
-concurrent same-snapshot imports. A reserved receipt without a completion receipt
-after interruption requires explicit operator investigation; never delete it to
-force a retry without preserving the interrupted import.
-
-Unblinding refuses technical errors, verifies completed import provenance and
-restores original associations only with explicit authorization. Outputs include
-independent human records, matched judge/human records, separate analysis
-populations, A:K `worksheet_rows.json` and a provenance receipt. Unresolved human
-ratings remain unresolved. Masters are never automatically written: select an
-approved empty reviewer destination in a disposable native Excel copy, reconcile
-criterion metadata, join by original task and criterion ID plus candidate/model
-association, import free text as text, and verify VBA/formulas/formatting after
-save/reopen. Preserve manual/error sidecars and human versus adjudicated results.
+Unblinding remains a separate, explicit `--authorized` step through the original
+trusted workflow. Original response associations and human/targeted populations
+are restored only after validation and authorization. Do not run it for actual
+study responses during acceptance. Masters and confirmed/adjudicated labels are
+never populated automatically.
 
 ## Optional overlapping human assessments
 
@@ -345,14 +399,18 @@ and share only each workbook/reference pair, never the private directory.
 Timing and receipt of another batch can reveal that work was extended; this
 organizational recognition limit is not eliminated by pseudonyms.
 
-With sample-only synthetic controls there are 19 new responses (127 criterion
-rows) after the initial 38 (251 criterion rows). The actual supplement can be
+Historical sample-only synthetic controls had 19 new responses (127 criterion
+rows) after 38 synthetic responses (251 rows). Those are fixture counts, not the
+approved production scenario. The approved ordinal/mandatory production extension
+is 16 new responses and 103 rows, for 91 unique responses and 645 rows overall. The actual supplement can be
 smaller if targeted review already included some nested-sample responses. It can
 be empty. Never resend an already assigned response merely to label it a 15%
 sample member; membership is private analysis metadata.
 
-Future commands, **after** the six-import gate, the pending disagreement decision
-and a separate extension decision/rationale are satisfied:
+The following legacy command documents the pinned workflow. Current supplement-
+aware extension must first obtain the versioned context and use existing
+`extend_context`; do not assume this legacy CLI consumes revision-2 confirmations.
+A separate extension decision/rationale and final reviewer approval remain required:
 
 ```sh
 python3 -B -m llm_experiments.human_extension extend \
@@ -433,7 +491,7 @@ reviews, a finalization receipt, an import ledger or unblinded records. Native
 OOXML rule grouping/revision identifiers are inspected separately from effective
 conditions; those diagnostic comparisons do not relax the pinned VBA/hash check.
 
-The 2026-12-01 submitted synthetic native file is **not accepted for trusted
+The historical 2026-12-01 submitted synthetic native file is **not accepted for trusted
 import**: its VBA hash differs and VC dropdowns G5:G7 differ from issuance.
 It has 33 ratings but no justifications or checked indicators. See
 `results/tests/human_accept_v1/REPORT.md` for exact counts, preserved evidence and
@@ -468,3 +526,58 @@ python3 -B -m llm_experiments.human_review template-audit
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_human_review -v
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
+
+
+## Current native serialization policy (2026-12-02)
+
+The source and compiled streams in the old native save are byte-identical. The
+18 logical VBA streams differ only in PROJECT GUID and encoded CMG/DPB/GC values;
+these decode to the same protection/password/visibility state. CFB allocation and
+storage timestamps also changed. The versioned adapter compares all non-PROJECT
+streams exactly, including compiled/performance caches and module-directory bytes,
+and compares narrowly normalized PROJECT semantics with validated decoding.
+It rejects changed source, compiled cache, module inventory, protection state,
+macro assignments, executable named ranges, dependencies or content types. It
+never accepts arbitrary VBA changes or relies on source-only comparison.
+The Microsoft specification references and full audit are in
+`results/reports/human_ready_v1/REPORT.md`.
+
+The original pinned byte-exact importer is unchanged. Fresh native-contract
+issuances use `human_native`; a temporary verification-only view substitutes the
+already-proven-equivalent VBA binary so the original immutable-cell/formula guard
+can be reused. No submitted sheet is repaired or normalized, and the exact
+original submission is archived. Code/policy changes require a fresh versioned
+issuance, never patches to old private hashes.
+
+All populated RE/VC rows are checked for exactly one correct literal status list.
+Effective per-cell dropdowns and conditional formatting must match issuance,
+allowing only equivalent native grouping/revision UIDs/style renumbering. The
+old native G5:G7 rules still fail; they were not silently repaired. The template
+and original generator were already correct. The operation that overwrote those
+three definitions is unrecorded; there is no basis to blame native serialization
+or assert a specific user action. Use dropdowns or Paste Special Values only.
+The scientific validator independently rejects RE-only statuses on VC rows even
+when a pasted value bypasses Excel validation. Available cached classifications
+are checked against deterministic aggregation; no cache is treated as a native
+calculation proof when unavailable.
+
+The new test has 14 synthetic responses, 92 criterion rows, two fictional
+responses per original task, seven manual-entry targets and explicitly labelled
+programmatic controls. The exact checklist separates partial/unresolved staging
+from successful complete finalization. A rendered or programmatic positive
+control is not native Excel acceptance. Shared/coauthoring behavior also remains
+subject to an actual native shared-copy test.
+
+The v6 native submission has now passed these checks and its finalized import,
+as recorded in `results/reports/human_accept_v6/acceptance.v1.json`. Seven entries
+were manually entered according to the fixed synthetic checklist, not independently
+invented scientific judgments. All other 85 programmatic criterion records stayed
+unchanged. The received native workbook and original issuance are preserved.
+The lower-level parser's `native_excel_compatibility_verified: false` and issuance
+contract's original false acceptance flag are not global study status; they are
+retained verbatim. The separate acceptance record combines the researcher's native
+UI attestation with independently verified artifact/import evidence. The versioned
+six-import loader checks import/execution gates only; its historical pending-native
+flag is likewise not overwritten by this acceptance. Consult the current acceptance
+record and researcher-assignment approval before final generation. Changes to the
+template, pinned implementation or layout require renewed compatibility review.

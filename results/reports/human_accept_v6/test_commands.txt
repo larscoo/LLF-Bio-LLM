@@ -1,0 +1,11 @@
+# Executed once; historical command record. Repeating this import must be rejected.
+python3 -B -m llm_experiments.human_native import --private results/tests/human_native_v6/synthetic_private --workbook results/tests/human_native_v6/Human_Review_Synthetic_Completed.xlsm --output results/tests/human_native_v6/native_complete_import --finalized
+
+# Explicitly authorized synthetic-only unblinding, executed once.
+python3 -B -m llm_experiments.human_review unblind --private results/tests/human_native_v6/synthetic_private --imported results/tests/human_native_v6/native_complete_import --output results/tests/human_native_v6/native_synthetic_unblinded --authorized
+
+# Current targeted regressions: 60 passed.
+python3 -B -m unittest tests.test_human_ooxml tests.test_human_native tests.test_human_review tests.test_human_extension -v
+
+# Semantic duplicate test used duplicate_repack.xlsm with changed ZIP bytes and
+# identical logical parts. Expected ValueError; no output or receipt was modified.

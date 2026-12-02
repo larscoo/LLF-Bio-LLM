@@ -1,0 +1,11 @@
+# Relevant regression (71 tests; final all-pass log: regression_final.txt)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_execution_evidence tests.test_human_review.SelectionTests tests.test_human_review.WorkbookImportTests tests.test_human_review.HumanNotesTests tests.test_human_review.MainImportGateTests tests.test_human_extension tests.test_judge_handoff tests.test_judge_standalone.PortableReviewContractTests tests.test_judge_standalone.PersistenceImportTests tests.test_judge_standalone.GeneratedPackageTests.test_six_packages_identical_scientific_files_and_exact_blinded_inputs tests.test_judge_standalone.GeneratedPackageTests.test_standalone_utilities_run_in_isolated_directory_without_repository tests.test_rubric_v20.RubricV20Tests.test_aggregation_matches_workbook_precedence tests.test_rubric_v20.RubricV20Tests.test_explicit_aggregation_regression_matrix -v
+
+# Known historical/lifecycle regressions (three targeted checks remain red)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_smoke_final_acceptance.FinalSmokeAcceptanceTests.test_actual_persisted_results_and_all_criterion_records_retained tests.test_smoke_final_acceptance.FinalSmokeAcceptanceTests.test_exact_projection_and_transport_extras_are_explicit_not_silently_repaired tests.test_judge_standalone.GeneratedPackageTests.test_preserved_sources_unchanged_and_no_reviews_generated -v
+
+# Read-only six-import and counts verification, fresh output required
+python3 -B results/reports/main_accept_v1/audit.py --output /NEW/REPOSITORY/REPORT_DIRECTORY
+
+# Read-only supplement validation; no import or metadata overlay
+python3 -B -m llm_experiments.execution_evidence --index results/reports/main_accept_v1/execution.v1.json

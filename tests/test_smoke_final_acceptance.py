@@ -6,6 +6,7 @@ import unittest
 from llm_experiments import judge_review_runtime as runtime
 from llm_experiments import judge_import as importer
 from llm_experiments import judge_smoke_acceptance as acceptance
+from llm_experiments import smoke_archive
 
 ROOT = acceptance.ROOT
 VERIFICATION = ROOT / "results/reports/smoke_final_acceptance/verification"
@@ -23,7 +24,10 @@ class FinalSmokeAcceptanceTests(unittest.TestCase):
         for slot in acceptance.FINAL_MODELS:
             source = VERIFICATION / "evidence/original_smoke_distribution" / slot / "smoke_test"
             package = VERIFICATION / "returned_projection" / slot
-            audit = acceptance.review_audit(source, package)
+            with tempfile.TemporaryDirectory(prefix='hs_') as temporary:
+                canonical=Path(temporary)/slot
+                smoke_archive.canonical_copy(ROOT,slot,canonical)
+                audit = acceptance.review_audit(canonical, package)
             summary = audit["summary"]
             self.assertEqual(summary["structurally_valid_reviews"], 7)
             self.assertEqual(summary["complete_reviews"], 6); self.assertEqual(summary["incomplete_reviews"], 1)
@@ -95,7 +99,10 @@ class FinalSmokeAcceptanceTests(unittest.TestCase):
             archived=VERIFICATION/"evidence/original_smoke_distribution"/slot/"smoke_test"
             snapshot=runtime.read_json(VERIFICATION/"original_smoke_file_hashes.json")
             prefix=slot+"/smoke_test/"
-            self.assertEqual({k[len(prefix):]:v for k,v in snapshot.items() if k.startswith(prefix)},acceptance.inventory(archived))
+            resolved,report=smoke_archive.resolve(ROOT,slot)
+            self.assertEqual({k[len(prefix):]:v for k,v in snapshot.items() if k.startswith(prefix)},
+                             {name:runtime.digest(path) for name,path in resolved.items()})
+            self.assertTrue(report['all_snapshot_bytes_match'])
 
     def test_main_distribution_and_original_sources_unchanged(self):
         baseline=runtime.read_json(ROOT/"results/reports/smoke_final_acceptance/source_baseline.json")
