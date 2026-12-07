@@ -1,0 +1,1 @@
+A denotes final-answer correctness; E denotes binary adjudicated explanation correctness. Counts above bars and percentages use all eligible responses within each model. Both discordant combinations are retained.

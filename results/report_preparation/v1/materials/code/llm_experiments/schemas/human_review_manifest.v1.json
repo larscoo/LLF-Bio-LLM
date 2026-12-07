@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llf-bio-llm:human-review-manifest:1.0",
+  "title": "Private human generation provenance and researcher decisions",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sample_percent",
+    "disagreement_scope",
+    "researcher_decisions_approved",
+    "selection_summary",
+    "reviewer_assignments",
+    "randomization",
+    "dataset",
+    "rubric_version",
+    "template_sha256",
+    "rubric_sha256",
+    "scientific_prompt_sha256",
+    "source_provenance",
+    "experiment_manifest_sha256",
+    "files_sha256",
+    "assignments",
+    "organizational_self_blinding_only",
+    "native_excel_verified",
+    "human_assessments_are_adjudicated_ground_truth",
+    "sampling_manifest_sha256",
+    "implementation_sha256",
+    "judge_configuration"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "workbook_layout_version": {
+      "const": "2.0"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "sample_percent": {
+      "enum": [
+        10,
+        15
+      ]
+    },
+    "disagreement_scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "none",
+          "binary",
+          "ordinal",
+          "criterion"
+        ]
+      }
+    },
+    "researcher_decisions_approved": {
+      "const": true
+    },
+    "selection_summary": {
+      "type": "object"
+    },
+    "reviewer_assignments": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "randomization": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "private_key_hex"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "private_key_hex": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64,}$"
+        }
+      }
+    },
+    "dataset": {
+      "type": "object"
+    },
+    "sampling_manifest_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "rubric_version": {
+      "const": "2.0"
+    },
+    "template_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "rubric_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "scientific_prompt_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "experiment_manifest_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "source_provenance": {
+      "type": "array"
+    },
+    "judge_configuration": {
+      "type": "object"
+    },
+    "implementation_sha256": {
+      "type": "object",
+      "minProperties": 4,
+      "additionalProperties": {
+        "$ref": "#/$defs/hash"
+      }
+    },
+    "files_sha256": {
+      "type": "object",
+      "minProperties": 4,
+      "additionalProperties": {
+        "$ref": "#/$defs/hash"
+      }
+    },
+    "assignments": {
+      "type": "object",
+      "required": [
+        "primary"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "workbook_sha256",
+          "issued_file",
+          "locations",
+          "criterion_rows"
+        ]
+      }
+    },
+    "organizational_self_blinding_only": {
+      "const": true
+    },
+    "native_excel_verified": {
+      "type": "boolean"
+    },
+    "human_assessments_are_adjudicated_ground_truth": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

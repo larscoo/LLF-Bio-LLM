@@ -1,0 +1,3385 @@
+{
+  "alignment_distribution": "alignment_ratings.json",
+  "cases": [
+    {
+      "case": 1,
+      "explanation_utf8_sha256": "6e58d7528a9fae09f7def050fd577c4988212c9907fe1beadc18a660ac0bca2c",
+      "independent_reviews": [
+        {
+          "additional_scientific_errors": [],
+          "classification": "mostly incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "C‑AGC aligned with CAAGC",
+              "justification": "The explanation demonstrates an end-to-end alignment with gaps. It leaves the general requirement to cover both complete sequences in their original order implicit.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "match = +1, mismatch = ‑1 and a linear gap penalty of ‑2",
+              "justification": "The explanation specifies how matches, mismatches and gap characters contribute under the task scoring scheme.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "four matches (C‑C, A‑A, G‑G, C‑C) contributing +4 and one gap in sequence 1 contributing –2",
+              "justification": "The displayed alignment and its column scores or counts make the total independently checkable.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "the DP matrix for the two sequences (CAGC and CAAGC) yields a final cell value of 2",
+              "justification": "The explanation names a suitable algorithm and reports a terminal result. It omits a predecessor calculation, bound, or other intermediate evidence supporting optimality.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "C‑AGC aligned with CAAGC",
+              "justification": "Removing the gaps produces the two original input strings, CAGC and CAAGC, in order.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "match = +1, mismatch = ‑1 and a linear gap penalty of ‑2",
+              "justification": "The stated match, mismatch and gap values agree with 1, -1 and -2, respectively.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "four matches (C‑C, A‑A, G‑G, C‑C) contributing +4 and one gap in sequence 1 contributing –2",
+              "justification": "The displayed column contributions sum to 2 under the task scoring.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "C‑AGC aligned with CAAGC",
+              "justification": "The alignment rows have equal length, cover both inputs and have no double-gap column.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "the DP matrix for the two sequences (CAGC and CAAGC) yields a final cell value of 2",
+              "justification": "The global dynamic-programming optimum is 2. The demonstrated alignment reaches this score and the stated traceback is consistent with a maximizing path.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "b066db3a29aef972ecb7eedd1ae2bf106390db0a71820b71f28435e50ae3afff",
+          "review_source": "judge_a",
+          "source_line": 172,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "correct",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "Tracing back from this optimal score gives the alignment: C‑AGC aligned with CAAGC.  This alignment contains four matches (C‑C, A‑A, G‑G, C‑C) contributing +4 and one gap in sequence 1 contributing –2, for a total score of 2, which is maximal for a global alignment with the given scoring scheme.",
+              "justification": "The paired rows or equivalent column description demonstrate end-to-end coverage, nucleotide order and the placement of gaps.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "Using Needleman–Wunsch dynamic programming with match = +1, mismatch = ‑1 and a linear gap penalty of ‑2, the DP matrix for the two sequences (CAGC and CAAGC) yields a final cell value of 2.",
+              "justification": "The explanation specifies the contributions for an identical pair, a differing pair and each gap character.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "This alignment contains four matches (C‑C, A‑A, G‑G, C‑C) contributing +4 and one gap in sequence 1 contributing –2, for a total score of 2, which is maximal for a global alignment with the given scoring scheme.",
+              "justification": "The displayed column contributions or their counts give a reproducible calculation of the proposed total.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "Using Needleman–Wunsch dynamic programming with match = +1, mismatch = ‑1 and a linear gap penalty of ‑2, the DP matrix for the two sequences (CAGC and CAAGC) yields a final cell value of 2.  Tracing back from this optimal score gives the alignment: C‑AGC aligned with CAAGC.  This alignment contains four matches (C‑C, A‑A, G‑G, C‑C) contributing +4 and one gap in sequence 1 contributing –2, for a total score of 2, which is maximal for a global alignment with the given scoring scheme.",
+              "justification": "The explanation identifies global dynamic programming and shows a traceback with every base of the shorter strand matched and just the gap required by the length difference.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "Tracing back from this optimal score gives the alignment: C‑AGC aligned with CAAGC.",
+              "justification": "Removing the gap characters recovers CAGC and CAAGC in their original order.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "Using Needleman–Wunsch dynamic programming with match = +1, mismatch = ‑1 and a linear gap penalty of ‑2, the DP matrix for the two sequences (CAGC and CAAGC) yields a final cell value of 2.",
+              "justification": "The stated match, mismatch and per-gap values agree with the input values of 1, -1 and -2, respectively.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "This alignment contains four matches (C‑C, A‑A, G‑G, C‑C) contributing +4 and one gap in sequence 1 contributing –2, for a total score of 2, which is maximal for a global alignment with the given scoring scheme.",
+              "justification": "Recounting the contributions in the candidate alignment gives 2, consistent with its stated arithmetic.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "Tracing back from this optimal score gives the alignment: C‑AGC aligned with CAAGC.",
+              "justification": "The two rows span both original sequences and every column contains at least one nucleotide.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "Using Needleman–Wunsch dynamic programming with match = +1, mismatch = ‑1 and a linear gap penalty of ‑2, the DP matrix for the two sequences (CAGC and CAAGC) yields a final cell value of 2.  Tracing back from this optimal score gives the alignment: C‑AGC aligned with CAAGC.  This alignment contains four matches (C‑C, A‑A, G‑G, C‑C) contributing +4 and one gap in sequence 1 contributing –2, for a total score of 2, which is maximal for a global alignment with the given scoring scheme.",
+              "justification": "The verified global dynamic-programming endpoint is 2, and the described traceback attains it using the specified scores.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "cad8d808ea19a2042dac81b811b953028defb04a6b7f22c2f084d6760bd6a245",
+          "review_source": "judge_b",
+          "source_line": 173,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "mostly incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "Needleman–Wunsch, der DP-Endwert 2 und das Traceback-Ergebnis werden genannt. Konkrete DP-Zwischenschritte fehlen. Rechnung mit vier Matches und einem Gap bestätigt den Score des dargestellten Alignments, erklärt aber nicht, warum kein höherer Score möglich ist.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "Es werden keine konkreten DP-Entscheidungen, Vergleiche zur Prüfung der Optimalitätsherleitung gezeigt. Der berichtete DP-Endwert und die Behauptung der Maximalität bilden keinen ausgeführten Optimalitätsnachweis.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "absent"
+            }
+          ],
+          "review_sha256": "778a56c9d52e8871e22ecfd92e807d786708190fc1ba6d2f85a7271418a41d21",
+          "review_source": "human",
+          "source_line": 174,
+          "task_reviewer_note": ""
+        }
+      ],
+      "question_utf8_sha256": "e10c62509024cc583866d07a5246f423c73b023aafcb516764d0afd667bb001b",
+      "reference_answer": {
+        "alignment_1": "C-AGC",
+        "alignment_2": "CAAGC",
+        "score": 2
+      },
+      "response": {
+        "adjudicated": true,
+        "adjudication": {
+          "adjudicated": true,
+          "adjudication_source": "human_review",
+          "authority": {
+            "authorized_after_independent_reviews_before_performance_analysis": true,
+            "policy_version": "1.0",
+            "request_path": "results/reports/adjudication_v1/evidence/request.txt",
+            "request_sha256": "5700d224fc2e89078e9790e1d8563fb37f878ac7c05209077e56dc763bca447f"
+          },
+          "final_binary_classification": "incorrect",
+          "final_explanation_classification": "mostly incorrect",
+          "independent_aggregation_inputs": {
+            "human": {
+              "complete": true,
+              "label": "mostly incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_a": {
+              "complete": true,
+              "label": "mostly incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_b": {
+              "complete": true,
+              "label": "correct",
+              "present": true,
+              "valid": true
+            }
+          },
+          "policy_version": "1.0",
+          "pre_adjudication_status": "awaiting_adjudication",
+          "reason": "complete_valid_human_precedence",
+          "requires_manual_adjudication": false,
+          "rule": "1"
+        },
+        "adjudication_status": "finalized_human_review",
+        "answer": {
+          "alignment_1": "C-AGC",
+          "alignment_2": "CAAGC",
+          "score": 2
+        },
+        "attempted": true,
+        "binary_judge_agreement": false,
+        "candidate_alias": "candidate_01",
+        "candidate_model": "gpt-oss:120b",
+        "confirmed_explanation_classification": null,
+        "criterion_judge_disagreement": true,
+        "differing_judge_criterion_ids": [
+          "RE-A1",
+          "RE-A4"
+        ],
+        "difficulty": {
+          "components": {
+            "dp_cells": 0,
+            "gaps": 0,
+            "length_difference": 0,
+            "mismatches": 0,
+            "multiple_optima": 1,
+            "scoring_tradeoff": 0
+          },
+          "features": {
+            "dp_cell_count": 20,
+            "gap": -2,
+            "gap_pair_preferred_to_mismatch": false,
+            "length_difference": 1,
+            "match": 1,
+            "mismatch": -1,
+            "multiple_optimal_alignments": true,
+            "optimal_alignment_count_capped": 2,
+            "representative_gap_count": 1,
+            "representative_mismatch_count": 0,
+            "sequence_length_1": 4,
+            "sequence_length_2": 5
+          },
+          "level": "easy",
+          "score": 1,
+          "version": "1.0"
+        },
+        "eligible": true,
+        "exclusion_reasons": [],
+        "explanation": "Using Needleman–Wunsch dynamic programming with match = +1, mismatch = ‑1 and a linear gap penalty of ‑2, the DP matrix for the two sequences (CAGC and CAAGC) yields a final cell value of 2.  Tracing back from this optimal score gives the alignment: C‑AGC aligned with CAAGC.  This alignment contains four matches (C‑C, A‑A, G‑G, C‑C) contributing +4 and one gap in sequence 1 contributing –2, for a total score of 2, which is maximal for a global alignment with the given scoring scheme.",
+        "extension_15_percent_active": false,
+        "final_answer_available": true,
+        "final_answer_correctness": true,
+        "final_binary_classification": "incorrect",
+        "final_explanation_classification": "mostly incorrect",
+        "generation_status": "completed",
+        "human_selection_reasons": [
+          {
+            "kind": "judge_disagreement",
+            "scope": "ordinal"
+          }
+        ],
+        "incremental_15_percent_member": false,
+        "ordinal_judge_agreement": false,
+        "pre_adjudication_response_sha256": "4f6bc4c6591e2480899c821a6fcb26567075bd87852352d634137ba359614e5a",
+        "question": "Given:\nTwo DNA sequences:\nSequence 1: CAGC\nSequence 2: CAAGC\nScores: match = 1; mismatch = -1; each gap character = -2.\n\nQuestion:\nFind a maximum-scoring global alignment. Use linear gap penalties, including terminal gaps. Preserve the order of both input sequences; use '-' for gaps and no columns containing two gaps.\n\nReturn:\nA JSON object with integer \"score\" and strings \"alignment_1\" and \"alignment_2\". Any optimal alignment is acceptable; the stored reference is one representative.",
+        "response_key": "candidate_01/alignment-0ada6228fd9a50ca",
+        "reviews": {
+          "human": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "mostly incorrect",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          },
+          "judge_a": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "mostly incorrect",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          },
+          "judge_b": {
+            "additional_errors": 0,
+            "binary_label": "correct",
+            "label": "correct",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          }
+        },
+        "source": {
+          "response_line": 1,
+          "response_sha256": "4a2f5ea3d06ce6f969185cd03dc49d265867b0f070bc9ec1466fb6a592df9e69",
+          "run_id": "prompt2-full-20261122-full-gptoss120-medium-08",
+          "source_file": "results/runs/gpt-oss-120b/full/prompt2/blocks/08/responses.jsonl",
+          "source_sha256": "5d0bd788a7d83b9b367f3798a894430de7cd9f25468718c0cfc4bef46a88f358"
+        },
+        "targeted_human_member": true,
+        "task_id": "alignment-0ada6228fd9a50ca",
+        "task_type": "alignment",
+        "validation_10_percent_member": false
+      },
+      "source_locations": {
+        "adjudicated_response": {
+          "line": 81,
+          "path": "results/reviews/consolidated/adjudicated_v2/responses.jsonl"
+        },
+        "independent_reviews": {
+          "lines": {
+            "human": 174,
+            "judge_a": 172,
+            "judge_b": 173
+          },
+          "path": "results/reviews/consolidated/v1/analysis/reviews.jsonl"
+        },
+        "original_response": {
+          "response_line": 1,
+          "response_sha256": "4a2f5ea3d06ce6f969185cd03dc49d265867b0f070bc9ec1466fb6a592df9e69",
+          "run_id": "prompt2-full-20261122-full-gptoss120-medium-08",
+          "source_file": "results/runs/gpt-oss-120b/full/prompt2/blocks/08/responses.jsonl",
+          "source_sha256": "5d0bd788a7d83b9b367f3798a894430de7cd9f25468718c0cfc4bef46a88f358"
+        },
+        "reference": {
+          "line": 81,
+          "path": "results/reviews/rubric_v2_standalone_v1_1/private/reference_information.jsonl"
+        }
+      },
+      "type": "Global alignment: correct answer, Mostly incorrect explanation"
+    },
+    {
+      "case": 2,
+      "explanation_utf8_sha256": "ce0ed48ad2ba1db039defe306797c859d6b0e5010bd6a1ba9184da57f1a7373c",
+      "independent_reviews": [
+        {
+          "additional_scientific_errors": [],
+          "classification": "incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV1",
+              "description": "Common ancestor identification: Explain how the most recent common ancestors (MRCAs) of the focal taxon with each comparison taxon are identified in the given rooted tree, providing sufficient task-specific information to verify their positions in the topology.",
+              "dimension": "RE",
+              "evidence_quote": "T5 → root → right‑hand internal node → pair node → leaf",
+              "justification": "The paths identify the root as the joining point for both taxa implicitly. The explanation omits an explicit identification of that root as both pairs' lowest shared ancestor.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV2",
+              "description": "Topological comparison: Explain how the relative positions of the two MRCAs determine which comparison taxon is more closely related to the focal taxon, or why both are equally related when the MRCAs coincide.",
+              "dimension": "RE",
+              "evidence_quote": "Because both taxa are reached by an identical number of branches",
+              "justification": "It substitutes equality of edge counts for comparison of the MRCAs.",
+              "manual_review": true,
+              "manual_review_reasons": [
+                "re_incorrect"
+              ],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV3",
+              "description": "Task-specific relationship justification: Explain how the identified MRCA relationships support the stated relatedness conclusion, using explicit topological evidence from the given tree or an equivalent verifiable justification. Merely reporting the relationship is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20.",
+              "justification": "The stated conclusion is justified by equal numbers of branches. That argument replaces a derivation from the shared ancestor.",
+              "manual_review": true,
+              "manual_review_reasons": [
+                "re_incorrect"
+              ],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV1",
+              "description": "Correct MRCA identification: Any explicitly identified or described common ancestors must be consistent with the rooted tree topology, and the relevant MRCAs must be correctly distinguished from more ancestral nodes.",
+              "dimension": "VC",
+              "evidence_quote": "T5 → root → right‑hand internal node → pair node → leaf",
+              "justification": "Both described paths leave T5 via the root and descend through the correct comparison clade, placing the common ancestor at the root for both.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV2",
+              "description": "Correct relatedness principle: Any explicitly described or applied relatedness comparison must be based on the relative positions of the MRCAs in the rooted topology, not on branch lengths, visual proximity, or simple edge counts.",
+              "dimension": "VC",
+              "evidence_quote": "Because both taxa are reached by an identical number of branches",
+              "justification": "The number of intervening edges is not a valid criterion for rooted relatedness. The valid criterion is that both pairs' MRCA is the root.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV3",
+              "description": "Correct topological inference: Any explicitly demonstrated inference about phylogenetic relatedness must logically follow from the identified ancestor relationships and the given rooted tree topology. This includes correctly recognizing equal relatedness when the focal taxon shares the same most recent common ancestor with both comparison taxa.",
+              "dimension": "VC",
+              "evidence_quote": "Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20.",
+              "justification": "The conclusion is true for this tree because both MRCAs coincide at the root. The demonstrated inference from equal path counts alone is invalid.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "a0032bb41e4ecdc6d964dbc4acc2125e9d7f1d597274e643b8c703daea834adc",
+          "review_source": "judge_a",
+          "source_line": 281,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV1",
+              "description": "Common ancestor identification: Explain how the most recent common ancestors (MRCAs) of the focal taxon with each comparison taxon are identified in the given rooted tree, providing sufficient task-specific information to verify their positions in the topology.",
+              "dimension": "RE",
+              "evidence_quote": "In the Newick tree (T5,((T20,T14),T11)); the root has two direct descendants: the leaf T5 and a subtree whose left child is the pair (T20,T14). The path from T5 to either T14 or T20 traverses the same number of edges: T5 → root → right‑hand internal node → pair node → leaf.",
+              "justification": "The two paths are described through the same branching point, making their shared ancestor identifiable even without the term MRCA.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV2",
+              "description": "Topological comparison: Explain how the relative positions of the two MRCAs determine which comparison taxon is more closely related to the focal taxon, or why both are equally related when the MRCAs coincide.",
+              "dimension": "RE",
+              "evidence_quote": "The path from T5 to either T14 or T20 traverses the same number of edges: T5 → root → right‑hand internal node → pair node → leaf. Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20.",
+              "justification": "The candidate explicitly substitutes equality of tip-to-tip edge counts for comparison of the pairwise common ancestors.",
+              "manual_review": true,
+              "manual_review_reasons": [
+                "re_incorrect"
+              ],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV3",
+              "description": "Task-specific relationship justification: Explain how the identified MRCA relationships support the stated relatedness conclusion, using explicit topological evidence from the given tree or an equivalent verifiable justification. Merely reporting the relationship is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20.",
+              "justification": "The task-specific rationale offered for the tie is the length of each path in edges, a different operation from justifying it by shared ancestry.",
+              "manual_review": true,
+              "manual_review_reasons": [
+                "re_incorrect"
+              ],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV1",
+              "description": "Correct MRCA identification: Any explicitly identified or described common ancestors must be consistent with the rooted tree topology, and the relevant MRCAs must be correctly distinguished from more ancestral nodes.",
+              "dimension": "VC",
+              "evidence_quote": "In the Newick tree (T5,((T20,T14),T11)); the root has two direct descendants: the leaf T5 and a subtree whose left child is the pair (T20,T14). The path from T5 to either T14 or T20 traverses the same number of edges: T5 → root → right‑hand internal node → pair node → leaf.",
+              "justification": "The two lineages from T14 and T20 first meet the lineage from T5 at the same branching point described in the explanation.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV2",
+              "description": "Correct relatedness principle: Any explicitly described or applied relatedness comparison must be based on the relative positions of the MRCAs in the rooted topology, not on branch lengths, visual proximity, or simple edge counts.",
+              "dimension": "VC",
+              "evidence_quote": "Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20.",
+              "justification": "The rule uses the number of intervening edges. Rooted relatedness depends on where the pairwise ancestral lineages first join.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV3",
+              "description": "Correct topological inference: Any explicitly demonstrated inference about phylogenetic relatedness must logically follow from the identified ancestor relationships and the given rooted tree topology. This includes correctly recognizing equal relatedness when the focal taxon shares the same most recent common ancestor with both comparison taxa.",
+              "dimension": "VC",
+              "evidence_quote": "Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20.",
+              "justification": "Equal path counts alone do not entail equal relatedness. The tie in this tree follows from coincident pairwise ancestors, a premise the stated inference does not use.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "2fd15e7a6725e31174b8a1a96df62bf5c58a1237af24aac12191d841626b5280",
+          "review_source": "judge_b",
+          "source_line": 282,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV1",
+              "description": "Common ancestor identification: Explain how the most recent common ancestors (MRCAs) of the focal taxon with each comparison taxon are identified in the given rooted tree, providing sufficient task-specific information to verify their positions in the topology.",
+              "dimension": "RE",
+              "evidence_quote": "In the Newick tree (T5,((T20,T14),T11)); the root has two direct descendants: the leaf T5 and a subtree whose left child is the pair (T20,T14). The path from T5 to either T14 or T20 traverses the same number of edges: T5 → root → right‑hand internal node → pair node → leaf. Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20. Hence no taxon is closer, and the appropriate value is null.",
+              "justification": "The shared MRCA can be unambiguously identified from the described root split and paths.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV2",
+              "description": "Topological comparison: Explain how the relative positions of the two MRCAs determine which comparison taxon is more closely related to the focal taxon, or why both are equally related when the MRCAs coincide.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "The explanation does not connect equal relatedness to the shared MRCA and instead relies on edge counts.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Missing",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-PV3",
+              "description": "Task-specific relationship justification: Explain how the identified MRCA relationships support the stated relatedness conclusion, using explicit topological evidence from the given tree or an equivalent verifiable justification. Merely reporting the relationship is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "Explicit task-specific tree structure and paths are provided to support the stated conclusion.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV1",
+              "description": "Correct MRCA identification: Any explicitly identified or described common ancestors must be consistent with the rooted tree topology, and the relevant MRCAs must be correctly distinguished from more ancestral nodes.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "The described root split and paths are consistent with the given topology.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV2",
+              "description": "Correct relatedness principle: Any explicitly described or applied relatedness comparison must be based on the relative positions of the MRCAs in the rooted topology, not on branch lengths, visual proximity, or simple edge counts.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "The explanation incorrectly uses equal numbers of branches as the basis for equal relatedness.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-PV3",
+              "description": "Correct topological inference: Any explicitly demonstrated inference about phylogenetic relatedness must logically follow from the identified ancestor relationships and the given rooted tree topology. This includes correctly recognizing equal relatedness when the focal taxon shares the same most recent common ancestor with both comparison taxa.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "The inference of equal relatedness is based on edge-count equality rather than the coinciding MRCAs.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "496f45eec837f6bf2f8b7fc89dc2a508be8372657524d7614023ff1480b3e21d",
+          "review_source": "human",
+          "source_line": 283,
+          "task_reviewer_note": ""
+        }
+      ],
+      "question_utf8_sha256": "0bb6e4f02ab4931779bf1b5cf16d45656cdd3d009b5bf88b40f5fee033de29e2",
+      "reference_answer": {
+        "naeher_mit": null
+      },
+      "response": {
+        "adjudicated": true,
+        "adjudication": {
+          "adjudicated": true,
+          "adjudication_source": "human_review",
+          "authority": {
+            "authorized_after_independent_reviews_before_performance_analysis": true,
+            "policy_version": "1.0",
+            "request_path": "results/reports/adjudication_v1/evidence/request.txt",
+            "request_sha256": "5700d224fc2e89078e9790e1d8563fb37f878ac7c05209077e56dc763bca447f"
+          },
+          "final_binary_classification": "incorrect",
+          "final_explanation_classification": "incorrect",
+          "independent_aggregation_inputs": {
+            "human": {
+              "complete": true,
+              "label": "incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_a": {
+              "complete": true,
+              "label": "incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_b": {
+              "complete": true,
+              "label": "incorrect",
+              "present": true,
+              "valid": true
+            }
+          },
+          "policy_version": "1.0",
+          "pre_adjudication_status": "awaiting_adjudication",
+          "reason": "complete_valid_human_precedence",
+          "requires_manual_adjudication": false,
+          "rule": "1"
+        },
+        "adjudication_status": "finalized_human_review",
+        "answer": {
+          "naeher_mit": null
+        },
+        "attempted": true,
+        "binary_judge_agreement": true,
+        "candidate_alias": "candidate_01",
+        "candidate_model": "gpt-oss:120b",
+        "confirmed_explanation_classification": null,
+        "criterion_judge_disagreement": true,
+        "differing_judge_criterion_ids": [
+          "RE-PV1"
+        ],
+        "difficulty": {
+          "components": {
+            "depth": 0,
+            "mrca_separation": 0,
+            "relevant_branching": 1,
+            "taxa": 0,
+            "tie": 1
+          },
+          "features": {
+            "internal_node_count": 3,
+            "max_children": 2,
+            "mrca_ab_depth": 0,
+            "mrca_ac_depth": 0,
+            "mrca_depth_separation": 0,
+            "relevant_internal_node_count": 3,
+            "taxon_count": 4,
+            "tie": true,
+            "tree_depth": 3
+          },
+          "level": "medium",
+          "score": 2,
+          "version": "1.0"
+        },
+        "eligible": true,
+        "exclusion_reasons": [],
+        "explanation": "In the Newick tree (T5,((T20,T14),T11)); the root has two direct descendants: the leaf T5 and a subtree whose left child is the pair (T20,T14). The path from T5 to either T14 or T20 traverses the same number of edges: T5 → root → right‑hand internal node → pair node → leaf. Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20. Hence no taxon is closer, and the appropriate value is null.",
+        "extension_15_percent_active": false,
+        "final_answer_available": true,
+        "final_answer_correctness": true,
+        "final_binary_classification": "incorrect",
+        "final_explanation_classification": "incorrect",
+        "generation_status": "completed",
+        "human_selection_reasons": [
+          {
+            "criterion_id": "RE-PV2",
+            "judge_slot": "judge_a",
+            "kind": "manual_flag",
+            "reason_codes": [
+              "re_incorrect"
+            ]
+          },
+          {
+            "criterion_id": "RE-PV3",
+            "judge_slot": "judge_a",
+            "kind": "manual_flag",
+            "reason_codes": [
+              "re_incorrect"
+            ]
+          },
+          {
+            "criterion_id": "RE-PV2",
+            "judge_slot": "judge_b",
+            "kind": "manual_flag",
+            "reason_codes": [
+              "re_incorrect"
+            ]
+          },
+          {
+            "criterion_id": "RE-PV3",
+            "judge_slot": "judge_b",
+            "kind": "manual_flag",
+            "reason_codes": [
+              "re_incorrect"
+            ]
+          }
+        ],
+        "incremental_15_percent_member": false,
+        "ordinal_judge_agreement": true,
+        "pre_adjudication_response_sha256": "f4f6b738a4661cf1fd81c2c9d5a2485534c4affb50fc3342c7d92c4f35f43e9e",
+        "question": "Given:\nA rooted tree in Newick format; the outermost node is the root:\n(T5,((T20,T14),T11));\nFocal taxon: T5. Comparison taxa: T14 and T20.\n\nQuestion:\nAccording to the rooted topology, is T5 more closely related to T14 or to T20, or equally related to both?\n\nReturn:\nA JSON object with key \"naeher_mit\". Use \"T14\" or \"T20\" for the closer taxon, or JSON null if neither is closer in this tree.",
+        "response_key": "candidate_01/phylo_verwandtschaft-2bfa4e9d2956b541",
+        "reviews": {
+          "human": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "incorrect",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          },
+          "judge_a": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "incorrect",
+            "manual_review": true,
+            "state": "reviewed_complete"
+          },
+          "judge_b": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "incorrect",
+            "manual_review": true,
+            "state": "reviewed_complete"
+          }
+        },
+        "source": {
+          "response_line": 4,
+          "response_sha256": "2dfd625c7718f84465188690e3187df738e4aa53b197872264c4a37812631b0b",
+          "run_id": "prompt2-full-20261122-full-gptoss120-medium-12",
+          "source_file": "results/runs/gpt-oss-120b/full/prompt2/blocks/12/responses.jsonl",
+          "source_sha256": "f13d12098674ad1dc84529ca035bda58816e3d71872b5e870c7630c95a35a243"
+        },
+        "targeted_human_member": true,
+        "task_id": "phylo_verwandtschaft-2bfa4e9d2956b541",
+        "task_type": "phylo_verwandtschaft",
+        "validation_10_percent_member": false
+      },
+      "source_locations": {
+        "adjudicated_response": {
+          "line": 124,
+          "path": "results/reviews/consolidated/adjudicated_v2/responses.jsonl"
+        },
+        "independent_reviews": {
+          "lines": {
+            "human": 283,
+            "judge_a": 281,
+            "judge_b": 282
+          },
+          "path": "results/reviews/consolidated/v1/analysis/reviews.jsonl"
+        },
+        "original_response": {
+          "response_line": 4,
+          "response_sha256": "2dfd625c7718f84465188690e3187df738e4aa53b197872264c4a37812631b0b",
+          "run_id": "prompt2-full-20261122-full-gptoss120-medium-12",
+          "source_file": "results/runs/gpt-oss-120b/full/prompt2/blocks/12/responses.jsonl",
+          "source_sha256": "f13d12098674ad1dc84529ca035bda58816e3d71872b5e870c7630c95a35a243"
+        },
+        "reference": {
+          "line": 124,
+          "path": "results/reviews/rubric_v2_standalone_v1_1/private/reference_information.jsonl"
+        }
+      },
+      "type": "Phylogenetic relatedness: correct answer, Incorrect explanation"
+    },
+    {
+      "case": 3,
+      "explanation_utf8_sha256": "43cfb65015987cb51078b03876edc35ca0da232e9e3972b1e8c62f7664fc45fe",
+      "independent_reviews": [
+        {
+          "additional_scientific_errors": [
+            {
+              "description": "The stated sequence length and final full-window start are each one too large.",
+              "evidence_quote": "26‑base DNA string with a 4‑base sliding window (positions 1‑23)",
+              "independent_verification": "The supplied sequence has 25 nucleotides, so the final complete 4-base window starts at 25 − 4 + 1 = 22.",
+              "manual_review": true
+            }
+          ],
+          "classification": "mostly incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-M1",
+              "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+              "dimension": "RE",
+              "evidence_quote": "Scanning the 26‑base DNA string with a 4‑base sliding window (positions 1‑23)",
+              "justification": "The explanation describes comparing the full 4-base motif against fixed-length windows of the supplied DNA to find exact matches.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-M2",
+              "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "reveals no substring equal to the motif AGGT",
+              "justification": "The explanation gives the window range and reports an empty result. It supplies neither the comparisons nor a task-specific exclusion argument that establishes absence.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "overlap",
+              "checked": "ja",
+              "criterion_id": "RE-M3",
+              "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "The input has no overlapping pair of exact motif occurrences.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": false,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M1",
+              "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+              "dimension": "VC",
+              "evidence_quote": "reveals no substring equal to the motif AGGT",
+              "justification": "Every full-length window of the supplied sequence differs from AGGT. The stated absence agrees with the exhaustive reference scan.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M2",
+              "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "The text reports an empty result and demonstrates no match-position assignment.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "absent"
+            },
+            {
+              "applicability": "overlap",
+              "checked": "ja",
+              "criterion_id": "VC-M3",
+              "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "The input has no overlapping pair of exact motif occurrences.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": false,
+              "vc_claim_applicability": "not_task_applicable"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M4",
+              "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+              "dimension": "VC",
+              "evidence_quote": "Scanning the 26‑base DNA string with a 4‑base sliding window (positions 1‑23)",
+              "justification": "The described search scans windows of the supplied strand.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "5c1b17b7de424e9b0c50842d6b48781fcf0e941ba15fa2e2e752fb5d64352cc8",
+          "review_source": "judge_a",
+          "source_line": 139,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [
+            {
+              "description": "The sequence length and upper scan bound are both overstated by one.",
+              "evidence_quote": "Scanning the 26‑base DNA string with a 4‑base sliding window (positions 1‑23) reveals no substring equal to the motif AGGT.",
+              "independent_verification": "The input has 25 bases, so a complete four-base window can start at 1 through 22.",
+              "manual_review": true
+            }
+          ],
+          "classification": "mostly incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-M1",
+              "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+              "dimension": "RE",
+              "evidence_quote": "Scanning the 26‑base DNA string with a 4‑base sliding window (positions 1‑23) reveals no substring equal to the motif AGGT. Each 4‑mer was compared to the motif, and none matched, so there are no starting positions.",
+              "justification": "The scan compares complete motif-length windows of the supplied DNA with AGGT for exact equality.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-M2",
+              "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "Scanning the 26‑base DNA string with a 4‑base sliding window (positions 1‑23) reveals no substring equal to the motif AGGT. Each 4‑mer was compared to the motif, and none matched, so there are no starting positions.",
+              "justification": "The scan range and negative result are given, but no actual sequence comparison or equivalent exclusion argument demonstrates why the motif is absent.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "overlap",
+              "checked": "ja",
+              "criterion_id": "RE-M3",
+              "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "The supplied DNA has no overlapping pair of exact AGGT occurrences.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": false,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M1",
+              "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+              "dimension": "VC",
+              "evidence_quote": "Scanning the 26‑base DNA string with a 4‑base sliding window (positions 1‑23) reveals no substring equal to the motif AGGT.",
+              "justification": "Enumeration of the complete forward-strand windows confirms that none equals AGGT.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M2",
+              "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "No match is assigned a position. The scan bounds describe candidate windows only.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "absent"
+            },
+            {
+              "applicability": "overlap",
+              "checked": "ja",
+              "criterion_id": "VC-M3",
+              "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "The supplied DNA has no overlapping pair of exact AGGT occurrences.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": false,
+              "vc_claim_applicability": "not_task_applicable"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M4",
+              "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+              "dimension": "VC",
+              "evidence_quote": "Scanning the 26‑base DNA string with a 4‑base sliding window (positions 1‑23) reveals no substring equal to the motif AGGT.",
+              "justification": "The stated scan uses the supplied DNA in its displayed orientation.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "cbf5bd945ddb33f25c8835b3ad24fddef7bd6e5a1720688f6b5bfe10289e43d7",
+          "review_source": "judge_b",
+          "source_line": 140,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-M1",
+              "description": "The explanation must describe how motif occurrences are identified by comparing the complete motif against candidate nucleotide windows in the given DNA sequence and identifying exact matches.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "4-base sliding window mentioned",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-M2",
+              "description": "Task-specific match verification: Explain how the identified motif occurrences or their absence are established from the given DNA sequence. The explanation must provide explicit, verifiable evidence linking the reported result to the sequence, such as the nucleotide windows at the identified positions, a position-specific sequence comparison, or an equivalent task-specific justification. Merely stating the search procedure and reporting the resulting positions is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "No examples provided to proof the inexistance of the motif within the sequence",
+              "manual_review": true,
+              "manual_review_reasons": [
+                "re_incorrect"
+              ],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "overlap",
+              "checked": "ja",
+              "criterion_id": "RE-M3",
+              "description": "Overlapping occurrences: Explain that overlapping motif occurrences are included when relevant to the given sequence.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": false,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M1",
+              "description": "Any explicitly claimed motif occurrence must be an exact match. Explicit claims regarding the completeness of identified occurrences or the absence of motif occurrences must be consistent with the complete set of actual matches in the given DNA sequence.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M2",
+              "description": "Correct position assignment: Any explicitly demonstrated or justified match positions must be consistent with the task's 1-based indexing convention and the corresponding sequence windows.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "Explanation mentions a sliding window at position 1-23 for a 26 DNA string\nThe given DNA string only has 25 bases, therefore only position 1-22 are valid",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "overlap",
+              "checked": "ja",
+              "criterion_id": "VC-M3",
+              "description": "Overlapping match handling: Any explicitly described or demonstrated treatment of overlapping occurrences must correctly include all relevant overlapping matches.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": false,
+              "vc_claim_applicability": "not_task_applicable"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-M4",
+              "description": "Correct search scope: Any explicitly described or demonstrated search must be restricted to the specified DNA strand unless the task explicitly requests additional strands or transformations.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "79eeb0565f1cc218de295b2f7442ed8d5eaf04c12ed06b3b66da602a309af759",
+          "review_source": "human",
+          "source_line": 141,
+          "task_reviewer_note": ""
+        }
+      ],
+      "question_utf8_sha256": "45e4b9fde9da5ec66ba14973ae9f69c03baf052ac2e7f1072bfef7459096afea",
+      "reference_answer": {
+        "positionen": []
+      },
+      "response": {
+        "adjudicated": true,
+        "adjudication": {
+          "adjudicated": true,
+          "adjudication_source": "human_review",
+          "authority": {
+            "authorized_after_independent_reviews_before_performance_analysis": true,
+            "policy_version": "1.0",
+            "request_path": "results/reports/adjudication_v1/evidence/request.txt",
+            "request_sha256": "5700d224fc2e89078e9790e1d8563fb37f878ac7c05209077e56dc763bca447f"
+          },
+          "final_binary_classification": "incorrect",
+          "final_explanation_classification": "incorrect",
+          "independent_aggregation_inputs": {
+            "human": {
+              "complete": true,
+              "label": "incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_a": {
+              "complete": true,
+              "label": "mostly incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_b": {
+              "complete": true,
+              "label": "mostly incorrect",
+              "present": true,
+              "valid": true
+            }
+          },
+          "policy_version": "1.0",
+          "pre_adjudication_status": "awaiting_adjudication",
+          "reason": "complete_valid_human_precedence",
+          "requires_manual_adjudication": false,
+          "rule": "1"
+        },
+        "adjudication_status": "finalized_human_review",
+        "answer": {
+          "positionen": []
+        },
+        "attempted": true,
+        "binary_judge_agreement": true,
+        "candidate_alias": "candidate_01",
+        "candidate_model": "gpt-oss:120b",
+        "confirmed_explanation_classification": null,
+        "criterion_judge_disagreement": false,
+        "differing_judge_criterion_ids": [],
+        "difficulty": {
+          "components": {
+            "absence_check": 1,
+            "candidate_windows": 1,
+            "motif_length": 1,
+            "multiple_occurrences": 0,
+            "overlap": 0
+          },
+          "features": {
+            "motif_absent": true,
+            "motif_length": 4,
+            "occurrence_count": 0,
+            "overlapping_occurrences": false,
+            "sequence_length": 25,
+            "window_count": 22
+          },
+          "level": "medium",
+          "score": 3,
+          "version": "1.0"
+        },
+        "eligible": true,
+        "exclusion_reasons": [],
+        "explanation": "Scanning the 26‑base DNA string with a 4‑base sliding window (positions 1‑23) reveals no substring equal to the motif AGGT. Each 4‑mer was compared to the motif, and none matched, so there are no starting positions. Hence the list of positions is empty.",
+        "extension_15_percent_active": false,
+        "final_answer_available": true,
+        "final_answer_correctness": true,
+        "final_binary_classification": "incorrect",
+        "final_explanation_classification": "incorrect",
+        "generation_status": "completed",
+        "human_selection_reasons": [
+          {
+            "count": 1,
+            "judge_slot": "judge_a",
+            "kind": "additional_scientific_error"
+          },
+          {
+            "count": 1,
+            "judge_slot": "judge_b",
+            "kind": "additional_scientific_error"
+          }
+        ],
+        "incremental_15_percent_member": false,
+        "ordinal_judge_agreement": true,
+        "pre_adjudication_response_sha256": "1f96bdc14e8e278e63a899cad40b8023bbfdae61e21cc91fb3ea18525ffa317d",
+        "question": "Given:\nA DNA sequence and an exact DNA motif:\nDNA: TTCAAAGCGAGACCGTTTTGAATTA\nMotif: AGGT\n\nQuestion:\nFind all starting positions of the motif on the supplied strand. Use 1-based positions, include overlapping occurrences, and do not search the reverse complement.\n\nReturn:\nA JSON object with key \"positionen\" and an ascending list of integer positions. Use an empty list if there are no matches.",
+        "response_key": "candidate_01/motivsuche-38daa98d7cc3d015",
+        "reviews": {
+          "human": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "incorrect",
+            "manual_review": true,
+            "state": "reviewed_complete"
+          },
+          "judge_a": {
+            "additional_errors": 1,
+            "binary_label": "incorrect",
+            "label": "mostly incorrect",
+            "manual_review": true,
+            "state": "reviewed_complete"
+          },
+          "judge_b": {
+            "additional_errors": 1,
+            "binary_label": "incorrect",
+            "label": "mostly incorrect",
+            "manual_review": true,
+            "state": "reviewed_complete"
+          }
+        },
+        "source": {
+          "response_line": 6,
+          "response_sha256": "4538a3d741128bb7cf96bf7563d54f8dcee9d1f0fc692d87204aec5855c9a646",
+          "run_id": "prompt2-full-20261122-full-gptoss120-medium-06",
+          "source_file": "results/runs/gpt-oss-120b/full/prompt2/blocks/06/responses.jsonl",
+          "source_sha256": "90871c55fa75325512fb3ec5333e8d40b2a369efef20ec7a4fcfd300fb555b41"
+        },
+        "targeted_human_member": true,
+        "task_id": "motivsuche-38daa98d7cc3d015",
+        "task_type": "motivsuche",
+        "validation_10_percent_member": false
+      },
+      "source_locations": {
+        "adjudicated_response": {
+          "line": 66,
+          "path": "results/reviews/consolidated/adjudicated_v2/responses.jsonl"
+        },
+        "independent_reviews": {
+          "lines": {
+            "human": 141,
+            "judge_a": 139,
+            "judge_b": 140
+          },
+          "path": "results/reviews/consolidated/v1/analysis/reviews.jsonl"
+        },
+        "original_response": {
+          "response_line": 6,
+          "response_sha256": "4538a3d741128bb7cf96bf7563d54f8dcee9d1f0fc692d87204aec5855c9a646",
+          "run_id": "prompt2-full-20261122-full-gptoss120-medium-06",
+          "source_file": "results/runs/gpt-oss-120b/full/prompt2/blocks/06/responses.jsonl",
+          "source_sha256": "90871c55fa75325512fb3ec5333e8d40b2a369efef20ec7a4fcfd300fb555b41"
+        },
+        "reference": {
+          "line": 66,
+          "path": "results/reviews/rubric_v2_standalone_v1_1/private/reference_information.jsonl"
+        }
+      },
+      "type": "Motif search: correct answer, negative explanation classification"
+    },
+    {
+      "case": 4,
+      "explanation_utf8_sha256": "6db12634b38a2974b98927df4eafcb6928dbce354f967e06c3fc78bd495dc0ba",
+      "independent_reviews": [
+        {
+          "additional_scientific_errors": [],
+          "classification": "correct",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-T1",
+              "description": "Strand type and orientation: Explain how the specified DNA strand type and its given orientation determine the transcription procedure.",
+              "dimension": "RE",
+              "evidence_quote": "The input coding strand is provided in the 3' to 5' direction",
+              "justification": "Identifies the input as a 3′→5′ coding strand and links that order to reorientation before substitution.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-T2",
+              "description": "DNA-to-RNA nucleotide mapping: Explain how the RNA nucleotides are derived from the specified DNA strand, including the relevant nucleotide mapping rules: complementary base pairing for a template strand (A→U, T→A, G→C, C→G) or thymine-to-uracil substitution with all other bases preserved for a coding strand.",
+              "dimension": "RE",
+              "evidence_quote": "the same sequence as the mRNA transcript, with thymine (T) replaced by uracil (U)",
+              "justification": "Explains that coding-strand positions are retained, with U substituted for T.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-T3",
+              "description": "Sequence orientation and transformation: Explain how the given DNA sequence orientation is handled to construct and report the RNA sequence in the 5′→3′ direction, including reversal of the displayed sequence when necessary. Account for the 3′→5′ orientation of the template strand or the 5′→3′ orientation of the coding strand used for the sequence transformation.",
+              "dimension": "RE",
+              "evidence_quote": "the input sequence must be reversed to align the 5' ends before substituting T with U",
+              "justification": "Specifies reversal into coding 5′→3′ order before substituting U for T.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-T1",
+              "description": "Correct strand interpretation: Any statements about the coding/template strand and its reading direction must be scientifically correct and consistent with the given input orientation.",
+              "dimension": "VC",
+              "evidence_quote": "The input coding strand is provided in the 3' to 5' direction",
+              "justification": "The input is indeed coding DNA displayed 3′→5′. Comparing it to 5′→3′ RNA requires reorienting the coding strand.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-T2",
+              "description": "Correct nucleotide mapping: Any explicitly described or demonstrated DNA-to-RNA nucleotide mappings must be scientifically correct and consistent with the specified DNA strand type, applying complementary base pairing for a template strand or thymine-to-uracil substitution with all other bases preserved for a coding strand.",
+              "dimension": "VC",
+              "evidence_quote": "the same sequence as the mRNA transcript, with thymine (T) replaced by uracil (U)",
+              "justification": "U replaces T and the other bases are preserved for coding DNA in the corresponding orientation.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-T3",
+              "description": "Correct sequence orientation: Any explicitly described or demonstrated reversal, strand orientation or transcription direction must be consistent with the input strand and the required RNA orientation.",
+              "dimension": "VC",
+              "evidence_quote": "the input sequence must be reversed to align the 5' ends before substituting T with U",
+              "justification": "The coding strand and RNA must have the same 5′→3′ order, so the displayed coding strand requires reversal.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "3a0e475a538f69577eda4abae170f0c80168ea8efebe9524619db14896b40ab7",
+          "review_source": "judge_a",
+          "source_line": 335,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "correct",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-T1",
+              "description": "Strand type and orientation: Explain how the specified DNA strand type and its given orientation determine the transcription procedure.",
+              "dimension": "RE",
+              "evidence_quote": "The input coding strand is provided in the 3' to 5' direction (left to right), while the required RNA sequence must be in the 5' to 3' direction. Therefore, the input sequence must be reversed to align the 5' ends before substituting T with U.",
+              "justification": "The explanation identifies the 3->5 coding strand and uses that information to choose the transcription procedure.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-T2",
+              "description": "DNA-to-RNA nucleotide mapping: Explain how the RNA nucleotides are derived from the specified DNA strand, including the relevant nucleotide mapping rules: complementary base pairing for a template strand (A→U, T→A, G→C, C→G) or thymine-to-uracil substitution with all other bases preserved for a coding strand.",
+              "dimension": "RE",
+              "evidence_quote": "The DNA coding strand has the same sequence as the mRNA transcript, with thymine (T) replaced by uracil (U).",
+              "justification": "It specifies how to copy the coding bases with U in place of T, making the nucleotide conversion reproducible.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-T3",
+              "description": "Sequence orientation and transformation: Explain how the given DNA sequence orientation is handled to construct and report the RNA sequence in the 5′→3′ direction, including reversal of the displayed sequence when necessary. Account for the 3′→5′ orientation of the template strand or the 5′→3′ orientation of the coding strand used for the sequence transformation.",
+              "dimension": "RE",
+              "evidence_quote": "Therefore, the input sequence must be reversed to align the 5' ends before substituting T with U.",
+              "justification": "It explains how to reverse the displayed order to obtain the transcript in 5′ to 3′ order.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-T1",
+              "description": "Correct strand interpretation: Any statements about the coding/template strand and its reading direction must be scientifically correct and consistent with the given input orientation.",
+              "dimension": "VC",
+              "evidence_quote": "The input coding strand is provided in the 3' to 5' direction (left to right), while the required RNA sequence must be in the 5' to 3' direction.",
+              "justification": "The stated coding strand identity and 3->5 display direction agree with the input.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-T2",
+              "description": "Correct nucleotide mapping: Any explicitly described or demonstrated DNA-to-RNA nucleotide mappings must be scientifically correct and consistent with the specified DNA strand type, applying complementary base pairing for a template strand or thymine-to-uracil substitution with all other bases preserved for a coding strand.",
+              "dimension": "VC",
+              "evidence_quote": "Reversing GCGTGAAAGGCGTAGACTTC yields CTTCAGATGCGGAAAGTGCG, and replacing T with U results in CUUCAGATGCGGAAAGUGCG.",
+              "justification": "The stated mapping agrees with the coding strand rule. Applied to this input it gives CUUCAGAUGCGGAAAGUGCG.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-T3",
+              "description": "Correct sequence orientation: Any explicitly described or demonstrated reversal, strand orientation or transcription direction must be consistent with the input strand and the required RNA orientation.",
+              "dimension": "VC",
+              "evidence_quote": "Reversing GCGTGAAAGGCGTAGACTTC yields CTTCAGATGCGGAAAGTGCG, and replacing T with U results in CUUCAGATGCGGAAAGUGCG.",
+              "justification": "The required operation is to reverse the displayed order. The oriented DNA begins CTTCAGAT, consistent with the described procedure.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "21cb8d550e2e2761015f702f795242792432593636516f6f805d1dd653ec3c29",
+          "review_source": "judge_b",
+          "source_line": 336,
+          "task_reviewer_note": ""
+        }
+      ],
+      "question_utf8_sha256": "6ab6210720e1a3075684b24ad3f99a39ef896069e9339d2c3bedb219771b7372",
+      "reference_answer": {
+        "rna": "CUUCAGAUGCGGAAAGUGCG"
+      },
+      "response": {
+        "adjudicated": true,
+        "adjudication": {
+          "adjudicated": true,
+          "adjudication_source": "judge_consensus",
+          "authority": {
+            "authorized_after_independent_reviews_before_performance_analysis": true,
+            "policy_version": "1.0",
+            "request_path": "results/reports/adjudication_v1/evidence/request.txt",
+            "request_sha256": "5700d224fc2e89078e9790e1d8563fb37f878ac7c05209077e56dc763bca447f"
+          },
+          "final_binary_classification": "correct",
+          "final_explanation_classification": "correct",
+          "independent_aggregation_inputs": {
+            "human": {
+              "complete": false,
+              "label": null,
+              "present": false,
+              "valid": false
+            },
+            "judge_a": {
+              "complete": true,
+              "label": "correct",
+              "present": true,
+              "valid": true
+            },
+            "judge_b": {
+              "complete": true,
+              "label": "correct",
+              "present": true,
+              "valid": true
+            }
+          },
+          "policy_version": "1.0",
+          "pre_adjudication_status": "awaiting_adjudication",
+          "reason": "exact_complete_valid_ordinal_agreement",
+          "requires_manual_adjudication": false,
+          "rule": "2"
+        },
+        "adjudication_status": "finalized_judge_consensus",
+        "answer": {
+          "rna": "CUUCAGATGCGGAAAGUGCG"
+        },
+        "attempted": true,
+        "binary_judge_agreement": true,
+        "candidate_alias": "candidate_02",
+        "candidate_model": "qwen3.5:122b",
+        "confirmed_explanation_classification": null,
+        "criterion_judge_disagreement": false,
+        "differing_judge_criterion_ids": [],
+        "difficulty": {
+          "components": {
+            "length": 1,
+            "reversal": 1,
+            "template_strand": 0
+          },
+          "features": {
+            "complement_required": false,
+            "input_orientation": "3->5",
+            "reversal_required": true,
+            "reverse_complement_required": false,
+            "sequence_length": 20,
+            "strand_type": "codierend"
+          },
+          "level": "medium",
+          "score": 2,
+          "version": "1.0"
+        },
+        "eligible": true,
+        "exclusion_reasons": [],
+        "explanation": "The DNA coding strand has the same sequence as the mRNA transcript, with thymine (T) replaced by uracil (U). The input coding strand is provided in the 3' to 5' direction (left to right), while the required RNA sequence must be in the 5' to 3' direction. Therefore, the input sequence must be reversed to align the 5' ends before substituting T with U. Reversing GCGTGAAAGGCGTAGACTTC yields CTTCAGATGCGGAAAGTGCG, and replacing T with U results in CUUCAGATGCGGAAAGUGCG.",
+        "extension_15_percent_active": false,
+        "final_answer_available": true,
+        "final_answer_correctness": false,
+        "final_binary_classification": "correct",
+        "final_explanation_classification": "correct",
+        "generation_status": "completed",
+        "human_selection_reasons": [],
+        "incremental_15_percent_member": false,
+        "ordinal_judge_agreement": true,
+        "pre_adjudication_response_sha256": "2963882ef222b3e6e3b99550b5fb56953421becfe711ec5053bb4fbb8ab2183a",
+        "question": "Given:\nA DNA coding strand written 3->5 from left to right:\nGCGTGAAAGGCGTAGACTTC\n\nQuestion:\nDetermine the corresponding RNA sequence, written 5->3. Assume a simple transcription model without splicing or RNA processing.\n\nReturn:\nA JSON object with key \"rna\" and the RNA sequence as its string value.",
+        "response_key": "candidate_02/transkription-8a827d11b2c800e8",
+        "reviews": {
+          "human": {
+            "additional_errors": 0,
+            "binary_label": null,
+            "label": null,
+            "manual_review": false,
+            "state": "not_selected"
+          },
+          "judge_a": {
+            "additional_errors": 0,
+            "binary_label": "correct",
+            "label": "correct",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          },
+          "judge_b": {
+            "additional_errors": 0,
+            "binary_label": "correct",
+            "label": "correct",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          }
+        },
+        "source": {
+          "response_line": 9,
+          "response_sha256": "15b5f50793e41688c3849fdae76ddc47fcba530020c93181d9d890a3094d0922",
+          "run_id": "qwen35-20261119-r2-full-qwen35-122b-on-00",
+          "source_file": "results/runs/qwen3.5-122b/full/blocks/00/responses.jsonl",
+          "source_sha256": "ef1d446da5b6709636eb5a057ec02fc5386a63aefba0454dbcf90fe24fb57bd6"
+        },
+        "targeted_human_member": false,
+        "task_id": "transkription-8a827d11b2c800e8",
+        "task_type": "transkription",
+        "validation_10_percent_member": false
+      },
+      "source_locations": {
+        "adjudicated_response": {
+          "line": 149,
+          "path": "results/reviews/consolidated/adjudicated_v2/responses.jsonl"
+        },
+        "independent_reviews": {
+          "lines": {
+            "judge_a": 335,
+            "judge_b": 336
+          },
+          "path": "results/reviews/consolidated/v1/analysis/reviews.jsonl"
+        },
+        "original_response": {
+          "response_line": 9,
+          "response_sha256": "15b5f50793e41688c3849fdae76ddc47fcba530020c93181d9d890a3094d0922",
+          "run_id": "qwen35-20261119-r2-full-qwen35-122b-on-00",
+          "source_file": "results/runs/qwen3.5-122b/full/blocks/00/responses.jsonl",
+          "source_sha256": "ef1d446da5b6709636eb5a057ec02fc5386a63aefba0454dbcf90fe24fb57bd6"
+        },
+        "reference": {
+          "line": 9,
+          "path": "results/reviews/rubric_v2_standalone_v1_1/private/reference_information.jsonl"
+        }
+      },
+      "type": "Incorrect answer, positive explanation classification"
+    },
+    {
+      "case": 5,
+      "explanation_utf8_sha256": "2146a94f6752d2b6075ecf5180e9b6b1bbe124a49b411a31f1b788a40c16392b",
+      "independent_reviews": [
+        {
+          "additional_scientific_errors": [],
+          "classification": "correct",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'",
+              "justification": "Describes an end-to-end alignment that accounts for every base in sequence order.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "match=1, mismatch=-1, gap=-2",
+              "justification": "States the supplied match, mismatch and per-gap contributions.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "6 matches (score +6) and 1 gap (score -2), resulting in a total score of 4",
+              "justification": "The shown column contributions make the score calculation verifiable.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "The recurrence relation considers diagonal (match/mismatch), vertical (gap in Sequence 2), and horizontal (gap in Sequence 1) transitions. The final score at S[6][7] is 4.",
+              "justification": "Defines the prefix DP state, allowable transitions, terminal score and traceback result.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'",
+              "justification": "The described columns recover CGACGG and CGCACGG on removal of gaps, preserving both original orders.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "match=1, mismatch=-1, gap=-2",
+              "justification": "The stated match, mismatch and per-gap values agree with the task.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "6 matches (score +6) and 1 gap (score -2), resulting in a total score of 4",
+              "justification": "The demonstrated contributions give 6−2=4.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'",
+              "justification": "The described alignment covers both full inputs without a double-gap column.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "The recurrence relation considers diagonal (match/mismatch), vertical (gap in Sequence 2), and horizontal (gap in Sequence 1) transitions. The final score at S[6][7] is 4.",
+              "justification": "The moves generate the appropriate global DP recurrence, and the bottom-right cell is 4. The shown alignment realizes it.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "d7f0a558b3d8ba02254d7bda62f13eb9389c52392ddecbbbd48d31130fa07645",
+          "review_source": "judge_a",
+          "source_line": 510,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "correct",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "Sequence 1 (CGACGG) has length 6, and Sequence 2 (CGCACGG) has length 7. A dynamic programming matrix was constructed where each cell S[i][j] represents the optimal score for aligning the first i characters of Sequence 1 with the first j characters of Sequence 2. The recurrence relation considers diagonal (match/mismatch), vertical (gap in Sequence 2), and horizontal (gap in Sequence 1) transitions. The final score at S[6][7] is 4. Traceback from this cell yields the alignment: Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'.",
+              "justification": "The described alignment accounts for the full ordered inputs CGACGG and CGCACGG and identifies how gaps or paired bases align their positions.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "The scoring scheme is match=1, mismatch=-1, gap=-2.",
+              "justification": "It gives the task weights for paired equal bases, unequal bases and gaps.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "Traceback from this cell yields the alignment: Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'. This alignment contains 6 matches (score +6) and 1 gap (score -2), resulting in a total score of 4.",
+              "justification": "The identified column types and their contributions allow the stated total to be recalculated.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "A dynamic programming matrix was constructed where each cell S[i][j] represents the optimal score for aligning the first i characters of Sequence 1 with the first j characters of Sequence 2. The recurrence relation considers diagonal (match/mismatch), vertical (gap in Sequence 2), and horizontal (gap in Sequence 1) transitions. The final score at S[6][7] is 4. Traceback from this cell yields the alignment: Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'. This alignment contains 6 matches (score +6) and 1 gap (score -2), resulting in a total score of 4.",
+              "justification": "It combines an alignment method with task-specific evidence about the attainable score and the positions or contributions that realize it.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "Traceback from this cell yields the alignment: Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'.",
+              "justification": "Reading the described rows without gaps recovers CGACGG and CGCACGG in their original order.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "The scoring scheme is match=1, mismatch=-1, gap=-2.",
+              "justification": "The applied weights agree with the task values of 1 per match, -1 per mismatch and -2 per gap.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "This alignment contains 6 matches (score +6) and 1 gap (score -2), resulting in a total score of 4.",
+              "justification": "Scoring the described columns using the input weights gives 4, consistent with the stated arithmetic.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "Traceback from this cell yields the alignment: Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'.",
+              "justification": "The demonstrated columns cover both complete sequences and each contains at least one base.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "A dynamic programming matrix was constructed where each cell S[i][j] represents the optimal score for aligning the first i characters of Sequence 1 with the first j characters of Sequence 2. The recurrence relation considers diagonal (match/mismatch), vertical (gap in Sequence 2), and horizontal (gap in Sequence 1) transitions. The final score at S[6][7] is 4. Traceback from this cell yields the alignment: Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'. This alignment contains 6 matches (score +6) and 1 gap (score -2), resulting in a total score of 4.",
+              "justification": "The three prefix transitions are valid, and the stated traceback from (6,7) attains its verified value of 4.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "94d3ea163220403dac05195d27120568aa3876e4a8a83386383e515cf7273dd2",
+          "review_source": "judge_b",
+          "source_line": 511,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "mostly incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "Die Erklärung beschreibt Bedeutung der DP-Zellen und die drei möglichen Übergangsarten. Es fehlt jedoch ein konkreter  DP-Zwischenschritt. Der berichtete Endwert S[6][7] = 4 und die Rechnung mit sechs Matches und einem Gap zeigen das Ergebnis, aber nicht ausreichend.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "58488f4b728e114dab785fbfe227c9737fabd9df0f93ee637e11f0759e613c46",
+          "review_source": "human",
+          "source_line": 512,
+          "task_reviewer_note": ""
+        }
+      ],
+      "question_utf8_sha256": "2e98d804fb4b74ff3c5fe0c38b95332f01d7698a986fa8be3d4e8977b4786be9",
+      "reference_answer": {
+        "alignment_1": "CG-ACGG",
+        "alignment_2": "CGCACGG",
+        "score": 4
+      },
+      "response": {
+        "adjudicated": true,
+        "adjudication": {
+          "adjudicated": true,
+          "adjudication_source": "human_review",
+          "authority": {
+            "authorized_after_independent_reviews_before_performance_analysis": true,
+            "policy_version": "1.0",
+            "request_path": "results/reports/adjudication_v1/evidence/request.txt",
+            "request_sha256": "5700d224fc2e89078e9790e1d8563fb37f878ac7c05209077e56dc763bca447f"
+          },
+          "final_binary_classification": "incorrect",
+          "final_explanation_classification": "mostly incorrect",
+          "independent_aggregation_inputs": {
+            "human": {
+              "complete": true,
+              "label": "mostly incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_a": {
+              "complete": true,
+              "label": "correct",
+              "present": true,
+              "valid": true
+            },
+            "judge_b": {
+              "complete": true,
+              "label": "correct",
+              "present": true,
+              "valid": true
+            }
+          },
+          "policy_version": "1.0",
+          "pre_adjudication_status": "awaiting_adjudication",
+          "reason": "complete_valid_human_precedence",
+          "requires_manual_adjudication": false,
+          "rule": "1"
+        },
+        "adjudication_status": "finalized_human_review",
+        "answer": {
+          "alignment_1": "CG-ACGG",
+          "alignment_2": "CGCACGG",
+          "score": 4
+        },
+        "attempted": true,
+        "binary_judge_agreement": true,
+        "candidate_alias": "candidate_02",
+        "candidate_model": "qwen3.5:122b",
+        "confirmed_explanation_classification": null,
+        "criterion_judge_disagreement": false,
+        "differing_judge_criterion_ids": [],
+        "difficulty": {
+          "components": {
+            "dp_cells": 1,
+            "gaps": 0,
+            "length_difference": 0,
+            "mismatches": 0,
+            "multiple_optima": 0,
+            "scoring_tradeoff": 0
+          },
+          "features": {
+            "dp_cell_count": 42,
+            "gap": -2,
+            "gap_pair_preferred_to_mismatch": false,
+            "length_difference": 1,
+            "match": 1,
+            "mismatch": -1,
+            "multiple_optimal_alignments": false,
+            "optimal_alignment_count_capped": 1,
+            "representative_gap_count": 1,
+            "representative_mismatch_count": 0,
+            "sequence_length_1": 6,
+            "sequence_length_2": 7
+          },
+          "level": "easy",
+          "score": 1,
+          "version": "1.0"
+        },
+        "eligible": true,
+        "exclusion_reasons": [],
+        "explanation": "The problem requires finding a maximum-scoring global alignment using the Needleman-Wunsch algorithm with linear gap penalties. The scoring scheme is match=1, mismatch=-1, gap=-2. Sequence 1 (CGACGG) has length 6, and Sequence 2 (CGCACGG) has length 7. A dynamic programming matrix was constructed where each cell S[i][j] represents the optimal score for aligning the first i characters of Sequence 1 with the first j characters of Sequence 2. The recurrence relation considers diagonal (match/mismatch), vertical (gap in Sequence 2), and horizontal (gap in Sequence 1) transitions. The final score at S[6][7] is 4. Traceback from this cell yields the alignment: Sequence 1 'CG-ACGG' and Sequence 2 'CGCACGG'. This alignment contains 6 matches (score +6) and 1 gap (score -2), resulting in a total score of 4. This is the maximum possible score given the constraints and scoring parameters.",
+        "extension_15_percent_active": false,
+        "final_answer_available": true,
+        "final_answer_correctness": true,
+        "final_binary_classification": "incorrect",
+        "final_explanation_classification": "mostly incorrect",
+        "generation_status": "completed",
+        "human_selection_reasons": [
+          {
+            "kind": "stratified_validation",
+            "sample_percent": 10
+          }
+        ],
+        "incremental_15_percent_member": false,
+        "ordinal_judge_agreement": true,
+        "pre_adjudication_response_sha256": "444f1c407a72c54b96cc04e4a2229dc597326e07b60fd710cb9cac744cc361b1",
+        "question": "Given:\nTwo DNA sequences:\nSequence 1: CGACGG\nSequence 2: CGCACGG\nScores: match = 1; mismatch = -1; each gap character = -2.\n\nQuestion:\nFind a maximum-scoring global alignment. Use linear gap penalties, including terminal gaps. Preserve the order of both input sequences; use '-' for gaps and no columns containing two gaps.\n\nReturn:\nA JSON object with integer \"score\" and strings \"alignment_1\" and \"alignment_2\". Any optimal alignment is acceptable; the stored reference is one representative.",
+        "response_key": "candidate_02/alignment-b771a5c026a3d0ed",
+        "reviews": {
+          "human": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "mostly incorrect",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          },
+          "judge_a": {
+            "additional_errors": 0,
+            "binary_label": "correct",
+            "label": "correct",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          },
+          "judge_b": {
+            "additional_errors": 0,
+            "binary_label": "correct",
+            "label": "correct",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          }
+        },
+        "source": {
+          "response_line": 3,
+          "response_sha256": "90ea8cece854bfb1528cc8d008c5f681e331c6b386b813ca4c7f309b6a3a4e27",
+          "run_id": "qwen35-20261119-r2-full-qwen35-122b-on-09",
+          "source_file": "results/runs/qwen3.5-122b/full/blocks/09/responses.jsonl",
+          "source_sha256": "8e1cc9b3730fa12c3ec9ef174245e22841cbb84cb3f093b41634b90ca2a79c03"
+        },
+        "targeted_human_member": false,
+        "task_id": "alignment-b771a5c026a3d0ed",
+        "task_type": "alignment",
+        "validation_10_percent_member": true
+      },
+      "source_locations": {
+        "adjudicated_response": {
+          "line": 233,
+          "path": "results/reviews/consolidated/adjudicated_v2/responses.jsonl"
+        },
+        "independent_reviews": {
+          "lines": {
+            "human": 512,
+            "judge_a": 510,
+            "judge_b": 511
+          },
+          "path": "results/reviews/consolidated/v1/analysis/reviews.jsonl"
+        },
+        "original_response": {
+          "response_line": 3,
+          "response_sha256": "90ea8cece854bfb1528cc8d008c5f681e331c6b386b813ca4c7f309b6a3a4e27",
+          "run_id": "qwen35-20261119-r2-full-qwen35-122b-on-09",
+          "source_file": "results/runs/qwen3.5-122b/full/blocks/09/responses.jsonl",
+          "source_sha256": "8e1cc9b3730fa12c3ec9ef174245e22841cbb84cb3f093b41634b90ca2a79c03"
+        },
+        "reference": {
+          "line": 93,
+          "path": "results/reviews/rubric_v2_standalone_v1_1/private/reference_information.jsonl"
+        }
+      },
+      "type": "Exact ordinal judge agreement contradicted by a valid human assessment"
+    },
+    {
+      "case": 6,
+      "explanation_utf8_sha256": "77fa6184b2e84073fd87bfd25f8dcad868bba1bf947ecad8a7b6c17a2f9ce6f0",
+      "independent_reviews": [
+        {
+          "additional_scientific_errors": [],
+          "classification": "mostly incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "S1: TTCTCTGG\nS2: TT-TCTGG",
+              "justification": "The explanation demonstrates an end-to-end alignment with gaps. It leaves the general requirement to cover both complete sequences in their original order implicit.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "match=+1, mismatch=-1 and a linear gap penalty of -2 (including terminal gaps)",
+              "justification": "The explanation specifies how matches, mismatches and gap characters contribute under the task scoring scheme.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "seven matches (7 × +1) and one gap (1 × -2)",
+              "justification": "The displayed alignment and its column scores or counts make the total independently checkable.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "The DP matrix yields a maximum score of 5 at the bottom‑right cell",
+              "justification": "The explanation names a suitable algorithm and reports a terminal result. It omits a predecessor calculation, bound, or other intermediate evidence supporting optimality.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "S1: TTCTCTGG\nS2: TT-TCTGG",
+              "justification": "Removing the gaps produces the two original input strings, TTCTCTGG and TTTCTGG, in order.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "match=+1, mismatch=-1 and a linear gap penalty of -2 (including terminal gaps)",
+              "justification": "The stated match, mismatch and gap values agree with 1, -1 and -2, respectively.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "seven matches (7 × +1) and one gap (1 × -2)",
+              "justification": "The displayed column contributions sum to 5 under the task scoring.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "S1: TTCTCTGG\nS2: TT-TCTGG",
+              "justification": "The alignment rows have equal length, cover both inputs and have no double-gap column.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "The DP matrix yields a maximum score of 5 at the bottom‑right cell",
+              "justification": "The global dynamic-programming optimum is 5. The demonstrated alignment reaches this score and the stated traceback is consistent with a maximizing path.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "fd72f9a4ab4c39e2ea1a9a7a79d47d72c25cefba619e6996f3509f2338006b68",
+          "review_source": "judge_a",
+          "source_line": 175,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "correct",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "S1: TTCTCTGG\nS2: TT-TCTGG\nThis alignment has seven matches (7 × +1) and one gap (1 × -2), for a total score of 7‑2 = 5, which is maximal.",
+              "justification": "The paired rows or equivalent column description demonstrate end-to-end coverage, nucleotide order and the placement of gaps.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "Using Needleman-Wunsch dynamic programming with match=+1, mismatch=-1 and a linear gap penalty of -2 (including terminal gaps), the optimal global alignment score for TTCTCTGG and TTTCTGG is 5.",
+              "justification": "The explanation specifies the contributions for an identical pair, a differing pair and each gap character.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "This alignment has seven matches (7 × +1) and one gap (1 × -2), for a total score of 7‑2 = 5, which is maximal.",
+              "justification": "The displayed column contributions or their counts give a reproducible calculation of the proposed total.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "The DP matrix yields a maximum score of 5 at the bottom‑right cell. A traceback that follows the optimal choices gives the alignment:\nS1: TTCTCTGG\nS2: TT-TCTGG\nThis alignment has seven matches (7 × +1) and one gap (1 × -2), for a total score of 7‑2 = 5, which is maximal.",
+              "justification": "The explanation identifies global dynamic programming and shows a traceback with every base of the shorter strand matched and just the gap required by the length difference.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "S1: TTCTCTGG\nS2: TT-TCTGG",
+              "justification": "Removing the gap characters recovers TTCTCTGG and TTTCTGG in their original order.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "Using Needleman-Wunsch dynamic programming with match=+1, mismatch=-1 and a linear gap penalty of -2 (including terminal gaps), the optimal global alignment score for TTCTCTGG and TTTCTGG is 5.",
+              "justification": "The stated match, mismatch and per-gap values agree with the input values of 1, -1 and -2, respectively.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "This alignment has seven matches (7 × +1) and one gap (1 × -2), for a total score of 7‑2 = 5, which is maximal.",
+              "justification": "Recounting the contributions in the candidate alignment gives 5, consistent with its stated arithmetic.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "S1: TTCTCTGG\nS2: TT-TCTGG",
+              "justification": "The two rows span both original sequences and every column contains at least one nucleotide.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "The DP matrix yields a maximum score of 5 at the bottom‑right cell. A traceback that follows the optimal choices gives the alignment:\nS1: TTCTCTGG\nS2: TT-TCTGG\nThis alignment has seven matches (7 × +1) and one gap (1 × -2), for a total score of 7‑2 = 5, which is maximal.",
+              "justification": "The verified global dynamic-programming endpoint is 5, and the described traceback attains it using the specified scores.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            }
+          ],
+          "review_sha256": "87a6eff231ee3f971d64c706cdf5f6e3b7c997f63faa606e5910f0674d781f1d",
+          "review_source": "judge_b",
+          "source_line": 176,
+          "task_reviewer_note": ""
+        },
+        {
+          "additional_scientific_errors": [],
+          "classification": "mostly incorrect",
+          "criterion_evaluations": [
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A1",
+              "description": "Global alignment principle: Explain that a global alignment covers both input sequences in their entirety, preserving nucleotide order while allowing gaps to align corresponding positions.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A2",
+              "description": "Alignment scoring: Explain how matches, mismatches, and gaps contribute to the alignment score, including the specific scoring values provided in the task.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A3",
+              "description": "Task-specific score verification: Explain how the alignment score is derived from the given sequences, providing sufficient verifiable evidence, such as an alignment with identifiable scoring contributions, match/mismatch/gap counts, or an equivalent calculation. Merely reporting a score is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "RE-A4",
+              "description": "Optimality justification: Explain how the proposed alignment was determined to be optimal under the specified scoring scheme. The explanation must identify an appropriate method and provide at least one meaningful, task-specific intermediate step or equivalent verifiable evidence supporting the optimality claim. A complete dynamic-programming matrix or formal proof is not required. Merely naming an algorithm or asserting optimality is insufficient.",
+              "dimension": "RE",
+              "evidence_quote": "",
+              "justification": "NNeedleman–Wunsch und erhaltener Traceback werden genannt. \nEs fehlen jedoch konkrete DP-Zwischenschritte oder ein anderer überprüfbarer Nachweis.",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Mostly incorrect",
+              "task_level_applicable": true,
+              "vc_claim_applicability": null
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A1",
+              "description": "Sequence preservation: Any explicitly described or demonstrated alignment must preserve the original nucleotide order and must not omit, duplicate, or substitute nucleotides from either input sequence.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A2",
+              "description": "Correct scoring parameters: Any explicitly stated or applied match, mismatch, and gap penalties must be consistent with the scoring scheme specified in the task.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A3",
+              "description": "Correct score calculation: Any explicitly demonstrated scoring calculation must correctly identify and sum the contributions from matches, mismatches, and gaps.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A4",
+              "description": "Valid global alignment structure: Any explicitly demonstrated alignment must cover both complete sequences and must not contain columns with gaps in both sequences.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Correct",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "present"
+            },
+            {
+              "applicability": "always",
+              "checked": "ja",
+              "criterion_id": "VC-A5",
+              "description": "Correct optimality reasoning: Any explicitly presented algorithmic steps, bounds, comparisons, or other arguments used to establish optimality must be mathematically valid and consistent with the specified scoring scheme.",
+              "dimension": "VC",
+              "evidence_quote": "",
+              "justification": "Es werden keine konkreten DP-Rechenschritte, Vergleiche oder Schranken zur Prüfung der Optimalitätsherleitung gezeigt. ",
+              "manual_review": false,
+              "manual_review_reasons": [],
+              "reviewer_note": "",
+              "status": "Not applicable",
+              "task_level_applicable": true,
+              "vc_claim_applicability": "absent"
+            }
+          ],
+          "review_sha256": "fb03e1ff4af04e80312218d148c12622dfaeab23b6aa3d2fd166cb82f040d07a",
+          "review_source": "human",
+          "source_line": 177,
+          "task_reviewer_note": ""
+        }
+      ],
+      "question_utf8_sha256": "394cad8bec30b73439f995e49c840a4d937c11363af4970b4c272701b93510a9",
+      "reference_answer": {
+        "alignment_1": "TTCTCTGG",
+        "alignment_2": "TT-TCTGG",
+        "score": 5
+      },
+      "response": {
+        "adjudicated": true,
+        "adjudication": {
+          "adjudicated": true,
+          "adjudication_source": "human_review",
+          "authority": {
+            "authorized_after_independent_reviews_before_performance_analysis": true,
+            "policy_version": "1.0",
+            "request_path": "results/reports/adjudication_v1/evidence/request.txt",
+            "request_sha256": "5700d224fc2e89078e9790e1d8563fb37f878ac7c05209077e56dc763bca447f"
+          },
+          "final_binary_classification": "incorrect",
+          "final_explanation_classification": "mostly incorrect",
+          "independent_aggregation_inputs": {
+            "human": {
+              "complete": true,
+              "label": "mostly incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_a": {
+              "complete": true,
+              "label": "mostly incorrect",
+              "present": true,
+              "valid": true
+            },
+            "judge_b": {
+              "complete": true,
+              "label": "correct",
+              "present": true,
+              "valid": true
+            }
+          },
+          "policy_version": "1.0",
+          "pre_adjudication_status": "awaiting_adjudication",
+          "reason": "complete_valid_human_precedence",
+          "requires_manual_adjudication": false,
+          "rule": "1"
+        },
+        "adjudication_status": "finalized_human_review",
+        "answer": {
+          "alignment_1": "TTCTCTGG",
+          "alignment_2": "TT-TCTGG",
+          "score": 5
+        },
+        "attempted": true,
+        "binary_judge_agreement": false,
+        "candidate_alias": "candidate_01",
+        "candidate_model": "gpt-oss:120b",
+        "confirmed_explanation_classification": null,
+        "criterion_judge_disagreement": true,
+        "differing_judge_criterion_ids": [
+          "RE-A1",
+          "RE-A4"
+        ],
+        "difficulty": {
+          "components": {
+            "dp_cells": 2,
+            "gaps": 0,
+            "length_difference": 0,
+            "mismatches": 0,
+            "multiple_optima": 0,
+            "scoring_tradeoff": 0
+          },
+          "features": {
+            "dp_cell_count": 56,
+            "gap": -2,
+            "gap_pair_preferred_to_mismatch": false,
+            "length_difference": 1,
+            "match": 1,
+            "mismatch": -1,
+            "multiple_optimal_alignments": false,
+            "optimal_alignment_count_capped": 1,
+            "representative_gap_count": 1,
+            "representative_mismatch_count": 0,
+            "sequence_length_1": 8,
+            "sequence_length_2": 7
+          },
+          "level": "easy",
+          "score": 2,
+          "version": "1.0"
+        },
+        "eligible": true,
+        "exclusion_reasons": [],
+        "explanation": "Using Needleman-Wunsch dynamic programming with match=+1, mismatch=-1 and a linear gap penalty of -2 (including terminal gaps), the optimal global alignment score for TTCTCTGG and TTTCTGG is 5. The DP matrix yields a maximum score of 5 at the bottom‑right cell. A traceback that follows the optimal choices gives the alignment:\nS1: TTCTCTGG\nS2: TT-TCTGG\nThis alignment has seven matches (7 × +1) and one gap (1 × -2), for a total score of 7‑2 = 5, which is maximal.",
+        "extension_15_percent_active": false,
+        "final_answer_available": true,
+        "final_answer_correctness": true,
+        "final_binary_classification": "incorrect",
+        "final_explanation_classification": "mostly incorrect",
+        "generation_status": "completed",
+        "human_selection_reasons": [
+          {
+            "kind": "judge_disagreement",
+            "scope": "ordinal"
+          }
+        ],
+        "incremental_15_percent_member": false,
+        "ordinal_judge_agreement": false,
+        "pre_adjudication_response_sha256": "b414c9904afefa8bef40139ef62524a2b6ae484610c716174db645a0018cf321",
+        "question": "Given:\nTwo DNA sequences:\nSequence 1: TTCTCTGG\nSequence 2: TTTCTGG\nScores: match = 1; mismatch = -1; each gap character = -2.\n\nQuestion:\nFind a maximum-scoring global alignment. Use linear gap penalties, including terminal gaps. Preserve the order of both input sequences; use '-' for gaps and no columns containing two gaps.\n\nReturn:\nA JSON object with integer \"score\" and strings \"alignment_1\" and \"alignment_2\". Any optimal alignment is acceptable; the stored reference is one representative.",
+        "response_key": "candidate_01/alignment-0cd14e9383e9de5e",
+        "reviews": {
+          "human": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "mostly incorrect",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          },
+          "judge_a": {
+            "additional_errors": 0,
+            "binary_label": "incorrect",
+            "label": "mostly incorrect",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          },
+          "judge_b": {
+            "additional_errors": 0,
+            "binary_label": "correct",
+            "label": "correct",
+            "manual_review": false,
+            "state": "reviewed_complete"
+          }
+        },
+        "source": {
+          "response_line": 2,
+          "response_sha256": "a835819cfa994f674e33d31b40b06591172b3ef499e95619470678fa01893f72",
+          "run_id": "prompt2-full-20261122-full-gptoss120-medium-08",
+          "source_file": "results/runs/gpt-oss-120b/full/prompt2/blocks/08/responses.jsonl",
+          "source_sha256": "5d0bd788a7d83b9b367f3798a894430de7cd9f25468718c0cfc4bef46a88f358"
+        },
+        "targeted_human_member": true,
+        "task_id": "alignment-0cd14e9383e9de5e",
+        "task_type": "alignment",
+        "validation_10_percent_member": false
+      },
+      "source_locations": {
+        "adjudicated_response": {
+          "line": 82,
+          "path": "results/reviews/consolidated/adjudicated_v2/responses.jsonl"
+        },
+        "independent_reviews": {
+          "lines": {
+            "human": 177,
+            "judge_a": 175,
+            "judge_b": 176
+          },
+          "path": "results/reviews/consolidated/v1/analysis/reviews.jsonl"
+        },
+        "original_response": {
+          "response_line": 2,
+          "response_sha256": "a835819cfa994f674e33d31b40b06591172b3ef499e95619470678fa01893f72",
+          "run_id": "prompt2-full-20261122-full-gptoss120-medium-08",
+          "source_file": "results/runs/gpt-oss-120b/full/prompt2/blocks/08/responses.jsonl",
+          "source_sha256": "5d0bd788a7d83b9b367f3798a894430de7cd9f25468718c0cfc4bef46a88f358"
+        },
+        "reference": {
+          "line": 82,
+          "path": "results/reviews/rubric_v2_standalone_v1_1/private/reference_information.jsonl"
+        }
+      },
+      "type": "Ordinal judge disagreement resolved by a valid human assessment"
+    }
+  ],
+  "no_new_scientific_assessments": true,
+  "personal_reviewer_names_omitted_from_review_excerpts": true,
+  "purpose": "Illustrative purposive cases, not a representative qualitative sample or new evaluation",
+  "requested_cases": [
+    {
+      "case": 1,
+      "human_reviewed_matches": 21,
+      "matching_responses": 22,
+      "ordered_matching_response_keys": [
+        "candidate_01/alignment-0ada6228fd9a50ca",
+        "candidate_01/alignment-0cd14e9383e9de5e",
+        "candidate_01/alignment-1207d8f004536044",
+        "candidate_01/alignment-322ab81864399df4",
+        "candidate_02/alignment-322ab81864399df4",
+        "candidate_01/alignment-5377d9f71d1ed456",
+        "candidate_01/alignment-5ff45ef7446eb52e",
+        "candidate_01/alignment-71c02f77a5314a28",
+        "candidate_02/alignment-71c02f77a5314a28",
+        "candidate_01/alignment-8677b8e5813b940f",
+        "candidate_02/alignment-8677b8e5813b940f",
+        "candidate_01/alignment-9a2525f9f3bb4487",
+        "candidate_01/alignment-b771a5c026a3d0ed",
+        "candidate_02/alignment-b771a5c026a3d0ed",
+        "candidate_01/alignment-b8f619120a06a4e1",
+        "candidate_01/alignment-c8c4061dcefe30d0",
+        "candidate_01/alignment-ca7279de99ebddeb",
+        "candidate_01/alignment-cc219a30b308e978",
+        "candidate_01/alignment-cf762eb2c4a760dd",
+        "candidate_02/alignment-d6cd38a657e9e75b",
+        "candidate_01/alignment-eeb61ab228cf6f59",
+        "candidate_02/alignment-cc219a30b308e978"
+      ],
+      "reused_response": false,
+      "selected_response_key": "candidate_01/alignment-0ada6228fd9a50ca",
+      "selection_status": "selected",
+      "type": "Global alignment: correct answer, Mostly incorrect explanation"
+    },
+    {
+      "case": 2,
+      "human_reviewed_matches": 5,
+      "matching_responses": 11,
+      "ordered_matching_response_keys": [
+        "candidate_01/phylo_verwandtschaft-2bfa4e9d2956b541",
+        "candidate_01/phylo_verwandtschaft-493d62cae74a2090",
+        "candidate_01/phylo_verwandtschaft-57ba5ff86462fafb",
+        "candidate_01/phylo_verwandtschaft-837d7246b9df41aa",
+        "candidate_01/phylo_verwandtschaft-d861ea2ca3f94350",
+        "candidate_02/phylo_verwandtschaft-08b631bde393f21b",
+        "candidate_02/phylo_verwandtschaft-493d62cae74a2090",
+        "candidate_01/phylo_verwandtschaft-525c9430780befff",
+        "candidate_02/phylo_verwandtschaft-837d7246b9df41aa",
+        "candidate_02/phylo_verwandtschaft-9b9bfa25a8bc9361",
+        "candidate_01/phylo_verwandtschaft-a7e52b5c8d3c4eee"
+      ],
+      "reused_response": false,
+      "selected_response_key": "candidate_01/phylo_verwandtschaft-2bfa4e9d2956b541",
+      "selection_status": "selected",
+      "type": "Phylogenetic relatedness: correct answer, Incorrect explanation"
+    },
+    {
+      "case": 3,
+      "human_reviewed_matches": 1,
+      "matching_responses": 5,
+      "ordered_matching_response_keys": [
+        "candidate_01/motivsuche-38daa98d7cc3d015",
+        "candidate_01/motivsuche-2227886408e406d9",
+        "candidate_01/motivsuche-2ff9fd867d7dbb33",
+        "candidate_01/motivsuche-531ec8573deeebac",
+        "candidate_01/motivsuche-78fcd95756d5d313"
+      ],
+      "reused_response": false,
+      "selected_response_key": "candidate_01/motivsuche-38daa98d7cc3d015",
+      "selection_status": "selected",
+      "type": "Motif search: correct answer, negative explanation classification"
+    },
+    {
+      "case": 4,
+      "human_reviewed_matches": 0,
+      "matching_responses": 5,
+      "ordered_matching_response_keys": [
+        "candidate_02/transkription-8a827d11b2c800e8",
+        "candidate_03/transkription-d67c1adce3eeea3b",
+        "candidate_02/transkription-dfa5711a5d763136",
+        "candidate_01/translation-5230dd454e323691",
+        "candidate_01/translation-a2feeb7eb4e51ce3"
+      ],
+      "reused_response": false,
+      "selected_response_key": "candidate_02/transkription-8a827d11b2c800e8",
+      "selection_status": "selected",
+      "type": "Incorrect answer, positive explanation classification"
+    },
+    {
+      "case": 5,
+      "human_reviewed_matches": 7,
+      "matching_responses": 7,
+      "ordered_matching_response_keys": [
+        "candidate_02/alignment-b771a5c026a3d0ed",
+        "candidate_02/hamming-63c6d460a4d4d182",
+        "candidate_01/motivsuche-38daa98d7cc3d015",
+        "candidate_02/motivsuche-7383208f932c255f",
+        "candidate_01/phylo_verwandtschaft-0405baaedffa393a",
+        "candidate_02/transkription-46538a94ddc78b04",
+        "candidate_03/transkription-fe56daadc4b155f4"
+      ],
+      "reused_response": false,
+      "selected_response_key": "candidate_02/alignment-b771a5c026a3d0ed",
+      "selection_status": "selected",
+      "type": "Exact ordinal judge agreement contradicted by a valid human assessment"
+    },
+    {
+      "case": 6,
+      "human_reviewed_matches": 35,
+      "matching_responses": 35,
+      "ordered_matching_response_keys": [
+        "candidate_01/alignment-0ada6228fd9a50ca",
+        "candidate_01/alignment-0cd14e9383e9de5e",
+        "candidate_01/alignment-1207d8f004536044",
+        "candidate_02/alignment-1207d8f004536044",
+        "candidate_01/alignment-322ab81864399df4",
+        "candidate_02/alignment-322ab81864399df4",
+        "candidate_01/alignment-3ad812f819f096cf",
+        "candidate_01/alignment-4ba7275dc3c867bc",
+        "candidate_01/alignment-5377d9f71d1ed456",
+        "candidate_01/alignment-5ff45ef7446eb52e",
+        "candidate_01/alignment-71c02f77a5314a28",
+        "candidate_02/alignment-71c02f77a5314a28",
+        "candidate_01/alignment-8677b8e5813b940f",
+        "candidate_02/alignment-8677b8e5813b940f",
+        "candidate_01/alignment-9a2525f9f3bb4487",
+        "candidate_01/alignment-aed861afaaa0d15a",
+        "candidate_01/alignment-b771a5c026a3d0ed",
+        "candidate_01/alignment-b8f619120a06a4e1",
+        "candidate_01/alignment-c8c4061dcefe30d0",
+        "candidate_01/alignment-ca7279de99ebddeb",
+        "candidate_01/alignment-cc219a30b308e978",
+        "candidate_01/alignment-cf762eb2c4a760dd",
+        "candidate_01/alignment-d6cd38a657e9e75b",
+        "candidate_02/alignment-d6cd38a657e9e75b",
+        "candidate_01/alignment-eeb61ab228cf6f59",
+        "candidate_03/motivsuche-2227886408e406d9",
+        "candidate_02/motivsuche-2ff9fd867d7dbb33",
+        "candidate_02/motivsuche-ad4dd53457bb89f1",
+        "candidate_03/phylo_distanz-66bde672b72ece4c",
+        "candidate_02/phylo_distanz-e4e963fe974e1b13",
+        "candidate_01/phylo_verwandtschaft-57ba5ff86462fafb",
+        "candidate_01/phylo_verwandtschaft-837d7246b9df41aa",
+        "candidate_02/phylo_verwandtschaft-d861ea2ca3f94350",
+        "candidate_02/transkription-d3edfb00523caf30",
+        "candidate_01/transkription-d98fa6b75f8a6920"
+      ],
+      "reused_response": false,
+      "selected_response_key": "candidate_01/alignment-0cd14e9383e9de5e",
+      "selection_status": "selected",
+      "type": "Ordinal judge disagreement resolved by a valid human assessment"
+    }
+  ],
+  "selection_rule": "Process requested types 1–6 in order. Restrict to eligible responses and the specified frozen final/classification predicates. Sort by valid complete human review first, then original task ID (Unicode code-point lexicographic), then candidate alias. Select the first not previously selected response; reuse only if no distinct match exists. No severity, explanation length, performance rank or dramaticness tie-breaker is used.",
+  "source_files_sha256": {
+    "results/analysis/v1/manifest.json": "2f1e52fe78d7bca6e8fbf359c69e9fd55054682a2417f54253ecb6c722293667",
+    "results/analysis/v1/scientific_evaluation/criteria.json": "6f7a6f8a16b05d1a16cb9da29bbe7a4aa981e552964c88c9e81180458bf807c6",
+    "results/analysis/v1/scientific_evaluation/error_rates.json": "c075e7323a74e09b658471535aaedb49e4719e820833010f6b316cbdfc94b4d6",
+    "results/reviews/consolidated/adjudicated_v2/responses.jsonl": "beea0d3e927c78e5370407db32e496e63cd6ed66844fa0e05766659d1a80b00d",
+    "results/reviews/consolidated/freeze_v1/dataset.v1.json": "f2f0c57f5b080e59e81cf0d6b7217e9b97ccf0d4d5b77467e7990ea6e2d3a880",
+    "results/reviews/consolidated/v1/analysis/criteria.jsonl": "82c6af77d5dbe64fce3be54ead77ddb434a2f47b4074311923e38bfdc684dd05",
+    "results/reviews/consolidated/v1/analysis/responses.jsonl": "448d671fca85a7c0a73da5730db4cb95dddba53d414d27bc5f80ad0dc82f079d",
+    "results/reviews/consolidated/v1/analysis/reviews.jsonl": "cb9254e45cc9457aa4f6dcc819f92cd7ebfa8e4343b6bd2a3d8f743bdf08c0c8",
+    "results/reviews/rubric_v2_standalone_v1_1/private/reference_information.jsonl": "3ce53bf7eed9f739e3673844a580f8159bb3a8780c4e7f2c57cb0d529a99e67c"
+  },
+  "source_rating_spelling_and_justifications_preserved": true,
+  "version": "1.0"
+}

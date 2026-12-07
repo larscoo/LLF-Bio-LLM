@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llf-bio-llm:human-review-mapping:1.0",
+  "title": "Private human response association mapping \u2014 never share with reviewers",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "entries": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^HR-[0-9a-f]{32}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/association"
+      }
+    }
+  },
+  "$defs": {
+    "association": {
+      "type": "object",
+      "required": [
+        "review_id",
+        "candidate_alias",
+        "candidate_model",
+        "original_run",
+        "original_task_id",
+        "original_response_identifier",
+        "master_workbook",
+        "response_key",
+        "task_type",
+        "reviewer",
+        "assignment",
+        "selection_reasons",
+        "candidate_input_sha256",
+        "assessment_location",
+        "stored_answer_correctness",
+        "sample_membership",
+        "original_master_criterion_rows",
+        "master_reviewer_destination"
+      ],
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "pattern": "^HR-[0-9a-f]{32}$"
+        },
+        "candidate_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_run": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_response_identifier": {
+          "type": "object",
+          "required": [
+            "task_id",
+            "response_sha256"
+          ]
+        },
+        "master_workbook": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_master_criterion_rows": {
+          "type": "object"
+        },
+        "master_reviewer_destination": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "response_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assignment": {
+          "enum": [
+            "primary",
+            "overlap"
+          ]
+        },
+        "primary_review_id": {
+          "type": "string",
+          "pattern": "^HR-[0-9a-f]{32}$"
+        },
+        "selection_reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "kind"
+            ]
+          }
+        },
+        "candidate_input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stored_answer_correctness": {
+          "type": "boolean"
+        },
+        "assessment_location": {
+          "type": "object",
+          "required": [
+            "sheet",
+            "task_row",
+            "criterion_first",
+            "criterion_last"
+          ],
+          "properties": {
+            "sheet": {
+              "const": "Kriterienbewertung A"
+            },
+            "task_row": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "criterion_first": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "criterion_last": {
+              "type": "integer",
+              "minimum": 2
+            }
+          }
+        },
+        "sample_membership": {
+          "type": "object",
+          "required": [
+            "10_percent",
+            "15_percent"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "10_percent": {
+              "type": "boolean"
+            },
+            "15_percent": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}
