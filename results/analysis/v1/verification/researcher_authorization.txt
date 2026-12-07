@@ -1,0 +1,690 @@
+# Scientific Analysis of the Frozen Experimental Dataset
+
+## 1. Authorization and objective
+
+The researcher has approved Statistical Analysis Plan v1.0 on 7 December 2026.
+
+The experimental data freeze has been successfully completed:
+
+**EXPERIMENTAL DATA FREEZE COMPLETE — READY FOR SCIENTIFIC ANALYSIS**
+
+You are now explicitly authorized to implement and execute the scientific analysis.
+
+The primary research question is:
+
+**Does answer correctness imply scientific explanation correctness in LLM-based bioinformatics question answering?**
+
+The approved Statistical Analysis Plan is the authoritative methodological specification for this task.
+
+Read it completely before implementing or executing any analysis:
+
+`docs/Statistical_Analysis_Plan.md`
+
+Do not substitute your own statistical methodology for the approved plan.
+
+## 2. Authoritative inputs
+
+Inspect and verify the following resources:
+
+### Statistical Analysis Plan
+
+`docs/Statistical_Analysis_Plan.md`
+
+### Frozen experimental baseline
+
+`results/reviews/consolidated/freeze_v1/dataset.v1.json`
+
+### Final technical freeze report
+
+`results/reports/freeze_v1/REPORT.md`
+
+### Adjudicated analysis exports
+
+`results/reviews/consolidated/adjudicated_v2/`
+
+### Independent pre-adjudication exports
+
+Resolve their authoritative paths from the frozen baseline manifest.
+
+### Additional methodological resources
+
+Locate the authoritative frozen versions of:
+
+- Rubric v2.0.
+- Scientific evaluation methodology.
+- Candidate eligibility records.
+- Original benchmark answer-scoring results.
+- Human validation sample manifests.
+- Targeted human review selection manifests.
+- Human assessment documentation contract.
+- Automated adjudication policy.
+- Judge execution metadata.
+- Candidate model configuration metadata.
+
+Use the frozen manifest to resolve authoritative inputs rather than relying on filenames alone.
+
+Use the machine-readable exports as the primary scientific data source. Use the final Excel master workbooks only for reconciliation and consistency checks.
+
+Do not use Excel formula caches as the primary source of scientific results.
+
+## 3. Mandatory pre-analysis integrity gate
+
+Before calculating scientific outcomes, verify the frozen input checksums and reconcile the experimental populations.
+
+Expected counts:
+
+| Population | Expected count |
+|---|---:|
+| Original task IDs | 140 |
+| Bioinformatics task categories | 7 |
+| Candidate models | 3 |
+| Attempted responses | 420 |
+| Eligible responses | 352 |
+| Excluded responses | 68 |
+| Independent LLM judge reviews | 704 |
+| LLM judge criterion assessments | 4,580 |
+| Human reviews | 75 |
+| Human criterion assessments | 542 |
+| Primary human validation responses | 38 |
+| Additional targeted human responses | 37 |
+| Human-derived final classifications | 75 |
+| Judge-consensus final classifications | 277 |
+| Final explanation classifications | 352 |
+| Unresolved classifications | 0 |
+
+Verify model-specific eligibility:
+
+- GPT-OSS-120B: 140/140.
+- Qwen3.5-122B: 133/140.
+- Qwen3.5-9B: 79/140.
+
+Verify that:
+
+- Every eligible response has two valid independent judge assessments.
+- Every eligible response has exactly one valid final explanation classification.
+- Excluded responses have no final explanation classification.
+- All independent assessments remain unchanged.
+- Human-derived classifications follow the authorized priority rule.
+- Judge-consensus classifications require exact ordinal agreement.
+- Primary and targeted human validation populations are correctly identified.
+- The optional 15% human sample extension was not activated.
+- All joins preserve original task IDs and unique response identities.
+
+Report the integrity gate results before proceeding.
+
+Stop if an unexpected integrity discrepancy would invalidate the analysis. Do not silently repair frozen scientific data.
+
+## 4. Analysis implementation
+
+Inspect the existing analysis and metric implementations before introducing new code.
+
+Reuse existing validated functions wherever appropriate.
+
+Implement missing functionality in a modular, deterministic and testable manner.
+
+Avoid unnecessary architectural changes, new dependencies or duplicated metric implementations.
+
+The analysis must be executable through a documented command.
+
+Record:
+
+- Software versions.
+- Input manifest checksums.
+- Statistical Analysis Plan checksum.
+- Random seeds.
+- Analysis configuration.
+- Execution commands.
+- Generated artifact checksums.
+
+Keep scientific analysis outputs separate from the frozen experimental data.
+
+## 5. Descriptive evaluation
+
+Execute all descriptive analyses specified in the approved SAP.
+
+Calculate:
+
+- Answer Accuracy.
+- Review Coverage Rate.
+- Explanation Accuracy.
+- Ordinal explanation classification distributions.
+- Eligibility and exclusion distributions.
+- Answer Accuracy restricted to eligible responses.
+- Exclusion reasons.
+- Task-category distributions.
+- Difficulty distributions where available.
+
+Report results overall where meaningful, per candidate model, per task category and per model–category combination.
+
+Preserve the original benchmark answer-scoring policy.
+
+Do not treat excluded responses as incorrect explanations.
+
+Do not silently recode unavailable answer correctness labels.
+
+Every proportion must include its numerator and denominator.
+
+## 6. Meta-evaluation of the LLM judges
+
+Use only original independent assessments for this analysis.
+
+### 6.1 Judge–judge agreement
+
+Compare Judge A and Judge B across all 352 eligible responses.
+
+Calculate:
+
+- Exact ordinal agreement.
+- Binary agreement.
+- Binary Cohen's kappa.
+- Linear weighted ordinal Cohen's kappa.
+- Binary confusion matrices.
+- Ordinal confusion matrices.
+
+Report overall and model-specific results.
+
+### 6.2 Primary judge–human validation
+
+Use exclusively the 38 eligible responses from the frozen stratified 10% human validation sample.
+
+Compare each judge independently against the original human assessments.
+
+Calculate:
+
+- Exact ordinal agreement.
+- Binary agreement.
+- Binary Cohen's kappa.
+- Linear weighted ordinal Cohen's kappa.
+- Binary accuracy.
+- Precision.
+- Recall.
+- F1 score.
+- Binary confusion matrices.
+- Ordinal confusion matrices.
+
+The positive class is:
+
+Incorrect + Mostly incorrect.
+
+The negative class is:
+
+Correct + Mostly correct.
+
+Report the underlying TP, FP, FN and TN counts.
+
+Do not pool targeted human reviews into the primary validity analysis.
+
+Report overall results as primary and model-specific results as supplementary.
+
+### 6.3 CAEER bias
+
+For each judge, calculate the signed difference between judge-derived and human-derived CAEER.
+
+Use exactly the same primary human-reviewed responses with correct final answers for both estimates.
+
+Repeat the analysis for Strict CAEER.
+
+Report differences in percentage points.
+
+Report all matched denominators explicitly.
+
+### 6.4 Targeted human review analysis
+
+Analyze the remaining 37 targeted human-reviewed responses separately.
+
+Describe:
+
+- Resolution of ordinal judge disagreements.
+- Human agreement with Judge A.
+- Human agreement with Judge B.
+- Human disagreement with both judges.
+- Direction and magnitude of ordinal differences.
+- Mandatory manual review cases.
+- Additional scientific errors.
+
+Do not interpret this selectively sampled population as representative of overall judge validity.
+
+### 6.5 Interpretation safeguards
+
+Judge agreement is not equivalent to scientific validity.
+
+The adjudicated classifications must not be used as an independent reference for judge validation.
+
+Account for:
+
+- Potential correlated errors between judges.
+- Potential model-family or self-preference bias.
+- Small human validation samples.
+- Absence of human–human inter-rater reliability.
+- LLM assistance during parts of human evaluation.
+
+## 7. Primary scientific evaluation
+
+Use the frozen final adjudicated explanation classifications.
+
+### 7.1 CAEER
+
+Calculate:
+
+CAEER = Number of correct final answers with Incorrect or Mostly incorrect explanations / Number of correct final answers with any valid final explanation classification.
+
+### 7.2 Strict CAEER
+
+Calculate:
+
+Strict CAEER = Number of correct final answers with Incorrect explanations / Number of correct final answers with any valid final explanation classification.
+
+Both metrics must use identical denominators within each analysis population.
+
+Mostly incorrect explanations remain in the denominator of Strict CAEER.
+
+Verify the following invariants:
+
+- Strict CAEER is never greater than CAEER.
+- Both metrics use identical denominators.
+- Their difference equals the proportion of correct answers with Mostly incorrect explanations.
+- Excluded responses contribute to neither numerator nor denominator.
+- Undefined denominators produce NA, not zero.
+
+Report both metrics:
+
+- Per candidate model.
+- Per task category.
+- Per model–category combination.
+
+If a pooled estimate is reported, explicitly identify it as a response-level micro-average.
+
+### 7.3 Answer–explanation relationship
+
+Generate binary 2 × 2 contingency tables and ordinal 2 × 4 contingency tables.
+
+Report absolute counts and proportions.
+
+Calculate:
+
+- P(E− | A+).
+- P(E− | A−).
+- P(E+ | A+).
+- P(E+ | A−).
+
+Investigate both scientifically important discordant combinations:
+
+- Correct final answer with incorrect explanation.
+- Incorrect final answer with correct explanation.
+
+Do not infer explanation correctness from answer correctness.
+
+### 7.4 Candidate model comparisons
+
+Compare:
+
+- Answer Accuracy.
+- Review Coverage Rate.
+- Explanation Accuracy.
+- CAEER.
+- Strict CAEER.
+- Ordinal explanation distributions.
+
+Report differences in CAEER and Strict CAEER in percentage points.
+
+Explicitly distinguish each model's own eligible population from matched analysis populations.
+
+Do not interpret a lower conditional CAEER as automatically indicating superior explanation ability.
+
+### 7.5 Task category and difficulty analyses
+
+Analyze all seven bioinformatics task categories.
+
+Report actual attempted counts, eligible counts, correct-answer denominators and explanation error counts.
+
+Perform exploratory difficulty analysis where frozen difficulty labels are available.
+
+Flag small denominators.
+
+Do not remove categories or difficulty groups based on observed results.
+
+### 7.6 Criterion-level error analysis
+
+Analyze Required Explanation criteria and Validity Check criteria separately.
+
+For RE criteria, report applicable rating distributions, including Missing.
+
+For VC criteria, report Incorrect rates among applicable assessments.
+
+Exclude Not applicable ratings from applicable denominators.
+
+Keep Judge A, Judge B and human criterion assessments separate.
+
+Distinguish representative and targeted human criterion assessments.
+
+Do not construct artificial consensus criterion ratings from response-level adjudication.
+
+## 8. Statistical uncertainty
+
+Implement the statistical methods exactly as specified in the approved SAP.
+
+### 8.1 Wilson score intervals
+
+Calculate two-sided 95% Wilson score confidence intervals for the specified model-specific proportions.
+
+Validate boundary cases, including:
+
+- Zero observed errors.
+- All observations classified as errors.
+- Small denominators.
+- Zero denominators.
+
+### 8.2 Stratified task-cluster bootstrap
+
+Use:
+
+- Original task ID as the resampling unit.
+- Stratification by bioinformatics task category.
+- 10,000 bootstrap replicates.
+- Random seed 42.
+- Two-sided 95% percentile intervals.
+
+Preserve all associated candidate responses and paired reviewer assessments within each sampled task cluster.
+
+Preserve cluster multiplicities when tasks are sampled repeatedly.
+
+Establish analysis populations before resampling.
+
+Apply the bootstrap to the pooled estimates, agreement statistics, F1 scores, CAEER bias and paired differences requiring uncertainty intervals under the SAP.
+
+Record valid and undefined replicate counts.
+
+Suppress an interval if fewer than 95% of replicates are valid.
+
+Describe intervals based on the small human validation population as exploratory.
+
+Do not use an independent-response bootstrap for repeated observations associated with the same task ID.
+
+### 8.3 Statistical reporting
+
+Report all denominators.
+
+Flag estimates based on fewer than 10 observations.
+
+Represent undefined metrics as NA.
+
+Do not introduce artificial observations or continuity corrections.
+
+Do not conduct confirmatory null-hypothesis significance tests.
+
+Do not add p-values, significance stars or post-hoc hypothesis tests.
+
+## 9. Sensitivity analyses
+
+Execute every sensitivity analysis defined in the SAP.
+
+Include:
+
+1. CAEER versus Strict CAEER.
+2. Scientific outcomes based exclusively on Judge A.
+3. Scientific outcomes based exclusively on Judge B.
+4. Judge-derived versus human-derived CAEER on the matched primary validation sample.
+5. Model comparisons restricted to common eligible original task IDs.
+6. CAEER comparisons restricted to common eligible tasks correctly answered by all three models.
+7. Comparison of eligible and excluded responses.
+
+For matched analyses:
+
+- Match by original task ID.
+- Verify task category consistency.
+- Report exact intersection sizes.
+- Report category composition.
+- Preserve pairing during uncertainty estimation.
+
+Do not select the primary analysis based on which sensitivity analysis produces more favorable results.
+
+## 10. Tables and figures
+
+Generate all tables and figures specified in the approved SAP.
+
+### Main tables
+
+1. Experimental population, eligibility and review coverage.
+2. Candidate model performance.
+3. Judge–judge agreement.
+4. Primary judge–human agreement and validity.
+5. Task-category-specific explanation error rates.
+
+### Main figures
+
+1. Answer Accuracy and Review Coverage Rate by model.
+2. Stacked ordinal explanation classification distributions.
+3. CAEER and Strict CAEER with 95% confidence intervals.
+4. Answer–explanation contingency distributions.
+5. CAEER by model and task category.
+6. Judge–human confusion matrices.
+
+### Supplementary outputs
+
+Include:
+
+- Matched-task comparisons.
+- Targeted human review analysis.
+- Criterion-level error distributions.
+- Difficulty analysis.
+- Exclusion analysis.
+- Judge-specific sensitivity analyses.
+- Bootstrap diagnostics.
+
+Use consistent model names, category labels and ordinal classification order.
+
+Use a consistent, colorblind-accessible scientific visualization style.
+
+Avoid decorative graphics, unnecessary visual complexity and misleading axis scaling.
+
+Show sample sizes and relevant denominators.
+
+Do not represent undefined estimates as zero.
+
+Export publication-quality figures as PDF and high-resolution PNG, and retain the underlying plotting data.
+
+Use English labels and captions.
+
+## 11. Output structure
+
+Store the scientific analysis in a new versioned directory:
+
+`results/analysis/v1/`
+
+Use the following organization unless an existing repository convention provides a clearly preferable equivalent:
+
+- `descriptive/`
+- `meta_evaluation/`
+- `scientific_evaluation/`
+- `sensitivity/`
+- `tables/`
+- `figures/`
+- `verification/`
+- `REPORT.md`
+- `manifest.json`
+
+Provide machine-readable CSV or JSON outputs containing unrounded estimates, numerators, denominators and uncertainty bounds.
+
+Provide human-readable Markdown tables.
+
+Do not modify the authoritative master workbooks to store scientific analysis results.
+
+Do not create unnecessary additional Excel workbooks.
+
+## 12. Independent numerical verification
+
+Independently verify the primary scientific results using an alternative calculation approach.
+
+At minimum, independently reconcile:
+
+- Population counts.
+- Answer Accuracy.
+- Review Coverage Rate.
+- Explanation Accuracy.
+- CAEER.
+- Strict CAEER.
+- Binary and ordinal contingency tables.
+- Judge–judge agreement.
+- Judge–human confusion matrices.
+- Precision, Recall and F1.
+- Cohen's kappa.
+- Matched population membership.
+- Human validation sample membership.
+
+For CAEER and Strict CAEER, independently reconstruct numerators and denominators directly from the frozen response-level records.
+
+Reconcile model-specific CAEER values against the corresponding final Excel master workbooks.
+
+Investigate any discrepancy without modifying frozen evidence.
+
+Verify that every reported table and figure is consistent with its underlying machine-readable results.
+
+## 13. Regression tests
+
+Add targeted tests covering:
+
+- Correct population filtering.
+- Excluded response handling.
+- Ordinal-to-binary classification mapping.
+- CAEER and Strict CAEER.
+- Zero and small denominators.
+- Missing or unavailable answer correctness.
+- Wilson score intervals.
+- Binary and weighted Cohen's kappa.
+- Undefined agreement statistics.
+- Precision, Recall and F1.
+- Primary versus targeted human validation populations.
+- Signed CAEER bias.
+- Matched-task population construction.
+- Bootstrap cluster multiplicity.
+- Stratified bootstrap behavior.
+- Deterministic bootstrap reproducibility.
+- Undefined bootstrap replicates.
+- Table and figure reconciliation.
+- Preservation of frozen input files.
+
+Use independently calculated synthetic fixtures with known expected results.
+
+Run all relevant tests and the complete repository regression suite.
+
+Report the actual results rather than assuming that previously passing tests remain sufficient.
+
+## 14. Scientific analysis report
+
+Create:
+
+`results/analysis/v1/REPORT.md`
+
+Write the report in English.
+
+Include:
+
+### Executive summary
+
+Summarize the principal observed scientific findings without overstating their generalizability.
+
+### Analysis populations
+
+Document all analyzed populations, exclusions and matched subsets.
+
+### Descriptive results
+
+Report model performance and response coverage.
+
+### Meta-evaluation
+
+Report judge agreement, judge–human validity and targeted review findings.
+
+### Scientific evaluation
+
+Report CAEER, Strict CAEER, answer–explanation relationships and model-specific and category-specific results.
+
+### Sensitivity analyses
+
+Describe the robustness of the primary findings across the planned alternative analyses.
+
+### Methodological limitations
+
+Discuss all limitations specified in the SAP, including:
+
+- Unequal response eligibility.
+- Conditional interpretation of explanation metrics.
+- Small human validation samples.
+- Potential correlated judge errors.
+- Potential judge self-preference.
+- Lack of human–human agreement data.
+- LLM-assisted human evaluation.
+- Reviewer–task-category confounding.
+- Partial dependence of the adjudicated reference on LLM judges.
+- Limited benchmark generalizability.
+- Post-data-collection timing of the SAP.
+
+### Reproducibility and verification
+
+Document:
+
+- Input checksums.
+- Analysis commands.
+- Software versions.
+- Random seeds.
+- Regression test results.
+- Independent numerical reconciliation.
+- Output artifact paths.
+- Deviations from the approved SAP, if any.
+
+Clearly distinguish observed results from interpretation.
+
+Do not make causal claims or claim statistical significance.
+
+Do not describe the adjudicated reference as a fully independent human gold standard.
+
+## 15. Scientific integrity constraints
+
+The frozen experimental data must remain unchanged.
+
+Do not:
+
+- Regenerate candidate responses.
+- Repeat judge evaluations.
+- Repeat human evaluations.
+- Modify scientific ratings.
+- Change eligibility decisions.
+- Modify Rubric v2.0.
+- Change aggregation rules.
+- Change the adjudication policy.
+- Alter the primary outcome definition.
+- Modify the approved SAP without explicit authorization.
+- Introduce unapproved confirmatory statistical tests.
+- Select analyses based on favorable results.
+- Modify the authoritative Excel master workbooks.
+
+Verify frozen input checksums again after completing the analysis.
+
+If an unexpected methodological issue requires a substantive deviation from the approved SAP, document the issue and request researcher authorization before executing the affected analysis.
+
+## 16. Final acceptance criteria
+
+The scientific analysis is complete only when:
+
+- All frozen inputs pass integrity verification.
+- All approved analysis populations are reconciled.
+- All SAP-defined analyses have been executed or explicitly documented as not estimable.
+- All primary metrics have been independently verified.
+- All required tables and figures have been generated.
+- All relevant regression tests pass.
+- All scientific outputs are reproducible.
+- All methodological limitations are documented.
+- All frozen scientific data remain unchanged.
+- All analysis outputs are recorded in a versioned manifest.
+
+The desired final status is:
+
+**SCIENTIFIC ANALYSIS COMPLETE — RESULTS VERIFIED AND READY FOR RESEARCHER INTERPRETATION**
+
+Proceed autonomously through implementation, testing, scientific analysis, visualization and documentation.
+
+Do not pause for routine implementation decisions.
+
+Request researcher input only for genuine integrity blockers or substantive methodological deviations requiring explicit authorization.
+
+Provide a concise final handoff containing the principal results, verification status, test results and exact paths to the scientific report, result tables, figures and analysis manifest.

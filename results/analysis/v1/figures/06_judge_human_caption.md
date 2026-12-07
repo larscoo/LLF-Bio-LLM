@@ -1,0 +1,1 @@
+Primary frozen 10% human validation population only: 38 eligible responses, 14 original task clusters. Rows are original human assessments, columns independent judge assessments. Positive binary class E− combines Incorrect and Mostly incorrect. The human reference is operational, not an error-free gold standard.

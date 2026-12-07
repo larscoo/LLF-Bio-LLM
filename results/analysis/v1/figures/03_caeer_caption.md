@@ -1,0 +1,1 @@
+CAEER and Strict CAEER condition on eligible, correct answers; their denominators are identical within model. Error bars are 95% Wilson intervals. These conditional rates do not measure overall completion or unconditional explanation ability.

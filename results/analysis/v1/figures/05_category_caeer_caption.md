@@ -1,0 +1,1 @@
+Conditional explanation error rates by model and task category. Cells show percentage and correct-answer numerator/denominator. † marks denominators below 10; grey NA denotes no evaluable denominator, never zero errors.
