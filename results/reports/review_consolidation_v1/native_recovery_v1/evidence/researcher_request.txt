@@ -1,0 +1,215 @@
+# Diagnose and Resolve Native Excel Master Workbook Failure Using Excel Recovery Evidence
+
+## 1. Confirmed native Excel failure
+
+All three consolidated master XLSM workbooks trigger a native Microsoft Excel content recovery warning on macOS.
+
+The researcher allowed Excel to repair the Qwen3.5-122B workbook for diagnostic purposes.
+
+Excel reported:
+
+"Excel was able to open the file by repairing or removing the unreadable content."
+
+The actual Excel recovery log contains:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<recoveryLog xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <logFileName>Repair Result to Review_qwen35-122b_Rubric_v2.00.xml</logFileName>
+  <summary>Errors were detected in file '/Users/luisaplasczymonka/Documents/Studium/HS26/04_NLP-Projekt/LLF-Bio-LLM/results/runs/qwen3.5-122b/full/Review_qwen35-122b_Rubric_v2.0.xlsm'</summary>
+  <removedRecords summary="Following is a list of removed records:">
+    <removedRecord>Removed Records: Cell information from /xl/worksheets/sheet4.xml part</removedRecord>
+  </removedRecords>
+</recoveryLog>
+```
+
+This establishes that Excel removed cell information from `xl/worksheets/sheet4.xml` during recovery.
+
+Native Excel acceptance has failed despite successful programmatic validation and 377 passing regression tests.
+
+## 2. Preserve all scientific and technical evidence
+
+Preserve unchanged:
+
+- All original pre-consolidation master workbooks.
+- All three consolidated but native-incompatible master workbooks.
+- Existing validated human and judge imports.
+- Existing consolidated analysis-ready exports.
+- All original independent scientific assessments.
+- Existing manifests, checksums and acceptance reports.
+
+Archive the Excel recovery log as additional diagnostic evidence.
+
+Locate the separately saved Excel-repaired diagnostic workbook, if available:
+
+`Review_qwen35-122b_Rubric_v2.0_Excel_Repaired_Diagnostic.xlsm`
+
+Do not use the Excel-repaired workbook as an authoritative scientific artifact.
+
+## 3. Identify the exact affected worksheet
+
+Resolve `xl/worksheets/sheet4.xml` through:
+
+- `xl/workbook.xml`
+- `xl/_rels/workbook.xml.rels`
+
+Determine its actual worksheet name, worksheet ID, relationship ID and code name.
+
+Do not assume that the worksheet order corresponds directly to the internal XML filename.
+
+The original master structure suggests that this may be `Aufgaben & Antworten`, which was extended during consolidation. Verify this explicitly.
+
+## 4. Perform targeted cell-level differential analysis
+
+Prioritize the affected worksheet rather than introducing speculative changes across unrelated workbook components.
+
+Compare:
+
+1. The original native-compatible Qwen3.5-122B master.
+2. The consolidated Qwen3.5-122B master that triggers the recovery warning.
+3. The Excel-repaired diagnostic copy, if available.
+
+Inspect the affected worksheet at the individual cell level.
+
+Identify:
+
+- Cells removed during Excel recovery.
+- Cells whose values or formulas changed.
+- Cell references and row associations.
+- Duplicate cell references.
+- Invalid or inconsistent cell ordering.
+- Cell type attributes and corresponding value representations.
+- Invalid shared-string references.
+- Invalid style indices.
+- Invalid formula serialization.
+- Incorrect formula attributes.
+- Malformed inline strings.
+- Unexpected XML child elements or element ordering.
+- Invalid XML characters.
+- Namespace and compatibility declaration inconsistencies.
+- Worksheet dimensions and cell ranges.
+- Formula cache and calculation-chain inconsistencies.
+
+Compare semantic cell content rather than relying exclusively on raw XML byte differences.
+
+Distinguish actual repair operations from ordinary native Excel serialization changes.
+
+Determine whether the affected cells correspond to original scientific content, newly imported review information, added formulas, human review fields, disagreement indicators or other consolidation-specific additions.
+
+Produce an exact diagnostic list of affected cell references wherever the available evidence permits.
+
+## 5. Establish and correct the root cause
+
+Trace the defective cell representations back to the shared master consolidation implementation.
+
+Identify the precise generation or serialization operation responsible for the invalid Excel content.
+
+Explain why the previous programmatic validation and regression tests did not detect the defect.
+
+Review the previously accepted namespace-preserving and macro-preserving workbook infrastructure used for the human review pipeline.
+
+Correct the shared implementation rather than merely removing affected cells from the generated files.
+
+Do not:
+
+- Delete scientific information to make Excel accept the workbook.
+- Replace formulas with static values without explicit authorization.
+- Remove VBA functionality.
+- Convert XLSM files to XLSX.
+- Relax unrelated integrity checks.
+- Use Excel-repaired files as authoritative scientific inputs.
+- Re-import previously accepted scientific reviews.
+
+Add targeted regression tests that reproduce the identified defect and verify its correction.
+
+## 6. Generate one corrected production pilot
+
+Use Qwen3.5-122B as the pilot model because the actual Excel recovery evidence is available for this workbook.
+
+Rebuild the corrected pilot from the trusted original master and validated consolidated scientific data.
+
+Use a new versioned recovery directory.
+
+Verify that the pilot preserves:
+
+- All 140 original candidate responses.
+- All 133 eligible responses.
+- All seven excluded responses.
+- All 266 LLM judge reviews.
+- All 1,740 judge criterion assessments.
+- All associated human reviews and criterion assessments.
+- All independent scientific ratings and supporting information.
+- All original questions, answers and explanations.
+- Correct deterministic explanation classifications.
+- Blank confirmed explanation classifications.
+- All required workbook formulas and functionality.
+
+Reconcile the pilot against the existing authoritative analysis-ready exports.
+
+Run all relevant automated validation and regression tests.
+
+Provide the exact path to the corrected pilot and a concise native Excel acceptance checklist.
+
+Pause before regenerating the remaining two masters.
+
+## 7. Require successful native Excel pilot acceptance
+
+The researcher will:
+
+- Open the corrected pilot without a repair warning.
+- Navigate all worksheets.
+- Inspect the previously affected worksheet.
+- Verify imported judge and human assessments.
+- Check formulas, dropdowns and conditional formatting.
+- Recalculate the workbook.
+- Save it as a separate XLSM file.
+- Close and reopen it without a repair warning.
+
+After researcher confirmation, programmatically validate the actual natively saved workbook.
+
+If native acceptance fails again, continue targeted root-cause investigation.
+
+Do not regenerate the remaining two masters until the pilot has passed both native Excel acceptance and saved-copy revalidation.
+
+## 8. Regenerate the remaining masters after pilot acceptance
+
+Apply the verified corrected implementation to GPT-OSS-120B and Qwen3.5-9B.
+
+Reconcile all three final workbooks against the unchanged authoritative scientific exports:
+
+- 420 original candidate responses.
+- 352 eligible responses.
+- 68 excluded responses.
+- 704 LLM judge reviews.
+- 4,580 LLM judge criterion assessments.
+- 75 human reviews.
+- 542 human criterion assessments.
+
+Require native Excel acceptance for all three final workbooks.
+
+## 9. Documentation
+
+Create a versioned technical recovery report under:
+
+`results/reports/review_consolidation_v1/native_recovery_v1/`
+
+Document:
+
+- The actual Excel recovery warning and recovery log.
+- The verified identity of `sheet4.xml`.
+- The exact affected cells and cell representations, where identifiable.
+- The established root cause and supporting evidence.
+- The limitations of previous programmatic checks.
+- The implementation correction.
+- Targeted regression tests and full regression results.
+- Preservation of all scientific assessments.
+- Original and corrected workbook checksums.
+- Pilot and final native Excel acceptance status.
+
+Preserve all previous reports as historical evidence.
+
+This is exclusively a technical Excel compatibility recovery task.
+
+No scientific assessment changes, adjudication, aggregation-rule changes or scientific performance calculations are authorized.
+
+Proceed autonomously with targeted diagnosis, root-cause correction and Qwen3.5-122B pilot generation. Request researcher input only if additional native diagnostic evidence is genuinely required.

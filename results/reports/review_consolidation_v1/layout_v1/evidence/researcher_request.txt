@@ -1,0 +1,196 @@
+# Simplify the Consolidated Master Workbook Layout
+
+## Objective
+
+The researcher has inspected the corrected Qwen3.5-122B pilot workbook.
+
+The current `Aufgaben & Antworten` worksheet contains too many additional columns. The master workbooks should serve as concise, researcher-facing evaluation workbooks rather than duplicate the complete internal analysis data model.
+
+Simplify the workbook presentation while preserving all scientific data, validated imports, analysis exports and traceability.
+
+## 1. Restrict the main worksheet to columns A–U
+
+The final `Aufgaben & Antworten` worksheet must contain exactly the following columns:
+
+| Column | Header |
+|---|---|
+| A | Aufgabentyp |
+| B | Task-ID |
+| C | Schwierigkeit |
+| D | Aufgabenstellung |
+| E | Erklärung (Original) |
+| F | Antwortkorrektheit (erst nach Bewertung eintragen) |
+| G | Bewertung Erklärung (A) |
+| H | Review-Status (A) |
+| I | Reviewer (A) |
+| J | Bewertung Erklärung (B) |
+| K | Review-Status (B) |
+| L | Reviewer (B) |
+| M | Übereinstimmung |
+| N | Finale Bewertung (manuell bestätigt) |
+| O | Modell (erst nach Bewertung eintragen) |
+| P | Modellantwort (Original) |
+| Q | Bewertung Erklärung (Human) |
+| R | Review-Status (Human) |
+| S | Reviewer (Human) |
+| T | Erklärung bewertbar |
+| U | Ausschlussgrund |
+
+Preserve the existing values, formulas, formatting and semantics of these columns.
+
+Remove all additional columns V–AT from this worksheet.
+
+Do not merely hide them.
+
+Do not introduce replacement columns or additional technical metadata fields.
+
+## 2. Remove redundant presentation fields only
+
+The following information does not need to be duplicated in the main task-level worksheet:
+
+- Derived binary explanation classifications.
+- Binary and ordinal agreement indicators beyond the existing column M.
+- Criterion-level disagreement indicators.
+- Human validation sample membership and targeted selection reasons.
+- Duplicate manual review indicators.
+- Duplicate additional scientific error indicators.
+- Duplicate adjudication status.
+- Human–judge disagreement indicators.
+- Generation metadata and source provenance.
+- Internal Human Review-IDs.
+- Optional 15% sample extension indicators.
+
+These fields remain scientifically or operationally relevant where applicable. Their removal from the main worksheet is exclusively a presentation decision.
+
+Preserve the corresponding information in the existing authoritative machine-readable exports, private mappings, selection manifests, criterion worksheets, review notes and adjudication records.
+
+Do not delete or modify the underlying scientific information.
+
+## 3. Preserve the existing worksheet structure
+
+Retain the existing nine worksheets:
+
+- `Übersicht`
+- `Kriterienbewertung A`
+- `Kriterienbewertung B`
+- `Aufgaben & Antworten`
+- `Methodik`
+- `_Kriterien_Vorlage`
+- `Kriterienbewertung Human`
+- `Prüfnotizen`
+- `Adjudikation`
+
+Preserve their existing order, identities and code names.
+
+Do not add further worksheets.
+
+Do not redesign unrelated worksheets.
+
+Keep the criterion assessment worksheets unchanged unless a strictly necessary technical dependency correction is required.
+
+## 4. Resolve dependencies safely
+
+Before removing columns V–AT, inspect all workbook dependencies, including:
+
+- Worksheet formulas.
+- Overview formulas.
+- Adjudication worksheet formulas.
+- Named ranges.
+- VBA references.
+- Conditional formatting.
+- Data validation.
+- AutoFilter ranges.
+- Worksheet dimensions.
+- Calculation chains and formula caches.
+
+Identify every dependency on the removed columns.
+
+Where necessary, replace dependencies with equivalent calculations based on retained columns, criterion assessments or existing adjudication information.
+
+Preserve the approved scientific aggregation and agreement definitions.
+
+Do not leave broken references, stale calculations or `#REF!` errors.
+
+Do not replace functional formulas with static values merely to simplify the implementation.
+
+If an essential workbook function cannot be preserved without a removed column, report the specific dependency before introducing any additional visible or hidden column.
+
+## 5. Preserve the corrected Excel serialization implementation
+
+The previous native Excel failure was caused by cells being serialized out of column order.
+
+Reuse the corrected namespace-preserving and macro-preserving implementation.
+
+Ensure that:
+
+- Cell references within every XML row are unique and correctly ordered.
+- Worksheet XML element ordering remains valid.
+- OOXML namespaces and compatibility declarations remain intact.
+- VBA functionality is preserved.
+- Worksheet dimensions and filter ranges reflect the simplified layout.
+- Removed columns do not leave invalid formulas or workbook relationships.
+
+Do not reintroduce the previously identified serialization defect.
+
+## 6. Preserve the scientific baseline
+
+This is exclusively a workbook presentation change.
+
+Preserve unchanged:
+
+- All original candidate responses.
+- All 704 validated LLM judge reviews.
+- All 4,580 LLM judge criterion assessments.
+- All 75 human reviews.
+- All 542 human criterion assessments.
+- All original independent ratings.
+- All approved applicability corrections.
+- All deterministic explanation classifications.
+- All validated analysis-ready exports.
+- All private selection and reassociation manifests.
+
+Confirmed explanation classifications must remain blank.
+
+Do not repeat human review import or unblinding.
+
+Do not perform adjudication or scientific performance analysis.
+
+## 7. Update the shared generation implementation
+
+Implement the simplified layout in the shared master workbook generation pipeline rather than manually editing only the current pilot.
+
+Preserve the existing pilot and previous master workbooks as historical evidence.
+
+Generate a new versioned Qwen3.5-122B pilot with the simplified layout.
+
+Do not regenerate the remaining two masters until the simplified pilot has passed native Excel acceptance and saved-copy revalidation.
+
+## 8. Validate the simplified pilot
+
+Verify that:
+
+- The main worksheet contains exactly 21 columns, A–U.
+- No redundant columns V–AT remain.
+- All retained scientific data match the authoritative consolidated exports.
+- All independent explanation classifications remain unchanged.
+- All necessary workbook formulas remain functional.
+- No broken references exist.
+- All nine worksheets remain available.
+- VBA, dropdowns and conditional formatting remain valid.
+- All previously corrected cell-order defects remain resolved.
+
+Add targeted regression tests for the simplified layout and dependency integrity.
+
+Run the relevant tests and full regression suite.
+
+Provide the exact path to the simplified pilot and a concise native Excel acceptance checklist.
+
+After successful native acceptance and saved-copy revalidation, apply the same simplified layout to the other two model-specific master workbooks.
+
+## Final instruction
+
+Prioritize simplicity, usability and preservation of the original workbook design.
+
+Do not introduce any further columns, worksheets, dashboards, metrics or workflow features without explicit researcher authorization.
+
+Document the presentation changes and confirm that the underlying scientific dataset remains unchanged.

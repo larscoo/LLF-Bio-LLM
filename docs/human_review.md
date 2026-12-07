@@ -4,6 +4,69 @@ Private schema version 1.0 and workbook layout version 2.0 extend the eligible R
 workflow. It does not run models, generate ratings, redraw samples, adjudicate,
 write master workbooks, or calculate study metrics automatically.
 
+## Human documentation amendment 1.1 — 2026-12-06
+
+The researcher explicitly authorizes criterion H (justification / independent
+check) and I (literal quotation) to remain empty for **every human status,
+including Incorrect**. Empty documentation does not make a human review
+incomplete. Preserve supplied text verbatim. Never fill blanks with invented
+support. A quotation, when supplied, must still be a literal substring of the
+candidate explanation. Checked indicators, statuses, frozen task applicability,
+manual flags and additional-error declarations retain their requirements.
+This amendment concerns criterion H/I only. It does not waive required fields
+inside an explicitly declared additional-scientific-error or calculation block.
+
+The current human staging and finalized import entry point is
+`python3 -B -m llm_experiments.human_amendment`. The human-only validator/schema
+are `human_contract.py` and `schemas/human_review_documentation.v1_1.json`.
+The judge validator, judge schema and pinned legacy human adapters are unchanged.
+The assessment record shape stays compatible with existing unblinding/Excel-ready
+exports, including empty H/I. A new import manifest binds documentation version
+1.1 and its authorization sidecar. Existing receipts are never rewritten.
+
+Append the authorization once per private package, preserving its original
+manifest and native contract:
+
+```sh
+python3 -B -m llm_experiments.human_amendment register \
+  --private results/reviews/private/human \
+  --authority /path/to/researcher_authorization.txt --authorized
+```
+
+The additive `human_contract.v1_1.json` binds the original manifest, native
+contract, preserved authority text, amended validator/importer and schema hashes.
+Changing code requires a separately reviewed, versioned successor, not a hash
+overwrite. Historical v1.0 results remain governed by their original contract.
+The original issued guide and workbook methodology are retained as historical
+issuance evidence. This explicit human documentation amendment supersedes any
+H/I requirement in those resources without changing the scientific rubric.
+
+For an authorized structural recovery only, `human_normalize` builds a fresh
+workbook from the authenticated issuance and overlays G:K criterion inputs and
+task G/I inputs by verified Review-ID/criterion associations. It preserves fixed
+reviewer assignments, questions, explanations and all formulas, proves original
+VBA equivalence, rejects unknown macro/named-range/immutable changes, restores
+issued validation/formatting/visibility/metadata, and reruns original native
+integrity checks. It never rewrites the received workbook or imports it implicitly.
+Native Excel open/save/reopen of the new copy remains a separate acceptance step.
+
+```sh
+python3 -B -m llm_experiments.human_amendment stage \
+  --private results/reviews/private/human \
+  --workbook /path/to/normalized_or_native_saved_copy.xlsm \
+  --output /fresh/blinded_staging_directory
+```
+
+Staging creates no ledger receipt or unblinding. Invalid reviews are present
+records, reported separately from missing reviews. Finalized amended import
+requires all records to be complete and valid **before** reserving a receipt.
+Once every blocker is resolved and finalization is authorized, replace `stage`
+with `import` and add `--finalized`, using another fresh output directory.
+Semantic duplicate protection shares the existing ledger with legacy imports.
+Use the existing explicit authorized `human_review unblind` step only after a
+successful finalized import. Scientific applicability conflicts are never
+reinterpreted, resolved automatically or waived by structural normalization.
+
 ## Current production issuance — 2026-12-02
 
 **Immediate release for human evaluation is authorized.** The researcher has
@@ -267,7 +330,7 @@ representations of explicit ratings, not inferred scientific judgments.
 RE dropdowns: Correct, Mostly correct, Mostly incorrect, Incorrect, Missing,
 Not applicable. VC dropdowns: Correct, Incorrect, Not applicable. Blank is an
 unassigned value, never an invented scientific status. For explicit unresolved
-assessments supply justification and `in progress` or `nein`; the adapter preserves
+assessments use `in progress` or `nein`; human H/I remain optional. The adapter preserves
 the null status and adds the required unresolved flag. In criterion K, an optional
 line `Applicability: unresolved` records null applicability and a manual flag;
 Boolean overrides of frozen applicability are refused. Additional manual flags
@@ -276,8 +339,8 @@ Other labels are inappropriate RE reasoning, unresolved assessment, unresolved
 applicability, and additional scientific error. Unknown declared labels fail;
 ordinary notes remain verbatim and are not classified automatically.
 Applicable RE cannot be dismissed as Not applicable. RE Incorrect automatically
-receives the mandatory `re_incorrect` manual flag; the shared validator enforces
-verbatim evidence and the other scientific contract fields.
+receives the mandatory `re_incorrect` manual flag; the human validator enforces
+verbatim evidence when supplied and the other scientific contract fields.
 
 The authoritative Methodik rows are copied verbatim and concise human instructions
 are appended. The unchanged Scientific Evaluation Prompt remains a hash-bound
@@ -342,7 +405,7 @@ Do not regenerate the package or modify the approved study configuration to
 implement this waiver. Production human import and study unblinding still require
 their separate later authorizations.
 
-For the disposable synthetic native test, follow
+For the historical disposable synthetic native test, follow
 `results/tests/human_native_v6/MANUAL_ACCEPTANCE.md`. Its stage/import commands use
 `python3 -B -m llm_experiments.human_native`; imports retain exact submission bytes,
 validate all scientific fields with the unchanged validator, and use the same

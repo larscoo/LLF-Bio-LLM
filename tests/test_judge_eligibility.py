@@ -206,7 +206,11 @@ class EligibleDistributionTests(unittest.TestCase):
         self.assertEqual(set(old),{str(p.relative_to(previous)) for p in previous.rglob("*") if p.is_file()})
         for rel,sha in old.items():self.assertEqual(runtime.digest(previous/rel),sha,rel)
         for path,sha in runtime.read_json(report/"protected_sources_before.json").items():
-            self.assertEqual(runtime.digest(ROOT/path),sha,path)
+            current=ROOT/path
+            if runtime.digest(current)!=sha:
+                from llm_experiments.review_consolidation import original_master
+                current=original_master(ROOT,{'master_workbook':path,'master_workbook_sha256':sha})
+            self.assertEqual(runtime.digest(current),sha,path)
 
     def test_reference_and_scientific_contract_unchanged(self):
         previous=ROOT/"results/reviews/rubric_v2_standalone"
