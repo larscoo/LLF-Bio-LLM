@@ -1,0 +1,1 @@
+Comparison of answer accuracy, explanation accuracy and review coverage across candidate models. Answer accuracy and review coverage are calculated across all attempted responses, whereas explanation accuracy is conditional on response eligibility. Bar labels show point estimates to two decimal places; no new estimates or uncertainty intervals were calculated.

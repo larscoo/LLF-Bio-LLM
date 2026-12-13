@@ -1,0 +1,429 @@
+{
+  "source_sha256": "e3a773606e07a15db2a555a52e5b40735137642a24a05d3b6e15fda8ac6e782e",
+  "new_copy": "results/paper_revision_v1/Studienarbeit_revised.docx",
+  "edited_paragraphs_or_cells": 77,
+  "changes": [
+    {
+      "old": "Final-answer accuracy does not establish the scientific correctness of an accompanying explanation. This study evaluates three large language model configurations on 140 synthetic classical bioinformatics tasks across seven categories. Deterministic reference solvers assess answers, while a 46-criterion rubric separates explanatory coverage from scientific validity. Two LLM judges evaluated 352 eligible responses; 75 received human reviews. Under a human-prioritised adjudication policy, 42 of 334 eligible correct answers (12.57%) had incorrect or mostly incorrect explanations; 15 (4.49%) were classified as Incorrect. Model-specific error rates were 21.64%, 9.38% and 1.39%, respectively, with unequal review coverage. Global alignment and phylogenetic relatedness accounted for most errors. Despite 94.32% binary judge agreement, the judges detected only three and one of five human-identified errors in the primary validation sample. These findings support explanation-aware evaluation, while selection effects, mixed prompts, limited human validation and dependence on judge-derived labels constrain interpretation.",
+      "new": "Final-answer accuracy alone does not establish the adequacy of an accompanying scientific explanation. We evaluated GPT-OSS-120B, Qwen3.5-122B and Qwen3.5-9B on 140 synthetic classical bioinformatics tasks across seven categories. Deterministic evaluators assessed answers, while a 46-criterion rubric separated explanatory coverage from the validity of explicit claims. Two LLM judges reviewed 352 eligible responses; 75 also received human assessment. Under a human-prioritised adjudication policy, 42 of 334 eligible correct answers (12.57%) had explanations classified as Mostly incorrect or Incorrect; 15 (4.49%) met the stricter Incorrect-only definition. Model-specific CAEER values were 21.64%, 9.38% and 1.39%, respectively, with unequal review coverage. Alignment primarily illustrated insufficient justification, while relatedness cases exposed invalid stated inferences. Despite 94.32% binary judge agreement, the judges detected only three and one of five human-identified deficiencies in the primary validation sample. These findings support explanation-aware evaluation, but mixed prompts, selection effects, limited human validation and a partly judge-derived reference constrain interpretation.",
+      "reason": "clear abstract model order and operational outcome"
+    },
+    {
+      "old": "Large language models (LLMs) are increasingly evaluated on scientific question answering (QA), including bioinformatics. Their performance is commonly measured by the correctness of the final answer. However, answer accuracy alone does not establish the scientific validity of an accompanying explanation: a correct result may be supported by an incorrect formula, biological assumption, or derivation. This review therefore focuses on explanation-aware evaluation of LLMs in classical bioinformatics QA, specifically problems with independently verifiable solutions, such as sequence analysis, alignment, phylogenetic interpretation, and related quantitative tasks.",
+      "new": "Large language models (LLMs) are increasingly evaluated on scientific question answering (QA), including bioinformatics. Final-answer accuracy is a useful outcome, but it cannot establish whether an accompanying explanation uses valid biological principles, correct computations and sufficient justification. A correct result may coexist with a false inference or an inadequately supported claim. This study investigates that discrepancy in classical bioinformatics problems with independently verifiable answers.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Classical bioinformatics provides a useful setting for investigating this question because many problems contain independently verifiable intermediate states, such as sequence transformations, alignment scores, or phylogenetic relationships. These properties make it possible to evaluate the final answer and the explicit explanation against structured scientific ground truth rather than relying solely on the plausibility of generated text.",
+      "new": "Classical bioinformatics provides a useful test setting because tasks expose checkable operations, such as sequence transformations, alignment scores and phylogenetic relationships. Deterministic reference evidence can therefore support separate assessment of the final answer and the explicit explanation. It does not remove the judgment involved in deciding whether an explanation is sufficiently complete, and it is not access to the model’s internal reasoning.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Within the literature reviewed, no study was identified that combines independent assessment of final-answer correctness and explicit explanation correctness on a controlled set of classical bioinformatics problems with a specific measure of incorrect explanations among correct answers. This is a bounded observation about the reviewed literature, rather than a claim that no related work exists.",
+      "new": "The study connects outcome-oriented bioinformatics benchmarking with explanation-aware evaluation. Within the literature reviewed, no study was identified that independently assessed both dimensions on a controlled classical bioinformatics benchmark and specifically quantified deficient explanations among correct answers. This is a bounded observation about the reviewed literature, not a claim that related work is absent.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Can LLMs reliably solve and explain classical bioinformatics problems, and how often are correct answers accompanied by incorrect explanations?",
+      "new": "How often do correct answers to classical bioinformatics questions have explanations with substantial coverage deficiencies or scientific errors under the study rubric? A secondary question asks how consistently the LLM judges assess explanations and how their assessments correspond to a stratified human validation sample.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The study contributes a reproducible synthetic benchmark, a task-specific rubric distinguishing coverage and validity, and an empirical analysis of answer–explanation discrepancies. A secondary objective is to examine the consistency of LLM-based assessment and its agreement with human assessments. The analysis concerns observable explanations rather than access to latent reasoning.",
+      "new": "The contributions are a reproducible synthetic benchmark, a domain-specific rubric separating coverage from validity, and an empirical analysis of answer–explanation discrepancies and assessment reliability. The outcomes concern observable explanations under selected configurations, not latent reasoning faithfulness or a universal ranking of models.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "BioCoder evaluates bioinformatics code generation through executable tests, including Rosalind-derived problems (Tang et al., 2024). While these verify computational outputs, they do not establish the validity of accompanying natural-language explanations. BioinformaticsBench also motivates the task framing of the present study (Sarwal et al., 2024).",
+      "new": "BioCoder evaluates bioinformatics code generation through executable tests, including Rosalind-derived problems (Tang et al., 2024). Such tests verify program behaviour, not accompanying natural-language justifications. BioinformaticsBench examines solution errors and missing problem-solving abilities (Sarwal et al., 2024), while Bio-benchmark covers performance across diverse biological tasks (Jiang et al., 2025). These approaches motivate a complementary question: what remains unexamined when the final answer is already correct?",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Agarwal et al. (2024) likewise distinguish plausibility from faithfulness. Scientific correctness of observable explanations is assessed without inferring latent reasoning. Kim et al. (2026) distinguish answer optimisation from verifiable process quality.",
+      "new": "In a computationally verifiable setting, Kim et al. (2026) distinguish answer optimisation from verifiable process quality. The present study evaluates only the scientific adequacy of observable explanations; it does not infer the private process that produced an answer.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "LLM-based assessment offers a practical way to evaluate natural-language explanations at scale. Zheng, L., et al. (2023) investigate agreement between LLM judges and human preferences and discuss systematic biases. Gu et al. (2025) survey judge designs, evaluation criteria and reliability challenges. These approaches motivate structured judging but do not establish validity for classical bioinformatics.",
+      "new": "LLM-based assessment offers a practical way to evaluate natural-language explanations at scale. L. Zheng et al. (2023) examine correspondence with human preferences and systematic biases; Gu et al. (2025) survey judge designs and reliability challenges. These findings motivate structured judging, but do not establish validity for classical bioinformatics.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Multidimensional assessment is motivated by LLM-Rubric (Hashemi et al., 2024). Process-oriented evaluation also distinguishes intermediate errors from final-answer outcomes (Lightman et al., 2024; Zheng, C., et al., 2025). The present rubric adapts this distinction to scientific explanations: an omitted derivation and a false scientific claim are different types of deficiency.",
+      "new": "Multidimensional assessment is motivated by LLM-Rubric (Hashemi et al., 2024), while process-oriented evaluation distinguishes intermediate errors from final outcomes (Lightman et al., 2024; C. Zheng et al., 2025). These principles inform the custom rubric: an omitted justification and an explicitly false scientific claim are different deficiencies.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Human ratings are not necessarily unambiguous or error-free. Guerdan et al. (2025) address validation under rating indeterminacy. This motivates preserving independent assessments and separating agreement from adjudication. The operational reference in this study combines human ratings and exact judge consensus; it is not an independent expert gold standard. Together, these strands motivate a design that combines deterministic answer verification, explicit explanation criteria and a limited human validation sample. The primary scientific outcome is the conditional frequency of explanation deficiencies among correct answers, not a measure of internal reasoning faithfulness.",
+      "new": "Human ratings are not necessarily unambiguous or error-free (Guerdan et al., 2025). Taken together, the literature motivates three design choices: deterministic answer verification, separate criteria for explanation coverage and validity, and validation of automated judges against human assessments. The resulting operational reference combines human ratings and exact judge consensus; it is not an independent expert gold standard. The primary outcome is the frequency of rubric-defined explanation deficiencies among correct answers.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "A custom Python pipeline generated 140 English questions, comprising 20 instances for each of seven categories: DNA transcription, Hamming distance, RNA translation, DNA motif searching, global sequence alignment, phylogenetic distance calculation, and rooted phylogenetic relationship interpretation. Inspired by classical problems found in Rosalind (n.d.) and BioinformaticsBench, the pipeline generated new instances with varied task conditions, using seed 42 and independent category-specific random streams. Stable task identifiers were derived from inputs.",
+      "new": "A custom pipeline generated 140 English questions: 20 each in transcription, Hamming distance, translation, exact motif search, global alignment, phylogenetic distance and rooted relatedness. Rosalind (n.d.) and BioinformaticsBench guided task framing, but the instances were newly generated. Seed 42 and independent category-specific random streams varied the task conditions reproducibly. Synthetic inputs permit controlled conventions and deterministic checking; they do not constitute a representative sample of all bioinformatics practice.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Seven-question development and smoke-test subsets supported screening and rubric refinement. They were not an additional independent evaluation population. The frozen main population contains 140 task IDs; the development IDs were excluded from human sampling.",
+      "new": "Seven-question development and smoke subsets supported screening and rubric refinement. Their task IDs were drawn from the main 140-task population, so they were not independent held-out evaluation data. The primary human sample had no recorded overlap with documented prior-development IDs, although the sampling algorithm did not explicitly exclude them. Two previously exposed task IDs received targeted human review.",
+      "reason": "correct development exposure and sampling claim"
+    },
+    {
+      "old": "The seven categories deliberately cover different kinds of scientific operations. Transcription and translation require transformations governed by strand orientation and the genetic code; Hamming distance and motif search require systematic comparisons of sequence positions. Global alignment additionally requires a scoring model and an optimisation procedure. Phylogenetic distance and relatedness distinguish quantitative path lengths from the interpretation of common ancestry. This variety allows the evaluation to distinguish errors in biological concepts from incomplete accounts of otherwise deterministic calculations. The reference evidence is task-specific rather than a single natural-language answer that every candidate must reproduce.",
+      "new": "The categories distinguish different forms of justification. Sequence tasks require explicit transformation or comparison rules; alignment additionally requires support for an optimum. Phylogenetic distance uses path lengths, whereas relatedness depends on common ancestry. Reference evidence makes these operations checkable without prescribing a unique natural-language explanation.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Preliminary screening assessed answer validity and completion under different model and Thinking configurations. The selected conditions were GPT-OSS-120B, Qwen3.5-122B and Qwen3.5-9B. Selection of prompt/run configurations followed observed answer success: prompt version 1 was retained for Qwen3.5-122B, whereas version 2 was retained for GPT-OSS and Qwen3.5-9B. Version 2 adds an instruction to explain for someone with basic bioinformatics knowledge. The comparison therefore concerns selected configurations, not isolated effects of model identity.",
+      "new": "Three selected configurations—GPT-OSS-120B, Qwen3.5-122B and Qwen3.5-9B—were evaluated on the same tasks. Table 2 identifies their quantisation, prompts and requested Thinking settings. Selection followed observed answer success in earlier runs: prompt 1.0 was retained for Qwen3.5-122B and prompt 2.0 for the other models. Version 2.0 additionally requests an explanation understandable to readers with basic bioinformatics knowledge. The comparison therefore concerns selected configurations, not an isolated effect of model identity.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "All selected runs submitted temperature 0.0, seed 42, context length 40,960, maximum output 32,768 tokens and a 2,400-second timeout through Ollama 0.40.15 with JSON-schema decoding. Reasoning consumed the output budget. Recorded environments used Linux and Python 3.13.13; documented GPU allocations were NVIDIA A100 80 GB (two for 122B, one for each other model). Effective sampling defaults and exact upstream revisions were not independently established.",
+      "new": "The runs used temperature 0, seed 42 and a maximum output of 32,768 tokens through Ollama with JSON-schema decoding. Reasoning and the final response shared this output budget, making truncation relevant to review coverage. The complete recorded environment and submitted limits are retained in Appendix A; API-supported controls do not establish equal reasoning compute across models.",
+      "reason": "move low-level environment details to appendix"
+    },
+    {
+      "old": "Final-answer correctness was evaluated using deterministic, task-specific reference solvers. Scientifically correct answers could be recognised despite formatting violations when unambiguously recoverable. Eligibility required an evaluable final answer, a Boolean correctness label and a nonempty public explanation. Incorrect but complete answers remained eligible. All 68 actual exclusions were length truncations; unavailable correctness labels remained unavailable rather than being relabelled as scientifically incorrect.",
+      "new": "Deterministic task-specific evaluators assessed final answers after completed responses passed the required JSON and response-schema checks. The final pipeline did not implement a general recovery procedure for malformed responses. Explanation review required an evaluable answer, an established correctness label and a nonempty public explanation. Complete responses with incorrect answers remained eligible. All 68 excluded responses were truncated generations, whose unavailable correctness labels remained unavailable.",
+      "reason": "correct tolerant-recovery claim"
+    },
+    {
+      "old": "Answer accuracy retains the original all-attempted denominator. Explanation metrics condition on eligible responses. Raw responses, prompts, model digests and generation metadata were preserved.",
+      "new": "Answer accuracy counted correct answers across all attempts; explanation metrics were conditional on eligibility. Excluded responses therefore reduced overall answer success and review coverage without being assigned an explanation error. Original outputs, prompts and generation metadata were preserved.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Explanation correctness was assessed against task conditions, deterministic reference results and predefined criteria, without prescribing a unique solution strategy. Rubric v2.0 comprised 46 criteria: 21 RE and 25 VC (Hashemi et al., 2024; Lightman et al., 2024).",
+      "new": "We developed and iteratively refined Rubric v2.0 for the seven task categories. It contains 46 criteria: 21 Required Elements (RE) and 25 Validity Constraints (VC). Its separation of explanatory coverage from scientific validity was informed by multidimensional and process-oriented evaluation (Hashemi et al., 2024; Lightman et al., 2024). Pilot refinement and technical validation do not establish comprehensive expert validation of the rubric.",
+      "reason": "attribute custom rubric to study, not cited publications"
+    },
+    {
+      "old": "Applicability is important for interpreting the criterion-level results. For example, an explanation of translation need not discuss termination by a stop codon or an incomplete codon if neither condition occurs in the task. Similarly, a criterion concerning overlapping motif occurrences applies only when the corresponding condition is present. A non-applicable rating is not evidence of an error. Conversely, the absence of a required explanation is evaluated through RE rather than being automatically counted as an invalid scientific claim under VC. This distinction prevents the same omission from being treated as both missing coverage and an explicit false statement.",
+      "new": "Applicability is task-specific: termination-related translation criteria apply only when a relevant stop or incomplete codon occurs, and overlap criteria only when motif occurrences overlap. Missing required content is assessed through RE, not automatically as a false VC claim. A checkable equivalent justification is accepted; the rubric does not require exhaustive intermediate steps or a canonical reference trace.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Judge A (GPT-6.2 Sol) and Judge B (GPT-6.2 Astra), both reported at High reasoning effort, independently reviewed each eligible explanation in separate candidate-specific sessions. Each received the original question and public explanation, frozen rubric, applicability rules and reference evidence. Separate candidate answer fields, correctness labels, model identity and other assessments were withheld. Answer statements within the explanation were preserved. Technical smoke tests checked structured output and aggregation, not scientific calibration. The main evaluation comprised 704 reviews and 4,580 criterion ratings. Judge settings are supported by run records and researcher confirmations, not continuous independent runtime verification.",
+      "new": "Judge A (GPT-6.2 Sol) and Judge B (GPT-6.2 Astra), both reported at High reasoning effort, reviewed each eligible explanation in separate candidate-specific sessions. They received the original question, public explanation, rubric, applicability rules and deterministic reference evidence. Separate answer fields, correctness labels, model identities and other assessments were withheld; answer statements occurring naturally in explanations were preserved. Technical smoke tests checked output structure and persistence, not scientific calibration. The main evaluation produced 704 reviews and 4,580 criterion ratings. Run records and researcher confirmations support the settings, but do not independently verify continuous configuration or perfect blinding.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The primary human sample was stratified by category using seed 42: two task IDs per category, shared across models, yielded 38 eligible responses from 14 original IDs. Excluded responses were not replaced. A further 37 deduplicated responses were selected through ordinal judge disagreement or mandatory review flags. Three human reviewers covered disjoint categories; no human–human reliability estimate is available. Candidate identity, separate answers, correctness labels, judge ratings and selection reasons were withheld. ",
+      "new": "The primary human sample used the frozen category-stratified selection with seed 42: two task IDs per category, shared across models, yielded 38 eligible responses from 14 IDs. Excluded responses were not replaced. Ordinal judge disagreements and mandatory flags added 37 unique responses after deduplication against the primary sample. Three humans assessed disjoint task categories, so no human–human reliability estimate is available. Candidate identity, separate answers, correctness, judge ratings and selection reasons were withheld.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The human review design serves two distinct purposes. The stratified sample provides a common basis for estimating agreement with each automated judge, whereas the additional targeted cases support resolution of disagreements and examination of flagged assessments. Combining these populations would overrepresent difficult or disputed cases in the validity estimates. The final adjudication therefore uses all available valid human assessments, but the primary meta-evaluation uses only the independently selected sample. Response-level adjudication does not create a consensus criterion-level assessment; the original criterion ratings remain attributable to their respective reviewers.",
+      "new": "The primary sample provided the basis for judge–human validation; the additional targeted cases supported resolution of disagreements and flagged assessments. Pooling them would overrepresent disputed cases in validity estimates. Final adjudication used all 75 valid human reviews, while primary meta-evaluation used only the 38 sampled responses. Response-level adjudication did not create consensus criterion ratings; independent assessments remained separate.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The primary outcome, Correct-Answer Explanation Error Rate (CAEER), is the proportion of eligible correct answers with a final explanation classified as Mostly incorrect or Incorrect. Strict CAEER counts only Incorrect in the numerator, using the identical denominator. Explanation accuracy combines Correct and Mostly correct among eligible responses. Review coverage (RCR) is eligible responses divided by all attempts.",
+      "new": "The primary outcome, Correct-Answer Explanation Error Rate (CAEER), was the proportion of eligible correct answers with a final explanation classified as Mostly incorrect or Incorrect. Strict CAEER counted only Incorrect, using the same denominator. Explanation accuracy combined Correct and Mostly correct among eligible responses; review coverage was eligible responses divided by attempts. These outcome labels include coverage deficiencies as well as scientific errors.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The SAP v1.0 was approved on 7 December 2026 after data collection and adjudication. Model-specific proportions use 95% Wilson intervals. Pooled estimates, paired differences, agreement, F1 and CAEER bias use 10,000 category-stratified task-cluster bootstrap replicates (seed 42), retaining paired responses and multiplicity. Intervals are suppressed if fewer than 95% of replicates are defined. Judge validity uses the 38 primary human responses only; targeted cases are descriptive. Binary Cohen’s kappa and linearly weighted ordinal kappa complement observed agreement (McHugh, 2012). No confirmatory significance tests were conducted.",
+      "new": "We reported counts, proportions and 95% confidence intervals. Model-specific accuracy, coverage and conditional error proportions used Wilson intervals. Pooled and paired analyses used a category-stratified bootstrap of original task IDs, retaining associated model responses and reviewer assessments together. This accounts for reuse of the same tasks across configurations. Judge–human validation used only the 38 primary responses from 14 task IDs. Incorrect and Mostly incorrect formed the positive class for error detection; recall measured detection of human-positive cases, while precision measured how often judge-positive cases were human-positive. Cohen’s kappa complemented observed agreement (McHugh, 2012). Bootstrap settings and metric definitions are retained in Appendix A. The SAP was approved on 7 December 2026 after data collection and adjudication; analyses were descriptive and exploratory, without confirmatory significance tests.",
+      "reason": "explain statistical purposes and positive class"
+    },
+    {
+      "old": "Of 420 attempted responses, 352 were eligible for explanation assessment. GPT-OSS-120B completed all 140 reviews, Qwen3.5-122B contributed 133 and Qwen3.5-9B contributed 79. The 68 exclusions were concentrated in the Qwen configurations.",
+      "new": "Of 420 attempted responses, 352 were eligible for explanation assessment: all 140 GPT-OSS-120B responses, 133 Qwen3.5-122B responses and 79 Qwen3.5-9B responses. All 68 exclusions occurred in the Qwen configurations.",
+      "reason": "attribute eligibility to candidate responses, not reviews completed by candidates"
+    },
+    {
+      "old": "Figure 1: Answer accuracy, explanation accuracy and review coverage",
+      "new": "Figure 1: Answer accuracy and review coverage across all attempts, and explanation accuracy among eligible responses",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Figure 1 contrasts answer accuracy and review coverage across all attempts with explanation accuracy among eligible responses. GPT-OSS-120B achieved the highest answer accuracy but the lowest conditional explanation accuracy. Qwen3.5-9B’s high explanation accuracy describes only its available responses and does not compensate for its lower coverage.",
+      "new": "Figure 1 shows complementary outcomes with different denominators: answer accuracy and coverage each use 140 attempts per configuration, while explanation accuracy uses 140, 133 and 79 eligible responses. GPT-OSS had the highest answer accuracy but the lowest conditional explanation accuracy. The 9B explanation estimate describes only available responses and cannot compensate for low coverage.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Figure 2: CAEER and Strict CAEER by candidate configuration",
+      "new": "Figure 2: CAEER and Strict CAEER among eligible correct answers; error bars show 95% Wilson intervals",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Figure 3: CAEER by task category and model configuration",
+      "new": "Figure 3: CAEER by category and configuration; cells show percentage and error count/correct-answer denominator († n < 10)",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "An illustrative human-reviewed alignment case (alignment-0ada6228fd9a50ca) returned C-AGC aligned with CAAGC and the correct score of 2. Its explanation named Needleman–Wunsch and correctly summed four matches and one gap, but the human reviewer rated RE-A4 Mostly incorrect because optimality support was insufficiently checkable. Judge A agreed with the final label; Judge B rated the explanation Correct. This illustrates coverage rather than an explicit scientific falsehood.",
+      "new": "Coverage example. GPT-OSS returned C‑AGC aligned with CAAGC and the correct score of 2. Its explanation summed four matches and one gap, then asserted “which is maximal for a global alignment with the given scoring scheme.” The human reviewer rated RE-A4 Mostly incorrect because the explanation checked the displayed score without providing an independently checkable argument for optimality. Judge A agreed with the final label; Judge B assigned Correct. This records a coverage judgment, not an identified false calculation. An equivalent valid optimality argument would also have been acceptable.",
+      "reason": "use verbatim public excerpt and attribute coverage judgment"
+    },
+    {
+      "old": "In phylo_verwandtschaft-2bfa4e9d2956b541, GPT-OSS correctly concluded equal relatedness but justified it using equal numbers of intervening edges. Rooted relatedness depends on the most recent common ancestor, not edge counts. Existing validity ratings identified this invalid inference, and the final explanation was Incorrect. Both cases are illustrative, not a representative qualitative sample.",
+      "new": "Validity example. GPT-OSS correctly concluded equal relatedness, but stated: “Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20.” The existing human VC-PV2 and VC-PV3 ratings identified the invalid inference from edge counts; the relevant criterion is the coinciding most recent common ancestors. The final explanation was Incorrect. These two cases illustrate distinct mechanisms, not a representative qualitative sample; Appendix A provides their original IDs.",
+      "reason": "use verbatim public excerpt and existing validity findings"
+    },
+    {
+      "old": "Figure 4: Binary confusion matrices against primary human ratings",
+      "new": "Figure 4: Binary and ordinal judge classifications against original primary human ratings (N = 38); rows are human ratings, columns judge predictions; E− denotes Incorrect/Mostly incorrect and E+ Correct/Mostly correct",
+      "reason": "correct figure caption and define axes/classes"
+    },
+    {
+      "old": "The additional targeted population provides complementary evidence about the adjudication process. Of 37 responses, 32 involved ordinal judge disagreement. Human ratings agreed with Judge A in 18 cases and Judge B in 12 cases; four agreed with both and 11 agreed with neither. These counts overlap where both judges assigned the same rating. Eight responses were mandatory manual review cases and five had additional scientific-error annotations. Because the population was selected partly on disagreement, these proportions describe the resolution workload rather than the validity of either judge on the full benchmark. The independent assessments were retained even when the final classification differed from both automated ratings.",
+      "new": "The 37 additional targeted reviews describe resolution workload rather than population validity. Of these, 32 involved ordinal disagreement; humans matched Judge A in 18 cases, Judge B in 12, both in four and neither in 11. Eight were mandatory manual-review cases and five had additional scientific-error annotations. These overlapping groups were retained with their independent assessments, without treating targeted selection as representative validation.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The central research question is answered by the observed co-occurrence of correct answers and explanation deficiencies. Under the operational reference, approximately one in eight eligible correct answers had an explanation in the two negative ordinal categories. Even the narrower definition identified 15 cases. Answer-only evaluation would not distinguish these responses from correct answers with adequate explanations. This complements the outcome-oriented bioinformatics evaluations discussed by Rajesh and Siwo (2025) and Tang et al. (2024), and the separate explanation assessment used in medical QA (Alonso et al., 2024; Kim et al., 2024).",
+      "new": "Under the operational reference, approximately one in eight eligible correct answers had an explanation in a negative ordinal category; 15 cases met the stricter definition. An answer-only score would not distinguish them from correct answers with adequate explanations. This complements outcome-oriented bioinformatics benchmarks (Rajesh & Siwo, 2025; Tang et al., 2024) and explanation-aware medical QA (Alonso et al., 2024; Kim et al., 2024). The contribution is a domain-specific measurement of the discrepancy, not the general observation that LLMs can make mistakes.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The distinction between broad and strict CAEER is scientifically important. Broad CAEER includes inadequate explanatory coverage, while the strict classification can arise from either explicit validity violations or severe coverage failures. Neither is a direct measure of faithfulness. The alignment example shows why a correct score and a plausible algorithm name may be insufficient to establish optimality; the phylogenetic example shows why a correct conclusion can follow an invalid stated principle. This is consistent with the conceptual distinction between outcome and process evaluation (Lightman et al., 2024; Turpin et al., 2023).",
+      "new": "The mechanisms matter. The alignment case concerns whether a claimed optimum was adequately justified; the relatedness case concerns an explicitly invalid principle. Broad CAEER combines both types of deficiency, and Strict CAEER can still include severe RE failures. Neither metric is a direct rate of false statements or a measure of latent reasoning faithfulness. Unlike answer tests or reference-explanation matching alone, the separate RE/VC assessments make these distinctions inspectable (Lightman et al., 2024; Turpin et al., 2023).",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The common-eligible population contains 77 task IDs; 67 were correct for all three configurations. The observed ordering persists on the latter subset. This reduces differences in task composition but does not remove selection on successful completion and correctness. Judge-specific CAEER also varies: for GPT-OSS, A yields 19.40% and B 8.96%, compared with 21.64% after adjudication. The reference choice is therefore consequential.",
+      "new": "Common eligibility retained 77 task IDs; requiring correct answers from every configuration retained 67. The observed ordering persisted on the latter subset. Matching reduces differences in task identity, but does not remove selection on completion or correctness, and it cannot recover missing explanations. Assessment source also matters: for GPT-OSS, Judge A alone yields 19.40% CAEER and Judge B 8.96%, compared with 21.64% after adjudication. The operational reference is therefore consequential.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "High judge–judge agreement does not establish scientific validity. Both judges may share errors, and the primary human sample contains only five negative explanations. The observed recall difference is substantial but imprecise; it does not establish general superiority of Judge A. The result supports task-specific validation of automated judges, consistent with Bavaresco et al. (2025) and Tan et al. (2025). The final reference cannot independently validate its originating judges because 277 of its 352 labels derive from their consensus.",
+      "new": "The judges’ high agreement measures consistency, not independent scientific validity. Their primary human comparison contains only five error-positive explanations; the recall difference is substantial but imprecise and does not establish general superiority of Judge A. High accuracy is also dominated by non-error cases, making recall and the confusion matrices important. This supports task-dependent validation of automated judges (Bavaresco et al., 2025; Tan et al., 2025). The final reference cannot independently validate its originating judges because 277 of 352 labels come from their consensus.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Human validation is limited by non-overlapping category assignments, which confound reviewer and task effects, and by LLM consultation during parts of assessment. The extent of consultation is unknown. Optional human justifications also limit the auditability of individual judgments. Human ratings should therefore be interpreted as an operational reference rather than expert ground truth. Shared-provider bias and potential self-preference towards GPT-OSS are possible, not demonstrated mechanisms.",
+      "new": "Human assessments are an operational reference rather than expert ground truth. Reviewers covered different categories, confounding reviewer and task effects; parts of assessment involved LLM consultation of unknown extent, and optional justifications limit auditability. Alignment illustrates threshold sensitivity: RE-A4 was Mostly incorrect in 13/46 Judge A reviews but only 1/46 Judge B reviews. This difference concerns judgments of explanatory sufficiency, not demonstrated inability to compute an optimum. One human reviewer handled alignment, so a category effect cannot be separated from reviewer interpretation. Shared-provider or self-preference effects remain possible, not demonstrated mechanisms.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The technical verification supports reproducibility of calculations and data integrity, but does not independently establish the scientific correctness of every rating. Future work should use overlapping human assessments, larger validation samples, controlled prompts and generation budgets, and independent judge families.",
+      "new": "Technical verification supports data integrity and reproducible calculations; it does not validate every scientific rating. Unlike a fully independent expert explanation reference, this study’s labels partly depend on automated consensus and LLM-assisted humans. Future evaluation should use overlapping independent human assessments, larger validation samples, controlled prompts and independent judge families.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "For future bioinformatics benchmarks, the results suggest reporting answer correctness, explanation coverage and scientific validity as complementary outcomes. A benchmark intended to assess scientific communication should not equate an omitted derivation with an explicitly false biological claim, even when both reduce the usefulness of an explanation. Likewise, reporting response completion alongside conditional explanation metrics is essential when generation limits differ in their practical effects. A system that rarely produces assessable explanations cannot be characterised adequately by its error rate among completed correct answers alone. The present framework offers a way to make these distinctions explicit without requiring access to private model reasoning.",
+      "new": "For bioinformatics evaluation, the practical implication is to report final-answer success, explanatory coverage and explicit scientific validity together. A correct score needs appropriate justification, and a correct phylogenetic conclusion needs a valid principle. Completion must accompany conditional explanation metrics: low error rates among the responses that survive generation limits cannot by themselves characterise overall explanation ability.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "The accompanying project repository contains the synthetic dataset, reference solvers, frozen rubric, public response projections, independent assessments, adjudication records, approved statistical analysis plan and reproducible analysis code. Private mappings and hidden reasoning traces are not included in the portable report package. The recorded verification reproduced 85 scientific output files byte-for-byte and passed 429 regression tests. Reproduction instructions and source hashes are retained in the project artifacts.",
+      "new": "The report source package contains the synthetic tasks, deterministic reference evidence, rubric, public response projections, independent assessments, adjudication provenance, approved SAP and analysis code. Private mappings and hidden reasoning are excluded from the portable package. Full-precision tables, figure data and reproduction instructions are preserved separately from this manuscript; Appendix A identifies the principal artifacts.",
+      "reason": "scientific availability rather than implementation test inventory"
+    },
+    {
+      "old": "Gu, J., Jiang, X., Shi, Z., Tan, H., Zhai, X., Xu, C., Li, W., Shen, Y., Ma, S., Liu, H., Wang, S., Zhang, K., Wang, Y., Gao, W., Ni, L., & Guo, J. (2025). A survey on LLM-as-a-judge (v6). arXiv. https://arxiv.org/abs/2411.15594v6",
+      "new": "Gu, J., Jiang, X., Shi, Z., Tan, H., Zhai, X., Xu, C., Li, W., Shen, Y., Ma, S., Liu, H., Wang, S., Zhang, K., Lin, Z., Zhang, B., Ni, L., Gao, W., Wang, Y., & Guo, J. (2025). A survey on LLM-as-a-judge (v6). arXiv. https://arxiv.org/abs/2411.15594v6",
+      "reason": "reconcile bibliography with supplied v6 title-page authors"
+    },
+    {
+      "old": "Wang, Z., Wang, Z., Jiang, J., Chen, P., Shi, X., & Li, Y. (2025). Large language models in bioinformatics: A survey. In Findings of the Association for Computational Linguistics: ACL 2025 (pp. 3602–3615). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.findings-acl.184 ADDIN ZOTERO_BIBL {\"uncited\":[],\"omitted\":[],\"custom\":[]} CSL_BIBLIOGRAPHY ",
+      "new": "Wang, Z., Wang, Z., Jiang, J., Chen, P., Shi, X., & Li, Y. (2025). Large language models in bioinformatics: A survey. In Findings of the Association for Computational Linguistics: ACL 2025 (pp. 3602–3615). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.findings-acl.184",
+      "reason": "remove exposed bibliography field-code text"
+    },
+    {
+      "old": "Zheng, C., Zhang, Z., Zhang, B., Lin, R., Lu, K., Yu, B., Liu, D., Zhou, J., & Lin, J. (2025). ProcessBench: Identifying Process Errors in Mathematical Reasoning. In W. Che, J. Nabende, E. Shutova, & M. T. Pilehvar (Hrsg.), Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (S. 1009–1024). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.acl-long.50",
+      "new": "Zheng, C., Zhang, Z., Zhang, B., Lin, R., Lu, K., Yu, B., Liu, D., Zhou, J., & Lin, J. (2025). ProcessBench: Identifying Process Errors in Mathematical Reasoning. In W. Che, J. Nabende, E. Shutova, & M. T. Pilehvar (Eds.), Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 1009–1024). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.acl-long.50",
+      "reason": "English bibliography terminology"
+    },
+    {
+      "old": "Appendix A. 1 Reproducibility and AI use",
+      "new": "Appendix A. Reproducibility and AI use",
+      "reason": "consistent appendix heading"
+    },
+    {
+      "old": "The frozen experimental baseline and analysis manifest identify all authoritative inputs and output checksums. The approved SAP and the scientific analysis report are included in the accompanying source package. The analysis can be reproduced in a fresh output directory using:",
+      "new": "The frozen baseline is results/reviews/consolidated/freeze_v1/dataset.v1.json. The verified analysis, approved SAP, full-precision tables and plotting data are under results/analysis/v1/ and docs/Statistical_Analysis_Plan.md. Report_Source_Package_v1.zip collects the writing sources, public scientific records and code. In the complete repository and recorded software environment, a fresh analysis output can be generated with:",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "AI tools were used as experimental candidates and judges, and also assisted software development, methodological planning, statistical implementation, parts of human assessment, and report drafting/editing. The precise scope of human assessment consultation and individual contributor attribution is not fully documented. The authors must confirm the final disclosure and verify the report against the original evidence before submission. AI-generated text is not treated as scientific evidence.",
+      "new": "AI tools served as experimental candidates and judges, and assisted software development, methodological planning, statistical implementation and report drafting/editing. LLM consultation also occurred during parts of human assessment. Its exact extent and affected records were not documented, so those assessments are not described as fully independent of AI assistance. Development-tool versions and individual contribution attribution were not consistently recorded. Technical tests and numerical reconciliation support the implementation but do not independently establish the scientific truth of every rating.",
+      "reason": "replace drafting instruction with qualified disclosure"
+    },
+    {
+      "old": "The report uses the frozen scientific outputs without rerunning or modifying the experiment. The illustrative cases were selected by deterministic predicates and a stable identifier ordering, preferring existing human assessments. Full original questions, responses and criterion records are retained in the report source package.",
+      "new": "The analysis reproduced 85 scientific output files byte-for-byte and passed 429 regression tests in its recorded verification. Later additional report figures passed their separate 438-test suite. No experiment was rerun or rating changed to revise this manuscript. Illustrative cases were selected deterministically, preferring existing human reviews. Original IDs: alignment-0ada6228fd9a50ca and phylo_verwandtschaft-2bfa4e9d2956b541; full questions, explanations and assessments are in the qualitative supplement.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "2 List of Tools and Aids",
+      "new": "Appendix B. Tools and aids",
+      "reason": "consistent appendix heading"
+    },
+    {
+      "old": "The following inventory distinguishes tools used to conduct the experiment from aids used in developing and documenting the study. Versions not established by the available records are explicitly marked as unavailable.",
+      "new": "The inventory distinguishes experimental instruments from development and writing aids. Unrecorded versions and the unknown extent of human-assessment consultation remain explicit.",
+      "reason": "scientific clarity"
+    },
+    {
+      "old": "Large language models (LLMs) are increasingly evaluated on scientific question answering (QA), including bioinformatics. Final-answer accuracy is a useful outcome, but it cannot establish whether an accompanying explanation uses valid biological principles, correct computations and sufficient justification. A correct result may coexist with a false inference or an inadequately supported claim. This study investigates that discrepancy in classical bioinformatics problems with independently verifiable answers.",
+      "new": "Recorded inference settings. All selected blocks submitted temperature 0, seed 42, context 40,960, maximum output 32,768 and timeout 2,400 s through Ollama 0.40.15 with JSON-schema output. Recorded hosts used Linux and Python 3.13.13. Mercury documentation records NVIDIA A100 80 GB allocations: two GPUs for 122B and one for each other model. These records do not independently establish continuous hardware residency, every effective sampler default or exact upstream model revisions. Model digests and per-block source/configuration hashes remain in the archived records.",
+      "reason": "added explanatory/reproducibility material"
+    },
+    {
+      "old": "Large language models (LLMs) are increasingly evaluated on scientific question answering (QA), including bioinformatics. Final-answer accuracy is a useful outcome, but it cannot establish whether an accompanying explanation uses valid biological principles, correct computations and sufficient justification. A correct result may coexist with a false inference or an inadequately supported claim. This study investigates that discrepancy in classical bioinformatics problems with independently verifiable answers.",
+      "new": "Statistical settings. Wilson intervals use a two-sided 95% level. The task-cluster bootstrap uses 10,000 category-stratified resamples, seed 42 and percentile intervals, preserving sampled-task multiplicities and all associated responses/ratings. Intervals are suppressed below 95% valid replicates; undefined estimates remain NA and denominators below 10 are flagged. Binary kappa is unweighted; ordinal kappa uses linear weights. F1 = 2TP/(2TP + FP + FN). Signed CAEER differences compare judge minus human rates on the same primary correct-answer cases. The 14-cluster human intervals are exploratory.",
+      "reason": "added explanatory/reproducibility material"
+    },
+    {
+      "old": "Large language models (LLMs) are increasingly evaluated on scientific question answering (QA), including bioinformatics. Final-answer accuracy is a useful outcome, but it cannot establish whether an accompanying explanation uses valid biological principles, correct computations and sufficient justification. A correct result may coexist with a false inference or an inadequately supported claim. This study investigates that discrepancy in classical bioinformatics problems with independently verifiable answers.",
+      "new": "Human assessment validation. Human Assessment Contract v1.1 permits empty criterion justification/quotation fields while retaining supplied text and checking present quotations. Nine researcher-authorised applicability ratings were corrected to Not applicable; the remaining 533 ratings and all 75 explanation-level classifications were preserved. This was an applicability correction, not new scientific adjudication. Final provenance remains 75 human-derived and 277 exact judge-consensus labels. The optional 15% human extension and overlapping reviewer sample were not activated.",
+      "reason": "added explanatory/reproducibility material"
+    },
+    {
+      "old": "true",
+      "new": "Enabled",
+      "reason": "readable Thinking label; original API value preserved in configuration evidence"
+    },
+    {
+      "old": "true",
+      "new": "Enabled",
+      "reason": "readable Thinking label; original API value preserved in configuration evidence"
+    },
+    {
+      "old": "Thinking",
+      "new": "Requested Thinking",
+      "reason": "distinguish requested control from independently observed reasoning"
+    },
+    {
+      "old": "Common eligible",
+      "new": "Common eligible tasks",
+      "reason": "clear matched-population labels"
+    },
+    {
+      "old": "Common all correct",
+      "new": "Common all-correct tasks",
+      "reason": "clear matched-population labels"
+    },
+    {
+      "old": "21.64%",
+      "new": "29/134 (21.64%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "22.67%",
+      "new": "17/75 (22.67%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "23.88%",
+      "new": "16/67 (23.88%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "9.38%",
+      "new": "12/128 (9.38%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "10.53%",
+      "new": "8/76 (10.53%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "10.45%",
+      "new": "7/67 (10.45%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "1.39%",
+      "new": "1/72 (1.39%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "1.43%",
+      "new": "1/70 (1.43%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "1.49%",
+      "new": "1/67 (1.49%)",
+      "reason": "add existing CAEER numerators/denominators"
+    },
+    {
+      "old": "ChatGPT (OpenAI), GPT-6.2",
+      "new": "ChatGPT (OpenAI); versions not consistently recorded",
+      "reason": "concise evidence-qualified tools disclosure"
+    },
+    {
+      "old": "Methodological planning, rubric and analysis-plan drafting, consultation during parts of human assessment, and report drafting and editing. The exact scope of assessment consultation is not fully documented.",
+      "new": "Assistance with methodological planning, rubric/SAP drafting, some human-assessment consultation, and report writing/editing. The extent of assessment consultation is unknown.",
+      "reason": "concise evidence-qualified tools disclosure"
+    },
+    {
+      "old": "Codex (OpenAI); GPT-6.1 Sol High",
+      "new": "Codex (OpenAI); development-model versions not consistently recorded",
+      "reason": "concise evidence-qualified tools disclosure"
+    },
+    {
+      "old": "AI-assisted software implementation, testing, technical validation, statistical analysis, figure generation and preparation of report source materials.",
+      "new": "Assistance with implementation, testing, technical validation, statistical code, figures and report source preparation.",
+      "reason": "concise evidence-qualified tools disclosure"
+    },
+    {
+      "old": "GPT-6.2 Sol / High and GPT-6.2 Astra / High (researcher-confirmed settings)",
+      "new": "GPT-6.2 Sol / High; GPT-6.2 Astra / High",
+      "reason": "concise evidence-qualified tools disclosure"
+    },
+    {
+      "old": "Independent LLM judge assessments of public explanations; experimental evaluation instruments.",
+      "new": "Independent explanation-review instruments. Settings are supported by supplied run records/researcher confirmation, not continuous independent execution logs.",
+      "reason": "concise evidence-qualified tools disclosure"
+    },
+    {
+      "old": "Experimental candidate models generating answers and public explanations; not report authors.",
+      "new": "Experimental candidates generating final answers and public explanations.",
+      "reason": "concise evidence-qualified tools disclosure"
+    },
+    {
+      "old": "Dataset generation, deterministic reference solutions, answer scoring, aggregation, statistical analysis and reproducibility checks.",
+      "new": "Task generation, deterministic answer verification, aggregation and statistical implementation; versions are retained in source records.",
+      "reason": "concise evidence-qualified tools disclosure"
+    },
+    {
+      "old": "Review workbooks, human assessment documentation, and preparation of the written report.",
+      "new": "Human review documentation and manuscript preparation; exact application versions were not recorded.",
+      "reason": "concise evidence-qualified tools disclosure"
+    }
+  ],
+  "toc_headings": [
+    "List of Figures",
+    "List of Abbreviations",
+    "1. Introduction",
+    "2. Related Work",
+    "2.1 LLM evaluation in bioinformatics",
+    "2.2 Explanation-aware evaluation in biomedical QA",
+    "2.3 Explanation correctness and faithfulness",
+    "2.4 LLM-as-a-Judge",
+    "3. Methodology",
+    "3.1 Dataset and reference solutions",
+    "3.2 Candidate configurations and answer assessment",
+    "3.3 Scientific explanation evaluation",
+    "3.4 LLM judge procedure",
+    "3.5 Human validation and adjudication",
+    "3.6 Statistical analysis",
+    "4. Results",
+    "4.1 Candidate performance and review coverage",
+    "4.2 Explanation error rates",
+    "4.3 Task-specific errors and illustrative cases",
+    "4.4 Judge agreement and human validation",
+    "5. Discussion",
+    "5.1 Answer correctness and explanation quality",
+    "5.2 Sensitivity to population and assessment source",
+    "5.3 Reliability and limitations",
+    "6. Conclusion",
+    "Data and code availability",
+    "Literature",
+    "Appendix A. Reproducibility and AI use",
+    "Appendix B. Tools and aids"
+  ],
+  "no_scientific_rating_or_result_change": true,
+  "verbatim_case_quotes": [
+    "which is maximal for a global alignment with the given scoring scheme.",
+    "Because both taxa are reached by an identical number of branches, T5 is equally related to T14 and T20."
+  ],
+  "source_originals_preserved": true
+}
